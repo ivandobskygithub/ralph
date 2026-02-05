@@ -1,0 +1,179 @@
+#!/bin/bash
+# .project/task — task management via filesystem
+# State: .md = open, .progress.md = in-progress, done/*.md = completed
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TASKS="$SCRIPT_DIR/tasks"
+DONE="$TASKS/done"
+mkdir -p "$DONE"
+
+# Extract frontmatter value from a task file
+# Usage: fm_value file key
+fm_value() {
+  sed -n '/^---$/,/^---$/p' "$1" 2>/dev/null \
+    | grep "^${2}:" \
+    | head -1 \
+    | sed "s/^${2}:[[:space:]]*//"
+}
+
+# Extract title (first # heading after frontmatter)
+task_title() {
+  awk 'BEGIN{fm=0} /^---$/{fm++; next} fm>=2 && /^#/{sub(/^#+[[:space:]]*/, ""); print; exit}' "$1" 2>/dev/null
+}
+
+# Parse depends list: "depends: [FOO-001, FOO-002]" -> space-separated IDs
+parse_depends() {
+  local raw
+  raw=$(fm_value "$1" "depends")
+  [ -z "$raw" ] && return 0
+  echo "$raw" | tr -d '[]' | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' || true
+}
+
+# Check if all dependencies for a task are satisfied (in done/)
+deps_satisfied() {
+  local file="$1"
+  local dep
+  while IFS= read -r dep; do
+    [ -z "$dep" ] && continue
+    if [ ! -f "$DONE/$dep.md" ]; then
+      return 1
+    fi
+  done < <(parse_depends "$file")
+  return 0
+}
+
+# Find task file by ID (checks all states)
+find_task() {
+  local id="$1"
+  if [ -f "$TASKS/$id.progress.md" ]; then
+    echo "$TASKS/$id.progress.md"
+  elif [ -f "$TASKS/$id.md" ]; then
+    echo "$TASKS/$id.md"
+  elif [ -f "$DONE/$id.md" ]; then
+    echo "$DONE/$id.md"
+  fi
+}
+
+case "${1:-help}" in
+  next)
+    # Return in-progress tasks first (crash recovery)
+    for f in "$TASKS"/*.progress.md; do
+      [ -f "$f" ] || continue
+      basename "$f" .progress.md
+      exit 0
+    done
+
+    # Find lowest-priority open task with satisfied dependencies
+    best_id=""
+    best_pri=999999
+    for f in "$TASKS"/*.md; do
+      [ -f "$f" ] || continue
+      [[ "$f" == *.progress.md ]] && continue
+
+      # Check dependencies
+      deps_satisfied "$f" || continue
+
+      # Check priority (default 999 if missing)
+      pri=$(fm_value "$f" "priority")
+      pri=${pri:-999}
+
+      if [ "$pri" -lt "$best_pri" ] 2>/dev/null; then
+        best_pri=$pri
+        best_id=$(basename "$f" .md)
+      fi
+    done
+
+    if [ -n "$best_id" ]; then echo "$best_id"; fi
+    ;;
+
+  list)
+    echo "IN PROGRESS"
+    found=0
+    for f in "$TASKS"/*.progress.md; do
+      [ -f "$f" ] || continue
+      id=$(basename "$f" .progress.md)
+      title=$(task_title "$f")
+      echo "  > $id  $title"
+      found=1
+    done
+    if [ $found -eq 0 ]; then echo "  (none)"; fi
+
+    echo ""
+    echo "OPEN"
+    found=0
+    for f in "$TASKS"/*.md; do
+      [ -f "$f" ] || continue
+      [[ "$f" == *.progress.md ]] && continue
+      id=$(basename "$f" .md)
+      title=$(task_title "$f")
+      if deps_satisfied "$f"; then
+        echo "  o $id  $title"
+      else
+        deps=$(parse_depends "$f" | tr '\n' ',' | sed 's/,$//')
+        echo "  x $id  $title  [blocked by: $deps]"
+      fi
+      found=1
+    done
+    if [ $found -eq 0 ]; then echo "  (none)"; fi
+
+    echo ""
+    echo "DONE"
+    found=0
+    for f in "$DONE"/*.md; do
+      [ -f "$f" ] || continue
+      id=$(basename "$f" .md)
+      title=$(task_title "$f")
+      echo "  + $id  $title"
+      found=1
+    done
+    if [ $found -eq 0 ]; then echo "  (none)"; fi
+    ;;
+
+  help|"")
+    echo "Usage: .project/task <command>"
+    echo ""
+    echo "  next              Next available task (priority + deps)"
+    echo "  list              All tasks by status"
+    echo "  <id>              View task details"
+    echo "  <id> progress     Mark in-progress"
+    echo "  <id> done         Mark complete (move to done/)"
+    ;;
+
+  *)
+    ID="$1"
+    case "${2:-view}" in
+      progress)
+        if [ -f "$TASKS/$ID.md" ]; then
+          mv "$TASKS/$ID.md" "$TASKS/$ID.progress.md"
+          echo "> $ID in progress"
+        else
+          echo "error: $ID not found as open task" >&2
+          exit 1
+        fi
+        ;;
+      done)
+        if [ -f "$TASKS/$ID.progress.md" ]; then
+          mv "$TASKS/$ID.progress.md" "$DONE/$ID.md"
+          echo "+ $ID done"
+        elif [ -f "$TASKS/$ID.md" ]; then
+          mv "$TASKS/$ID.md" "$DONE/$ID.md"
+          echo "+ $ID done"
+        else
+          echo "error: $ID not found" >&2
+          exit 1
+        fi
+        ;;
+      view|*)
+        file=$(find_task "$ID")
+        if [ -n "$file" ]; then
+          cat "$file"
+        else
+          echo "error: $ID not found" >&2
+          exit 1
+        fi
+        ;;
+    esac
+    ;;
+esac

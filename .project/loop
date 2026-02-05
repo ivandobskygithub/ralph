@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""
+.project/loop — autonomous agent loop runner
+
+Runs claude --dangerously-skip-permissions --print in a loop.
+The agent decides when to stop by writing a .project/STOP file.
+
+Exit codes:
+  0 = done (STOP file starts with DONE:)
+  1 = error or safety cap reached
+  2 = blocked (STOP file starts with BLOCKED:)
+  3 = needs clarification (STOP file starts with CLARIFY:)
+"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
+STOP_FILE = os.path.join(SCRIPT_DIR, "STOP")
+PROMPT_FILE = os.path.join(SCRIPT_DIR, "PROMPT.md")
+LEARNINGS_FILE = os.path.join(SCRIPT_DIR, "learnings.md")
+LOGS_DIR = os.path.join(SCRIPT_DIR, "logs")
+
+
+def read_file(path):
+    with open(path, "r") as f:
+        return f.read()
+
+
+def clean_stale_stop():
+    if os.path.exists(STOP_FILE):
+        print(f"Removing stale STOP file from previous run")
+        os.remove(STOP_FILE)
+
+
+def ensure_learnings():
+    if not os.path.exists(LEARNINGS_FILE):
+        with open(LEARNINGS_FILE, "w") as f:
+            f.write("# Learnings\n\nPatterns and gotchas discovered during implementation.\n")
+
+
+def check_stop():
+    """Check for STOP file, return (should_stop, exit_code, message)."""
+    if not os.path.exists(STOP_FILE):
+        return False, 0, ""
+
+    content = read_file(STOP_FILE).strip()
+
+    if content.startswith("DONE:"):
+        return True, 0, content
+    elif content.startswith("BLOCKED:"):
+        return True, 2, content
+    elif content.startswith("CLARIFY:"):
+        return True, 3, content
+    else:
+        return True, 0, content
+
+
+def abbreviate(s, n=80):
+    """Truncate string to n chars."""
+    s = str(s).replace("\n", " ")
+    return s[:n] + "..." if len(s) > n else s
+
+
+def parse_event(line):
+    """Parse a stream-json line, return (event_type, details_dict) or None."""
+    line = line.strip()
+    if not line:
+        return None
+    try:
+        obj = json.loads(line)
+    except json.JSONDecodeError:
+        return None
+
+    t = obj.get("type", "")
+
+    if t == "system":
+        return ("init", {
+            "model": obj.get("model", ""),
+            "session_id": obj.get("session_id", ""),
+        })
+
+    elif t == "assistant":
+        events = []
+        for c in obj.get("message", {}).get("content", []):
+            ct = c.get("type", "")
+            if ct == "tool_use":
+                inp = c.get("input", {})
+                events.append(("tool", {
+                    "name": c.get("name", ""),
+                    "input": inp,
+                }))
+            elif ct == "text":
+                events.append(("text", {"text": c.get("text", "")}))
+        return ("assistant", events) if events else None
+
+    elif t == "result":
+        return ("result", {
+            "cost": obj.get("total_cost_usd", 0),
+            "turns": obj.get("num_turns", 0),
+            "duration_ms": obj.get("duration_ms", 0),
+            "result_text": obj.get("result", ""),
+        })
+
+    return None
+
+
+def tool_summary(name, inp):
+    """One-line summary of a tool call."""
+    if name == "Bash":
+        return f"Bash: {abbreviate(inp.get('command', ''), 70)}"
+    elif name == "Read":
+        return f"Read: {inp.get('file_path', '')}"
+    elif name == "Write":
+        return f"Write: {inp.get('file_path', '')}"
+    elif name == "Edit":
+        return f"Edit: {inp.get('file_path', '')}"
+    elif name == "Glob":
+        return f"Glob: {inp.get('pattern', '')}"
+    elif name == "Grep":
+        return f"Grep: {abbreviate(inp.get('pattern', ''), 40)}"
+    elif name in ("Task", "TaskCreate", "TaskUpdate"):
+        return f"{name}: {abbreviate(inp.get('prompt', inp.get('subject', '')), 50)}"
+    else:
+        return f"{name}"
+
+
+def run_iteration(iteration, model=None, verbose=False):
+    """Run one claude iteration with stream-json logging.
+
+    Returns (success, log_path) where log_path is the .md summary.
+    """
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%S")
+    iteration_str = f"{iteration:03d}"
+    jsonl_path = os.path.join(LOGS_DIR, f"{iteration_str}-{timestamp}.jsonl")
+    summary_path = os.path.join(LOGS_DIR, f"{iteration_str}-{timestamp}.md")
+
+    header = f"Iteration {iteration}"
+    print(f"\n{'=' * 60}")
+    print(f"  {header}")
+    print(f"{'=' * 60}")
+    print(f"  log: {os.path.relpath(jsonl_path, PROJECT_DIR)}")
+    print()
+
+    prompt = read_file(PROMPT_FILE)
+
+    cmd = [
+        "claude",
+        "--dangerously-skip-permissions",
+        "--print",
+        "--output-format", "stream-json",
+        "--verbose",
+        prompt,
+    ]
+
+    if model:
+        cmd.extend(["--model", model])
+
+    # Collect data for summary
+    tools_used = []
+    text_blocks = []
+    result_info = {}
+    model_name = ""
+    start_time = time.time()
+
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            cwd=PROJECT_DIR,
+        )
+
+        with open(jsonl_path, "w") as jsonl_file:
+            for raw_line in proc.stdout:
+                line = raw_line.decode("utf-8", errors="replace")
+                # Write raw JSON to log
+                jsonl_file.write(line)
+                jsonl_file.flush()
+
+                event = parse_event(line)
+                if event is None:
+                    continue
+
+                etype = event[0]
+
+                if etype == "init":
+                    model_name = event[1]["model"]
+                    print(f"  model: {model_name}")
+
+                elif etype == "assistant":
+                    for sub_type, details in event[1]:
+                        if sub_type == "tool":
+                            summary = tool_summary(details["name"], details["input"])
+                            tools_used.append(summary)
+                            print(f"  > {summary}")
+                        elif sub_type == "text":
+                            text_blocks.append(details["text"])
+                            if verbose:
+                                print(f"  {abbreviate(details['text'], 120)}")
+
+                elif etype == "result":
+                    result_info = event[1]
+
+        proc.wait()
+        elapsed = time.time() - start_time
+
+        if proc.returncode != 0:
+            print(f"\n  claude exited with code {proc.returncode}")
+            _write_summary(summary_path, header, model_name, tools_used, text_blocks, result_info, elapsed, error=f"exit code {proc.returncode}")
+            return False, summary_path
+
+    except FileNotFoundError:
+        print("error: 'claude' not found in PATH", file=sys.stderr)
+        return False, None
+    except KeyboardInterrupt:
+        proc.kill()
+        print("\n  Interrupted by user")
+        return False, None
+
+    # Print result summary
+    cost = result_info.get("cost", 0)
+    turns = result_info.get("turns", 0)
+    print(f"\n  {turns} turn(s), ${cost:.4f}, {elapsed:.0f}s")
+
+    # Show final text (last text block, abbreviated)
+    if text_blocks:
+        final = text_blocks[-1].strip()
+        if final:
+            lines = final.split("\n")
+            preview = lines[0] if len(lines) == 1 else f"{lines[0]} (+{len(lines)-1} lines)"
+            print(f"  final: {abbreviate(preview, 100)}")
+
+    _write_summary(summary_path, header, model_name, tools_used, text_blocks, result_info, elapsed)
+    return True, summary_path
+
+
+def _write_summary(path, header, model, tools, texts, result, elapsed, error=None):
+    """Write a human-readable iteration summary."""
+    with open(path, "w") as f:
+        f.write(f"# {header}\n\n")
+        f.write(f"- **Model**: {model}\n")
+        f.write(f"- **Duration**: {elapsed:.0f}s\n")
+        if result:
+            f.write(f"- **Cost**: ${result.get('cost', 0):.4f}\n")
+            f.write(f"- **Turns**: {result.get('turns', 0)}\n")
+        if error:
+            f.write(f"- **Error**: {error}\n")
+        f.write("\n")
+
+        if tools:
+            f.write("## Tool Calls\n\n")
+            for i, t in enumerate(tools, 1):
+                f.write(f"{i}. {t}\n")
+            f.write("\n")
+
+        if texts:
+            f.write("## Final Message\n\n")
+            f.write(texts[-1].strip())
+            f.write("\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run the autonomous agent loop")
+    parser.add_argument("--max", type=int, default=50, help="Max iterations (default: 50)")
+    parser.add_argument("--delay", type=int, default=3, help="Seconds between iterations (default: 3)")
+    parser.add_argument("--model", type=str, default=None, help="Model override (e.g. claude-sonnet-4-20250514)")
+    parser.add_argument("--verbose", action="store_true", help="Show assistant text as it streams")
+    args = parser.parse_args()
+
+    if not os.path.exists(PROMPT_FILE):
+        print(f"error: {PROMPT_FILE} not found", file=sys.stderr)
+        sys.exit(1)
+
+    os.makedirs(LOGS_DIR, exist_ok=True)
+    clean_stale_stop()
+    ensure_learnings()
+
+    print(f"Starting loop (max {args.max} iterations, {args.delay}s delay)")
+    total_cost = 0.0
+
+    for i in range(1, args.max + 1):
+        success, log_path = run_iteration(i, model=args.model, verbose=args.verbose)
+
+        if not success:
+            print(f"\nIteration {i} failed")
+            if total_cost > 0:
+                print(f"Total cost: ${total_cost:.4f}")
+            sys.exit(1)
+
+        # Accumulate cost
+        if log_path and os.path.exists(log_path):
+            # Re-read result from jsonl for accurate cost
+            jsonl_path = log_path.replace(".md", ".jsonl")
+            if os.path.exists(jsonl_path):
+                with open(jsonl_path) as f:
+                    for line in f:
+                        try:
+                            obj = json.loads(line)
+                            if obj.get("type") == "result":
+                                total_cost += obj.get("total_cost_usd", 0)
+                        except (json.JSONDecodeError, KeyError):
+                            pass
+
+        # Check for STOP file after each iteration
+        should_stop, exit_code, message = check_stop()
+        if should_stop:
+            print(f"\n{message}")
+            print(f"Stopped after {i} iteration(s), total cost: ${total_cost:.4f}")
+            sys.exit(exit_code)
+
+        if i < args.max:
+            print(f"\nNext iteration in {args.delay}s...")
+            time.sleep(args.delay)
+
+    print(f"\nReached max iterations ({args.max}) without STOP signal")
+    print(f"Total cost: ${total_cost:.4f}")
+    sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
