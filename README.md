@@ -1,6 +1,8 @@
-# Ralph Loop Scaffold
+# Ralph
 
-A lightweight scaffolding for running Claude Code as an autonomous agent loop. Drop it into any project, fill in a spec, generate tasks, and let the agent iterate through them one by one.
+Autonomous agent loop for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Decomposes a spec into tasks, executes them one per iteration with crash recovery and handoff context.
+
+Inspired by [snarktank/ralph](https://github.com/snarktank/ralph), rebuilt from scratch with filesystem-based state, bash task management, and agent-controlled exit signals.
 
 ## What's in the box
 
