@@ -16,7 +16,7 @@ If HANDOFF.md doesn't exist, this is the first iteration. Read `.project/SPEC.md
 ### 2. Pick a Task
 
 ```bash
-.project/task next
+python .project/task next
 ```
 
 This returns the highest-priority task with satisfied dependencies. If it returns an in-progress task, a previous iteration crashed — pick up where it left off.
@@ -30,7 +30,7 @@ echo "DONE: All tasks complete" > .project/STOP
 ### 3. Read the Task
 
 ```bash
-.project/task <ID>
+python .project/task <ID>
 ```
 
 Read the full task file. Understand the acceptance criteria before writing any code.
@@ -38,7 +38,7 @@ Read the full task file. Understand the acceptance criteria before writing any c
 ### 4. Implement
 
 ```bash
-.project/task <ID> progress
+python .project/task <ID> progress
 ```
 
 Mark it in-progress, then implement. Follow existing code patterns. Make the smallest change that satisfies the acceptance criteria.
@@ -55,7 +55,7 @@ Run the project's quality checks (lint, typecheck, test — whatever applies). D
 ### 6. Complete
 
 ```bash
-.project/task <ID> done
+python .project/task <ID> done
 ```
 
 Commit your changes:
@@ -83,13 +83,13 @@ git add -A && git commit -m "feat(<scope>): <ID> - <description>"
 <anything the next iteration needs to know>
 
 ## Remaining Work
-<output of .project/task list>
+<output of python .project/task list>
 ```
 
 ### 8. Check for Completion
 
 ```bash
-.project/task list
+python .project/task list
 ```
 
 If all tasks are done (nothing under OPEN or IN PROGRESS), write a STOP file:
@@ -117,3 +117,4 @@ echo "CLARIFY: <question for the human>" > .project/STOP
 - **Always write HANDOFF.md last.** It's the next iteration's memory.
 - **Don't be clever.** Simple, obvious code that works.
 - **Commit after completing each task.** Never leave uncommitted work.
+- **Use the Python venv.** If a `.venv` directory does not yet exist, create one with `python -m venv .venv` and activate it with `source .venv/Scripts/activate` (Windows) or `source .venv/bin/activate` (Linux/macOS) before installing packages or running Python commands. Always activate the venv before running pip, pytest, ruff, or any project Python code. Check for the venv at the start of every iteration.

@@ -30,7 +30,7 @@ LOGS_DIR = os.path.join(SCRIPT_DIR, "logs")
 
 
 def read_file(path):
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf-8") as f:
         return f.read()
 
 
@@ -42,7 +42,7 @@ def clean_stale_stop():
 
 def ensure_learnings():
     if not os.path.exists(LEARNINGS_FILE):
-        with open(LEARNINGS_FILE, "w") as f:
+        with open(LEARNINGS_FILE, "w", encoding="utf-8") as f:
             f.write("# Learnings\n\nPatterns and gotchas discovered during implementation.\n")
 
 
@@ -178,7 +178,7 @@ def run_iteration(iteration, model=None, verbose=False):
             cwd=PROJECT_DIR,
         )
 
-        with open(jsonl_path, "w") as jsonl_file:
+        with open(jsonl_path, "w", encoding="utf-8") as jsonl_file:
             for raw_line in proc.stdout:
                 line = raw_line.decode("utf-8", errors="replace")
                 # Write raw JSON to log
@@ -244,7 +244,7 @@ def run_iteration(iteration, model=None, verbose=False):
 
 def _write_summary(path, header, model, tools, texts, result, elapsed, error=None):
     """Write a human-readable iteration summary."""
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(f"# {header}\n\n")
         f.write(f"- **Model**: {model}\n")
         f.write(f"- **Duration**: {elapsed:.0f}s\n")
@@ -300,7 +300,7 @@ def main():
             # Re-read result from jsonl for accurate cost
             jsonl_path = log_path.replace(".md", ".jsonl")
             if os.path.exists(jsonl_path):
-                with open(jsonl_path) as f:
+                with open(jsonl_path, encoding="utf-8") as f:
                     for line in f:
                         try:
                             obj = json.loads(line)
