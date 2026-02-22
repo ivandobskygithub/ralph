@@ -8,7 +8,6 @@ import pytest
 
 from arb.signal_engine import (
     PriceUpdate,
-    Signal,
     SignalEngine,
     check_arb,
     compute_edge,
