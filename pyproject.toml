@@ -43,3 +43,6 @@ line-length = 100
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+markers = [
+    "vcr: marks tests as using VCR.py cassettes",
+]

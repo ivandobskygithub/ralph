@@ -1,0 +1,35 @@
+{
+  "id": "0xabc123def456789",
+  "slug": "nba-lal-bos-2026-02-22-v2",
+  "title": "Lakers vs Celtics",
+  "startTime": "2026-02-22T23:30:00Z",
+  "negRisk": false,
+  "gameStatus": "scheduled",
+  "live": false,
+  "spreadsMainLine": -4.5,
+  "totalsMainLine": 220.5,
+  "markets": [
+    {
+      "id": "0xspread001",
+      "sportsMarketType": "spread",
+      "line": -4.5,
+      "outcomes": "[\"Lakers\",\"Celtics\"]",
+      "outcomePrices": "[\"0.52\",\"0.48\"]",
+      "clobTokenIds": "[\"111111\",\"222222\"]",
+      "active": true,
+      "closed": false,
+      "acceptingOrders": true
+    },
+    {
+      "id": "0xtotal001",
+      "sportsMarketType": "total",
+      "line": 220.5,
+      "outcomes": "[\"Over\",\"Under\"]",
+      "outcomePrices": "[\"0.50\",\"0.50\"]",
+      "clobTokenIds": "[\"333333\",\"444444\"]",
+      "active": true,
+      "closed": false,
+      "acceptingOrders": true
+    }
+  ]
+}
