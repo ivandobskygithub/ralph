@@ -17,6 +17,11 @@ Patterns and gotchas discovered during implementation.
 - Use `python .project/task ARB-XXX done` to complete (moves file to `done/`)
 - Do NOT edit frontmatter `status` field — the runner ignores it
 
+## Test fixtures
+- `sample_polymarket_event.json` uses `startTime` but `parse_event()` looks for `startDate`/`start_time` — `start_time` will be `None` after parsing; inject manually for integration tests
+- Fixture markets lack `conditionId` — maps to `condition_id` (NOT NULL in tokens table); backfill for DB-touching tests
+- "GS Warriors" does NOT resolve in registry (only "GSW Warriors") — registry does exact-match lookup on full string
+
 ## Project setup
 - Project uses `uv` with hatchling build system, src layout (`src/arb/`)
 - Entry point: `basketball-arb = "arb.main:main_sync"`
