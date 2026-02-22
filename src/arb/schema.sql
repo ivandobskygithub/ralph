@@ -1,0 +1,102 @@
+PRAGMA journal_mode=WAL;
+PRAGMA foreign_keys=ON;
+
+CREATE TABLE IF NOT EXISTS markets (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    game_key               TEXT UNIQUE NOT NULL,
+    polymarket_event_id    TEXT,
+    polymarket_event_slug  TEXT,
+    kambi_event_id         INTEGER,
+    sport                  TEXT NOT NULL DEFAULT 'basketball',
+    league                 TEXT NOT NULL,
+    home_team_canonical    TEXT NOT NULL,
+    away_team_canonical    TEXT NOT NULL,
+    game_start_time        TEXT,
+    status                 TEXT DEFAULT 'scheduled',
+    created_at             TEXT DEFAULT (datetime('now')),
+    updated_at             TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS tokens (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    market_id              INTEGER NOT NULL REFERENCES markets(id),
+    polymarket_market_id   TEXT NOT NULL,
+    condition_id           TEXT NOT NULL,
+    clob_token_id_yes      TEXT NOT NULL,
+    clob_token_id_no       TEXT NOT NULL,
+    sports_market_type     TEXT NOT NULL,
+    line                   REAL,
+    polymarket_slug        TEXT,
+    kambi_criterion_label  TEXT,
+    kambi_betoffer_id      INTEGER,
+    created_at             TEXT DEFAULT (datetime('now')),
+    UNIQUE(market_id, polymarket_market_id)
+);
+CREATE INDEX IF NOT EXISTS idx_tokens_market ON tokens(market_id);
+CREATE INDEX IF NOT EXISTS idx_tokens_type_line ON tokens(sports_market_type, line);
+
+CREATE TABLE IF NOT EXISTS price_snapshots (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    token_id               INTEGER NOT NULL REFERENCES tokens(id),
+    source                 TEXT NOT NULL,
+    bid_price              REAL,
+    ask_price              REAL,
+    mid_price              REAL,
+    implied_probability    REAL,
+    raw_odds               TEXT,
+    book_depth_json        TEXT,
+    is_stale               INTEGER DEFAULT 0,
+    captured_at            TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_snapshots_token_time ON price_snapshots(token_id, captured_at);
+
+CREATE TABLE IF NOT EXISTS game_states (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    market_id              INTEGER NOT NULL REFERENCES markets(id),
+    period                 TEXT,
+    home_score             INTEGER,
+    away_score             INTEGER,
+    game_clock_minutes     INTEGER,
+    game_clock_seconds     INTEGER,
+    clock_running          INTEGER,
+    is_live                INTEGER DEFAULT 0,
+    raw_json               TEXT,
+    captured_at            TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_game_state_market ON game_states(market_id, captured_at);
+
+CREATE TABLE IF NOT EXISTS signals (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    token_id               INTEGER NOT NULL REFERENCES tokens(id),
+    signal_type            TEXT NOT NULL,
+    severity               TEXT DEFAULT 'info',
+    poly_yes_price         REAL,
+    poly_no_price          REAL,
+    kambi_implied_prob     REAL,
+    edge_pct               REAL,
+    is_actionable          INTEGER DEFAULT 0,
+    acted_on               INTEGER DEFAULT 0,
+    details_json           TEXT,
+    created_at             TEXT DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_signals_actionable ON signals(is_actionable, acted_on);
+
+CREATE TABLE IF NOT EXISTS orders (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    signal_id              INTEGER REFERENCES signals(id),
+    token_id               INTEGER NOT NULL REFERENCES tokens(id),
+    platform               TEXT NOT NULL,
+    side                   TEXT NOT NULL,
+    order_type             TEXT NOT NULL,
+    clob_token_id          TEXT NOT NULL,
+    price                  REAL NOT NULL,
+    size                   REAL NOT NULL,
+    status                 TEXT DEFAULT 'pending',
+    poly_order_id          TEXT,
+    signed_order_json      TEXT,
+    error_msg              TEXT,
+    is_dry_run             INTEGER DEFAULT 1,
+    created_at             TEXT DEFAULT (datetime('now')),
+    updated_at             TEXT DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status, is_dry_run);
