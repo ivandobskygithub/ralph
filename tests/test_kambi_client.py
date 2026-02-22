@@ -1,0 +1,315 @@
+"""Tests for arb.kambi_client — Kambi Offering API integration."""
+
+from __future__ import annotations
+
+import pytest
+import respx
+
+from arb.config import SystemConfig
+from arb.kambi_client import (
+    KambiClient,
+    parse_bet_offer,
+    parse_kambi_event,
+    parse_live_data,
+)
+
+# ---------------------------------------------------------------------------
+# Fixtures
+# ---------------------------------------------------------------------------
+
+BASE_URL = "https://eu-offering-api.kambicdn.com/offering/v2018/sevelevnl"
+
+
+@pytest.fixture
+def config():
+    return SystemConfig()
+
+
+@pytest.fixture
+async def client(config):
+    c = KambiClient(config)
+    async with c as ctx:
+        yield ctx
+
+
+# ---------------------------------------------------------------------------
+# parse_live_data tests
+# ---------------------------------------------------------------------------
+
+
+class TestParseLiveData:
+    def test_full_live_data(self):
+        raw = {
+            "matchClock": {
+                "period": "SECOND_QUARTER",
+                "minute": 8,
+                "second": 42,
+                "running": True,
+            },
+            "score": {"home": "52", "away": "48"},
+        }
+        result = parse_live_data(raw)
+        assert result == {
+            "period": "Q2",
+            "home_score": 52,
+            "away_score": 48,
+            "clock_minutes": 8,
+            "clock_seconds": 42,
+            "clock_running": True,
+        }
+
+    def test_none_returns_none(self):
+        assert parse_live_data(None) is None
+
+    def test_empty_dict_returns_none(self):
+        assert parse_live_data({}) is None
+
+    def test_overtime_period(self):
+        raw = {
+            "matchClock": {"period": "OVERTIME", "minute": 3, "second": 15, "running": False},
+            "score": {"home": "110", "away": "110"},
+        }
+        result = parse_live_data(raw)
+        assert result["period"] == "OT"
+
+    def test_all_period_mappings(self):
+        mappings = {
+            "FIRST_QUARTER": "Q1",
+            "SECOND_QUARTER": "Q2",
+            "THIRD_QUARTER": "Q3",
+            "FOURTH_QUARTER": "Q4",
+            "FIRST_HALF": "H1",
+            "SECOND_HALF": "H2",
+            "OVERTIME": "OT",
+            "EXTRA_TIME": "OT",
+        }
+        for kambi_period, expected in mappings.items():
+            raw = {
+                "matchClock": {"period": kambi_period, "minute": 0, "second": 0, "running": False},
+                "score": {"home": "0", "away": "0"},
+            }
+            assert parse_live_data(raw)["period"] == expected
+
+
+# ---------------------------------------------------------------------------
+# parse_bet_offer tests
+# ---------------------------------------------------------------------------
+
+
+class TestParseBetOffer:
+    def test_moneyline(self):
+        raw = {
+            "criterion": {"englishLabel": "Moneyline"},
+            "outcomes": [
+                {"label": "Lakers", "participant": "LA Lakers", "type": "OT_ONE", "odds": 1910},
+                {"label": "Celtics", "participant": "Boston Celtics", "type": "OT_TWO", "odds": 1950},
+            ],
+            "suspended": False,
+            "open": True,
+        }
+        result = parse_bet_offer(raw)
+        assert result["criterion_label"] == "Moneyline"
+        assert result["market_type"] == "moneyline"
+        assert result["suspended"] is False
+        assert result["open"] is True
+
+    def test_odds_conversion(self):
+        raw = {
+            "criterion": {"englishLabel": "Moneyline"},
+            "outcomes": [{"label": "Team", "participant": "", "type": "", "odds": 1910}],
+        }
+        result = parse_bet_offer(raw)
+        o = result["outcomes"][0]
+        assert o["odds_decimal"] == 1.91
+        assert abs(o["implied_prob"] - (1.0 / 1.91)) < 0.0001
+
+    def test_spread_market_type(self):
+        raw = {
+            "criterion": {"englishLabel": "Point Spread - Inc. OT"},
+            "outcomes": [
+                {"label": "-5.5", "participant": "Lakers", "type": "OT_ONE", "odds": 1900, "line": -5500},
+            ],
+        }
+        result = parse_bet_offer(raw)
+        assert result["market_type"] == "spread"
+
+    def test_line_conversion(self):
+        raw = {
+            "criterion": {"englishLabel": "Point Spread"},
+            "outcomes": [
+                {"label": "-5.5", "participant": "Team", "type": "", "odds": 1900, "line": -5500},
+            ],
+        }
+        result = parse_bet_offer(raw)
+        assert result["outcomes"][0]["line_points"] == -5.5
+
+    def test_total_market_type(self):
+        raw = {
+            "criterion": {"englishLabel": "Total Points - Inc. OT"},
+            "outcomes": [
+                {"label": "Over 220.5", "participant": "", "type": "OT_OVER", "odds": 1850, "line": 220500},
+            ],
+        }
+        result = parse_bet_offer(raw)
+        assert result["market_type"] == "total"
+
+    def test_unknown_market_type(self):
+        raw = {
+            "criterion": {"englishLabel": "First Basket Scorer"},
+            "outcomes": [],
+        }
+        result = parse_bet_offer(raw)
+        assert result["market_type"] == "other"
+
+    def test_no_line(self):
+        raw = {
+            "criterion": {"englishLabel": "Moneyline"},
+            "outcomes": [{"label": "T", "participant": "", "type": "", "odds": 2000}],
+        }
+        result = parse_bet_offer(raw)
+        assert result["outcomes"][0]["line_points"] is None
+
+
+# ---------------------------------------------------------------------------
+# parse_kambi_event tests
+# ---------------------------------------------------------------------------
+
+
+def _make_kambi_event(**overrides):
+    base = {
+        "event": {
+            "id": 12345,
+            "name": "Lakers - Celtics",
+            "englishName": "Lakers vs Celtics",
+            "homeName": "Los Angeles Lakers",
+            "awayName": "Boston Celtics",
+            "start": "2025-01-15T02:00:00Z",
+            "path": [
+                {"termKey": "basketball"},
+                {"termKey": "nba"},
+            ],
+        },
+        "betOffers": [],
+        "liveData": None,
+    }
+    base.update(overrides)
+    return base
+
+
+class TestParseKambiEvent:
+    def test_basic_fields(self):
+        raw = _make_kambi_event()
+        result = parse_kambi_event(raw)
+        assert result["event_id"] == 12345
+        assert result["name"] == "Lakers - Celtics"
+        assert result["english_name"] == "Lakers vs Celtics"
+        assert result["home_name"] == "Los Angeles Lakers"
+        assert result["away_name"] == "Boston Celtics"
+        assert result["start_time"] == "2025-01-15T02:00:00Z"
+        assert result["league"] == "nba"
+
+    def test_ncaab_league(self):
+        raw = _make_kambi_event()
+        raw["event"]["path"] = [{"termKey": "basketball"}, {"termKey": "ncaab"}]
+        result = parse_kambi_event(raw)
+        assert result["league"] == "ncaab"
+
+    def test_no_live_data(self):
+        raw = _make_kambi_event()
+        result = parse_kambi_event(raw)
+        assert result["live_data"] is None
+
+    def test_with_bet_offers(self):
+        raw = _make_kambi_event(betOffers=[
+            {
+                "criterion": {"englishLabel": "Moneyline"},
+                "outcomes": [{"label": "T", "participant": "", "type": "", "odds": 1900}],
+                "suspended": False,
+                "open": True,
+            }
+        ])
+        result = parse_kambi_event(raw)
+        assert len(result["bet_offers"]) == 1
+        assert result["bet_offers"][0]["market_type"] == "moneyline"
+
+
+# ---------------------------------------------------------------------------
+# KambiClient HTTP tests (mocked)
+# ---------------------------------------------------------------------------
+
+
+class TestKambiClientHTTP:
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_get_nba_events_url(self, client):
+        route = respx.get(
+            f"{BASE_URL}/listView/basketball/nba/all/all/matches.json",
+        ).respond(json={"events": [{"event": {"id": 1}}]})
+
+        result = await client.get_nba_events()
+        assert route.called
+        assert len(result) == 1
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_get_ncaab_events_url(self, client):
+        route = respx.get(
+            f"{BASE_URL}/listView/basketball/ncaab/all/all/matches.json",
+        ).respond(json={"events": []})
+
+        result = await client.get_ncaab_events()
+        assert route.called
+        assert result == []
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_get_live_basketball_events(self, client):
+        respx.get(f"{BASE_URL}/event/live/open.json").respond(json={
+            "events": [
+                {"event": {"id": 1, "path": [{"termKey": "basketball"}, {"termKey": "nba"}]}},
+                {"event": {"id": 2, "path": [{"termKey": "football"}]}},
+                {"event": {"id": 3, "path": [{"termKey": "basketball"}, {"termKey": "ncaab"}]}},
+            ]
+        })
+
+        result = await client.get_live_basketball_events()
+        assert len(result) == 2
+        event_ids = [e["event"]["id"] for e in result]
+        assert 1 in event_ids
+        assert 3 in event_ids
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_get_bet_offers(self, client):
+        respx.get(f"{BASE_URL}/betoffer/event/12345.json").respond(json={
+            "betOffers": [
+                {"criterion": {"englishLabel": "Moneyline"}, "outcomes": []},
+            ]
+        })
+
+        result = await client.get_bet_offers(12345)
+        assert len(result) == 1
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_http_error_raises(self, client):
+        respx.get(
+            f"{BASE_URL}/listView/basketball/nba/all/all/matches.json",
+        ).respond(status_code=500)
+
+        with pytest.raises(Exception):
+            await client.get_nba_events()
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_default_headers(self, client):
+        route = respx.get(
+            f"{BASE_URL}/listView/basketball/nba/all/all/matches.json",
+        ).respond(json={"events": []})
+
+        await client.get_nba_events()
+        assert route.called
+        request = route.calls[0].request
+        assert request.headers["origin"] == "https://www.seveleven.nl"
+        assert request.headers["referer"] == "https://www.seveleven.nl/"
+        assert request.headers["accept"] == "application/json"
