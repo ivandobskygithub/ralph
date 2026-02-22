@@ -1,43 +1,33 @@
 # Handoff
 
 ## Last Completed
-ARB-009 — Async pipeline, producers/consumers, and main application loop. Created `PolymarketWSClient` (ws_client.py) with exponential backoff reconnect, `pipeline.py` with kambi_poller, polymarket_discovery_poller, signal_consumer, order_consumer, and updated `main.py` with full startup sequence including graceful shutdown. 20 new tests, 167 total passing.
+ARB-010 — Test infrastructure with VCR.py config, conftest.py, and fixture files. Created `tests/conftest.py` with session-scoped fixtures (team_registry, sample_polymarket_event, sample_kambi_event, vcr_config), added pytest markers config to pyproject.toml, created realistic JSON fixtures for Polymarket and Kambi events, and set up cassette directories.
 
 ## Files Changed
-- src/arb/ws_client.py (new — PolymarketWSClient with reconnect)
-- src/arb/pipeline.py (new — pollers, consumers, queue constants)
-- src/arb/main.py (updated — full startup/shutdown sequence)
-- tests/test_ws_client.py (new — 10 tests)
-- tests/test_pipeline.py (new — 10 tests)
-- .project/tasks/done/ARB-009.md (moved from tasks/)
+- pyproject.toml (added markers config)
+- tests/conftest.py (new — shared fixtures and VCR.py config)
+- tests/fixtures/sample_polymarket_event.json (new — synthetic NBA event)
+- tests/fixtures/sample_kambi_event.json (new — synthetic Kambi event)
+- tests/cassettes/polymarket/.gitkeep (new)
+- tests/cassettes/kambi/.gitkeep (new)
+- .project/tasks/done/ARB-010.md (moved from tasks/)
 
 ## Context for Next Iteration
 - venv is at `.venv/`, activate with `source .venv/Scripts/activate`
 - Bash tool has issues with shell builtins — use absolute path: `D:/development/basketball/.venv/Scripts/python.exe`
 - Task runner uses file-based state: `.md` = open, `.progress.md` = in-progress, `done/*.md` = done
-- Next open task: ARB-010 (Test infrastructure — VCR.py config, conftest.py, fixture files)
-- ARB-011, ARB-012, ARB-013 are blocked by ARB-010
-- ARB-014 (end-to-end test) is blocked by ARB-009 (done) + ARB-011–013
-- Pipeline uses asyncio.Queue with put_nowait + QueueFull logging for backpressure
-- KambiClient is an async context manager (async with kambi_client)
-- WebSocket tests use _FakeWS helper class for mocking async iteration
-- All 167 tests passing, ruff lint clean
+- ARB-011, ARB-012, ARB-013 are now unblocked (ARB-010 done)
+- ARB-014 (end-to-end test) is blocked by ARB-011, ARB-012, ARB-013
+- Pre-existing lint warnings in test_pipeline.py, test_signal_engine.py, test_ws_client.py (unused imports) — not addressed per "don't fix unrelated things" rule
+- Fixtures: `sample_polymarket_event["markets"][0]["outcomes"]` is a string (JSON-serialized), `sample_kambi_event["betOffers"][0]["outcomes"][0]["odds"]` is an integer (1910)
+- All 167 tests passing, conftest.py lint clean
 
 ## Remaining Work
 OPEN:
-- ARB-010: Test infrastructure — VCR.py config, conftest.py, and fixture files
-- ARB-011: Tests for PolymarketClient, KambiClient, and odds conversion (blocked by ARB-010)
-- ARB-012: Tests for TeamRegistry and GameMatcher (blocked by ARB-010)
-- ARB-013: Tests for SignalEngine and OrderManager (blocked by ARB-010)
-- ARB-014: End-to-end pipeline test (blocked by ARB-009, ARB-011–013)
+- ARB-011: Tests for PolymarketClient, KambiClient, and odds conversion
+- ARB-012: Tests for TeamRegistry and GameMatcher
+- ARB-013: Tests for SignalEngine and OrderManager
+- ARB-014: End-to-end pipeline test (blocked by ARB-011, ARB-012, ARB-013)
 
 DONE:
-- ARB-001: Project setup
-- ARB-002: SQLite schema and StateStore
-- ARB-003: Team Registry
-- ARB-004: PolymarketClient and odds conversion
-- ARB-005: KambiClient and Offering API
-- ARB-006: GameMatcher — cross-platform alignment
-- ARB-007: SignalEngine — arbitrage detection and signal generation
-- ARB-008: OrderManager — py-clob-client order creation with dry-run mode
-- ARB-009: Async pipeline, producers/consumers, and main application loop
+- ARB-001 through ARB-010 all complete

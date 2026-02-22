@@ -233,6 +233,57 @@ class TestParseKambiEvent:
         assert result["bet_offers"][0]["market_type"] == "moneyline"
 
 
+class TestParseWithFixture:
+    """Tests using the sample_kambi_event fixture from conftest."""
+
+    def test_parse_bet_offer_spread(self, sample_kambi_event):
+        offer_raw = sample_kambi_event["betOffers"][0]
+        result = parse_bet_offer(offer_raw)
+        assert result["market_type"] == "spread"
+        assert result["suspended"] is False
+
+    def test_parse_bet_offer_odds_decimal(self, sample_kambi_event):
+        offer = parse_bet_offer(sample_kambi_event["betOffers"][0])
+        outcome = offer["outcomes"][0]
+        assert outcome["odds_decimal"] == 1.91
+        assert abs(outcome["implied_prob"] - 0.5236) < 0.0001
+
+    def test_parse_bet_offer_line_points(self, sample_kambi_event):
+        offer = parse_bet_offer(sample_kambi_event["betOffers"][0])
+        home_outcome = next(o for o in offer["outcomes"] if "HOME" in o["type"])
+        assert home_outcome["line_points"] == -4.5
+
+    def test_parse_live_data_period_mapping(self):
+        raw = {
+            "matchClock": {"period": "SECOND_QUARTER", "minute": 8, "second": 42, "running": True},
+            "score": {"home": "52", "away": "48"},
+        }
+        result = parse_live_data(raw)
+        assert result["period"] == "Q2"
+        assert result["home_score"] == 52
+        assert result["clock_minutes"] == 8
+
+    def test_parse_live_data_none(self):
+        assert parse_live_data(None) is None
+
+    def test_parse_kambi_event_extracts_league(self, sample_kambi_event):
+        result = parse_kambi_event(sample_kambi_event)
+        assert result["league"] == "nba"
+
+    def test_parse_kambi_event_names(self, sample_kambi_event):
+        result = parse_kambi_event(sample_kambi_event)
+        assert result["home_name"] == "BOS Celtics"
+        assert result["away_name"] == "LAL Lakers"
+
+    def test_parse_kambi_event_bet_offers_count(self, sample_kambi_event):
+        result = parse_kambi_event(sample_kambi_event)
+        assert len(result["bet_offers"]) == 2
+
+    def test_parse_kambi_event_no_live_data(self, sample_kambi_event):
+        result = parse_kambi_event(sample_kambi_event)
+        assert result["live_data"] is None
+
+
 # ---------------------------------------------------------------------------
 # KambiClient HTTP tests (mocked)
 # ---------------------------------------------------------------------------

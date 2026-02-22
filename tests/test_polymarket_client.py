@@ -131,6 +131,41 @@ class TestParseEvent:
         assert result["markets"][0]["line"] is None
 
 
+class TestParseEventWithFixture:
+    """Tests using the sample_polymarket_event fixture from conftest."""
+
+    def test_deserializes_outcomes(self, sample_polymarket_event):
+        result = parse_event(sample_polymarket_event)
+        spread = next(m for m in result["markets"] if m["sports_market_type"] == "spread")
+        assert isinstance(spread["clob_token_ids"], list)
+        assert len(spread["clob_token_ids"]) == 2
+        assert isinstance(spread["outcomes"], list)
+        assert spread["outcomes"] == ["Lakers", "Celtics"]
+
+    def test_line_is_float(self, sample_polymarket_event):
+        result = parse_event(sample_polymarket_event)
+        spread = next(m for m in result["markets"] if m["sports_market_type"] == "spread")
+        assert isinstance(spread["line"], float)
+        assert spread["line"] == -4.5
+
+    def test_outcome_prices_are_floats(self, sample_polymarket_event):
+        result = parse_event(sample_polymarket_event)
+        market = result["markets"][0]
+        assert all(isinstance(p, float) for p in market["outcome_prices"])
+
+    def test_total_market_parsed(self, sample_polymarket_event):
+        result = parse_event(sample_polymarket_event)
+        total = next(m for m in result["markets"] if m["sports_market_type"] == "total")
+        assert total["line"] == 220.5
+        assert total["outcomes"] == ["Over", "Under"]
+
+    def test_top_level_fields(self, sample_polymarket_event):
+        result = parse_event(sample_polymarket_event)
+        assert result["id"] == "0xabc123def456789"
+        assert result["slug"] == "nba-lal-bos-2026-02-22-v2"
+        assert result["title"] == "Lakers vs Celtics"
+
+
 # ---------------------------------------------------------------------------
 # Gamma API method tests (mocked HTTP)
 # ---------------------------------------------------------------------------
@@ -234,3 +269,16 @@ class TestGammaAPI:
 
         with pytest.raises(httpx.HTTPStatusError):
             await client.get_nba_events()
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_get_nba_events_with_fixture(self, client, sample_polymarket_event):
+        """Verify get_nba_events returns the full event payload."""
+        respx.get(
+            f"{GAMMA_URL}/events",
+            params={"tag": "nba", "active": "true", "closed": "false"},
+        ).respond(json=[sample_polymarket_event])
+
+        events = await client.get_nba_events()
+        assert len(events) == 1
+        assert events[0]["title"] == "Lakers vs Celtics"
