@@ -1,0 +1,622 @@
+[
+  {
+    "canonical": "ducks",
+    "full_name": "Anaheim Ducks",
+    "city": "Anaheim",
+    "mascot": "Ducks",
+    "abbreviations": [
+      "ANA",
+      "ana"
+    ],
+    "polymarket_names": [
+      "Ducks",
+      "Anaheim Ducks"
+    ],
+    "kambi_names": [
+      "ANA Ducks",
+      "Anaheim Ducks"
+    ],
+    "polymarket_slug_abbr": "ana"
+  },
+  {
+    "canonical": "bruins",
+    "full_name": "Boston Bruins",
+    "city": "Boston",
+    "mascot": "Bruins",
+    "abbreviations": [
+      "BOS",
+      "bos"
+    ],
+    "polymarket_names": [
+      "Bruins",
+      "Boston Bruins"
+    ],
+    "kambi_names": [
+      "BOS Bruins",
+      "Boston Bruins"
+    ],
+    "polymarket_slug_abbr": "bos"
+  },
+  {
+    "canonical": "sabres",
+    "full_name": "Buffalo Sabres",
+    "city": "Buffalo",
+    "mascot": "Sabres",
+    "abbreviations": [
+      "BUF",
+      "buf"
+    ],
+    "polymarket_names": [
+      "Sabres",
+      "Buffalo Sabres"
+    ],
+    "kambi_names": [
+      "BUF Sabres",
+      "Buffalo Sabres"
+    ],
+    "polymarket_slug_abbr": "buf"
+  },
+  {
+    "canonical": "flames",
+    "full_name": "Calgary Flames",
+    "city": "Calgary",
+    "mascot": "Flames",
+    "abbreviations": [
+      "CGY",
+      "cgy"
+    ],
+    "polymarket_names": [
+      "Flames",
+      "Calgary Flames"
+    ],
+    "kambi_names": [
+      "CGY Flames",
+      "Calgary Flames"
+    ],
+    "polymarket_slug_abbr": "cgy"
+  },
+  {
+    "canonical": "hurricanes",
+    "full_name": "Carolina Hurricanes",
+    "city": "Carolina",
+    "mascot": "Hurricanes",
+    "abbreviations": [
+      "CAR",
+      "car"
+    ],
+    "polymarket_names": [
+      "Hurricanes",
+      "Carolina Hurricanes"
+    ],
+    "kambi_names": [
+      "CAR Hurricanes",
+      "Carolina Hurricanes"
+    ],
+    "polymarket_slug_abbr": "car"
+  },
+  {
+    "canonical": "blackhawks",
+    "full_name": "Chicago Blackhawks",
+    "city": "Chicago",
+    "mascot": "Blackhawks",
+    "abbreviations": [
+      "CHI",
+      "chi"
+    ],
+    "polymarket_names": [
+      "Blackhawks",
+      "Chicago Blackhawks"
+    ],
+    "kambi_names": [
+      "CHI Blackhawks",
+      "Chicago Blackhawks"
+    ],
+    "polymarket_slug_abbr": "chi"
+  },
+  {
+    "canonical": "avalanche",
+    "full_name": "Colorado Avalanche",
+    "city": "Colorado",
+    "mascot": "Avalanche",
+    "abbreviations": [
+      "COL",
+      "col"
+    ],
+    "polymarket_names": [
+      "Avalanche",
+      "Colorado Avalanche"
+    ],
+    "kambi_names": [
+      "COL Avalanche",
+      "Colorado Avalanche"
+    ],
+    "polymarket_slug_abbr": "col"
+  },
+  {
+    "canonical": "blue jackets",
+    "full_name": "Columbus Blue Jackets",
+    "city": "Columbus",
+    "mascot": "Blue Jackets",
+    "abbreviations": [
+      "CBJ",
+      "cbj"
+    ],
+    "polymarket_names": [
+      "Blue Jackets",
+      "Columbus Blue Jackets"
+    ],
+    "kambi_names": [
+      "CBJ Blue Jackets",
+      "Columbus Blue Jackets"
+    ],
+    "polymarket_slug_abbr": "cbj"
+  },
+  {
+    "canonical": "stars",
+    "full_name": "Dallas Stars",
+    "city": "Dallas",
+    "mascot": "Stars",
+    "abbreviations": [
+      "DAL",
+      "dal"
+    ],
+    "polymarket_names": [
+      "Stars",
+      "Dallas Stars"
+    ],
+    "kambi_names": [
+      "DAL Stars",
+      "Dallas Stars"
+    ],
+    "polymarket_slug_abbr": "dal"
+  },
+  {
+    "canonical": "red wings",
+    "full_name": "Detroit Red Wings",
+    "city": "Detroit",
+    "mascot": "Red Wings",
+    "abbreviations": [
+      "DET",
+      "det"
+    ],
+    "polymarket_names": [
+      "Red Wings",
+      "Detroit Red Wings"
+    ],
+    "kambi_names": [
+      "DET Red Wings",
+      "Detroit Red Wings"
+    ],
+    "polymarket_slug_abbr": "det"
+  },
+  {
+    "canonical": "oilers",
+    "full_name": "Edmonton Oilers",
+    "city": "Edmonton",
+    "mascot": "Oilers",
+    "abbreviations": [
+      "EDM",
+      "edm"
+    ],
+    "polymarket_names": [
+      "Oilers",
+      "Edmonton Oilers"
+    ],
+    "kambi_names": [
+      "EDM Oilers",
+      "Edmonton Oilers"
+    ],
+    "polymarket_slug_abbr": "edm"
+  },
+  {
+    "canonical": "panthers",
+    "full_name": "Florida Panthers",
+    "city": "Florida",
+    "mascot": "Panthers",
+    "abbreviations": [
+      "FLA",
+      "fla"
+    ],
+    "polymarket_names": [
+      "Panthers",
+      "Florida Panthers"
+    ],
+    "kambi_names": [
+      "FLA Panthers",
+      "Florida Panthers"
+    ],
+    "polymarket_slug_abbr": "fla"
+  },
+  {
+    "canonical": "kings",
+    "full_name": "Los Angeles Kings",
+    "city": "Los Angeles",
+    "mascot": "Kings",
+    "abbreviations": [
+      "LAK",
+      "lak"
+    ],
+    "polymarket_names": [
+      "Kings",
+      "Los Angeles Kings"
+    ],
+    "kambi_names": [
+      "LAK Kings",
+      "Los Angeles Kings",
+      "LA Kings"
+    ],
+    "polymarket_slug_abbr": "lak"
+  },
+  {
+    "canonical": "wild",
+    "full_name": "Minnesota Wild",
+    "city": "Minnesota",
+    "mascot": "Wild",
+    "abbreviations": [
+      "MIN",
+      "min"
+    ],
+    "polymarket_names": [
+      "Wild",
+      "Minnesota Wild"
+    ],
+    "kambi_names": [
+      "MIN Wild",
+      "Minnesota Wild"
+    ],
+    "polymarket_slug_abbr": "min"
+  },
+  {
+    "canonical": "canadiens",
+    "full_name": "Montreal Canadiens",
+    "city": "Montreal",
+    "mascot": "Canadiens",
+    "abbreviations": [
+      "MTL",
+      "mtl"
+    ],
+    "polymarket_names": [
+      "Canadiens",
+      "Montreal Canadiens"
+    ],
+    "kambi_names": [
+      "MTL Canadiens",
+      "Montreal Canadiens"
+    ],
+    "polymarket_slug_abbr": "mtl"
+  },
+  {
+    "canonical": "predators",
+    "full_name": "Nashville Predators",
+    "city": "Nashville",
+    "mascot": "Predators",
+    "abbreviations": [
+      "NSH",
+      "nsh"
+    ],
+    "polymarket_names": [
+      "Predators",
+      "Nashville Predators"
+    ],
+    "kambi_names": [
+      "NSH Predators",
+      "Nashville Predators"
+    ],
+    "polymarket_slug_abbr": "nsh"
+  },
+  {
+    "canonical": "devils",
+    "full_name": "New Jersey Devils",
+    "city": "New Jersey",
+    "mascot": "Devils",
+    "abbreviations": [
+      "NJD",
+      "njd"
+    ],
+    "polymarket_names": [
+      "Devils",
+      "New Jersey Devils"
+    ],
+    "kambi_names": [
+      "NJD Devils",
+      "New Jersey Devils",
+      "NJ Devils"
+    ],
+    "polymarket_slug_abbr": "njd"
+  },
+  {
+    "canonical": "islanders",
+    "full_name": "New York Islanders",
+    "city": "New York",
+    "mascot": "Islanders",
+    "abbreviations": [
+      "NYI",
+      "nyi"
+    ],
+    "polymarket_names": [
+      "Islanders",
+      "New York Islanders"
+    ],
+    "kambi_names": [
+      "NYI Islanders",
+      "New York Islanders",
+      "NY Islanders"
+    ],
+    "polymarket_slug_abbr": "nyi"
+  },
+  {
+    "canonical": "rangers",
+    "full_name": "New York Rangers",
+    "city": "New York",
+    "mascot": "Rangers",
+    "abbreviations": [
+      "NYR",
+      "nyr"
+    ],
+    "polymarket_names": [
+      "Rangers",
+      "New York Rangers"
+    ],
+    "kambi_names": [
+      "NYR Rangers",
+      "New York Rangers",
+      "NY Rangers"
+    ],
+    "polymarket_slug_abbr": "nyr"
+  },
+  {
+    "canonical": "senators",
+    "full_name": "Ottawa Senators",
+    "city": "Ottawa",
+    "mascot": "Senators",
+    "abbreviations": [
+      "OTT",
+      "ott"
+    ],
+    "polymarket_names": [
+      "Senators",
+      "Ottawa Senators"
+    ],
+    "kambi_names": [
+      "OTT Senators",
+      "Ottawa Senators"
+    ],
+    "polymarket_slug_abbr": "ott"
+  },
+  {
+    "canonical": "flyers",
+    "full_name": "Philadelphia Flyers",
+    "city": "Philadelphia",
+    "mascot": "Flyers",
+    "abbreviations": [
+      "PHI",
+      "phi"
+    ],
+    "polymarket_names": [
+      "Flyers",
+      "Philadelphia Flyers"
+    ],
+    "kambi_names": [
+      "PHI Flyers",
+      "Philadelphia Flyers"
+    ],
+    "polymarket_slug_abbr": "phi"
+  },
+  {
+    "canonical": "penguins",
+    "full_name": "Pittsburgh Penguins",
+    "city": "Pittsburgh",
+    "mascot": "Penguins",
+    "abbreviations": [
+      "PIT",
+      "pit"
+    ],
+    "polymarket_names": [
+      "Penguins",
+      "Pittsburgh Penguins"
+    ],
+    "kambi_names": [
+      "PIT Penguins",
+      "Pittsburgh Penguins"
+    ],
+    "polymarket_slug_abbr": "pit"
+  },
+  {
+    "canonical": "sharks",
+    "full_name": "San Jose Sharks",
+    "city": "San Jose",
+    "mascot": "Sharks",
+    "abbreviations": [
+      "SJS",
+      "sjs"
+    ],
+    "polymarket_names": [
+      "Sharks",
+      "San Jose Sharks"
+    ],
+    "kambi_names": [
+      "SJS Sharks",
+      "San Jose Sharks",
+      "SJ Sharks",
+      "San Jos\u00e9 Sharks"
+    ],
+    "polymarket_slug_abbr": "sjs"
+  },
+  {
+    "canonical": "kraken",
+    "full_name": "Seattle Kraken",
+    "city": "Seattle",
+    "mascot": "Kraken",
+    "abbreviations": [
+      "SEA",
+      "sea"
+    ],
+    "polymarket_names": [
+      "Kraken",
+      "Seattle Kraken"
+    ],
+    "kambi_names": [
+      "SEA Kraken",
+      "Seattle Kraken"
+    ],
+    "polymarket_slug_abbr": "sea"
+  },
+  {
+    "canonical": "blues",
+    "full_name": "St. Louis Blues",
+    "city": "St. Louis",
+    "mascot": "Blues",
+    "abbreviations": [
+      "STL",
+      "stl"
+    ],
+    "polymarket_names": [
+      "Blues",
+      "St. Louis Blues"
+    ],
+    "kambi_names": [
+      "STL Blues",
+      "St. Louis Blues"
+    ],
+    "polymarket_slug_abbr": "stl"
+  },
+  {
+    "canonical": "lightning",
+    "full_name": "Tampa Bay Lightning",
+    "city": "Tampa Bay",
+    "mascot": "Lightning",
+    "abbreviations": [
+      "TBL",
+      "tbl"
+    ],
+    "polymarket_names": [
+      "Lightning",
+      "Tampa Bay Lightning"
+    ],
+    "kambi_names": [
+      "TBL Lightning",
+      "Tampa Bay Lightning",
+      "TB Lightning"
+    ],
+    "polymarket_slug_abbr": "tbl"
+  },
+  {
+    "canonical": "maple leafs",
+    "full_name": "Toronto Maple Leafs",
+    "city": "Toronto",
+    "mascot": "Maple Leafs",
+    "abbreviations": [
+      "TOR",
+      "tor"
+    ],
+    "polymarket_names": [
+      "Maple Leafs",
+      "Toronto Maple Leafs"
+    ],
+    "kambi_names": [
+      "TOR Maple Leafs",
+      "Toronto Maple Leafs"
+    ],
+    "polymarket_slug_abbr": "tor"
+  },
+  {
+    "canonical": "mammoth",
+    "full_name": "Utah Mammoth",
+    "city": "Utah",
+    "mascot": "Mammoth",
+    "abbreviations": [
+      "UTA",
+      "uta"
+    ],
+    "polymarket_names": [
+      "Mammoth",
+      "Utah Mammoth",
+      "Hockey Club",
+      "Utah Hockey Club"
+    ],
+    "kambi_names": [
+      "UTA Mammoth",
+      "Utah Mammoth",
+      "UTA Hockey Club",
+      "Utah Hockey Club"
+    ],
+    "polymarket_slug_abbr": "uta"
+  },
+  {
+    "canonical": "canucks",
+    "full_name": "Vancouver Canucks",
+    "city": "Vancouver",
+    "mascot": "Canucks",
+    "abbreviations": [
+      "VAN",
+      "van"
+    ],
+    "polymarket_names": [
+      "Canucks",
+      "Vancouver Canucks"
+    ],
+    "kambi_names": [
+      "VAN Canucks",
+      "Vancouver Canucks"
+    ],
+    "polymarket_slug_abbr": "van"
+  },
+  {
+    "canonical": "golden knights",
+    "full_name": "Vegas Golden Knights",
+    "city": "Vegas",
+    "mascot": "Golden Knights",
+    "abbreviations": [
+      "VGK",
+      "vgk"
+    ],
+    "polymarket_names": [
+      "Golden Knights",
+      "Vegas Golden Knights"
+    ],
+    "kambi_names": [
+      "VGK Golden Knights",
+      "Vegas Golden Knights",
+      "VGS Golden Knights"
+    ],
+    "polymarket_slug_abbr": "vgk"
+  },
+  {
+    "canonical": "capitals",
+    "full_name": "Washington Capitals",
+    "city": "Washington",
+    "mascot": "Capitals",
+    "abbreviations": [
+      "WSH",
+      "wsh"
+    ],
+    "polymarket_names": [
+      "Capitals",
+      "Washington Capitals"
+    ],
+    "kambi_names": [
+      "WSH Capitals",
+      "Washington Capitals"
+    ],
+    "polymarket_slug_abbr": "wsh"
+  },
+  {
+    "canonical": "jets",
+    "full_name": "Winnipeg Jets",
+    "city": "Winnipeg",
+    "mascot": "Jets",
+    "abbreviations": [
+      "WPG",
+      "wpg"
+    ],
+    "polymarket_names": [
+      "Jets",
+      "Winnipeg Jets"
+    ],
+    "kambi_names": [
+      "WPG Jets",
+      "Winnipeg Jets"
+    ],
+    "polymarket_slug_abbr": "wpg"
+  }
+]

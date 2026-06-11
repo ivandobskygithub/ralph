@@ -4,9 +4,18 @@
     "full_name": "Atlanta Hawks",
     "city": "Atlanta",
     "mascot": "Hawks",
-    "abbreviations": ["ATL", "atl"],
-    "polymarket_names": ["Hawks", "Atlanta Hawks"],
-    "kambi_names": ["ATL Hawks", "Atlanta Hawks"],
+    "abbreviations": [
+      "ATL",
+      "atl"
+    ],
+    "polymarket_names": [
+      "Hawks",
+      "Atlanta Hawks"
+    ],
+    "kambi_names": [
+      "ATL Hawks",
+      "Atlanta Hawks"
+    ],
     "polymarket_slug_abbr": "atl"
   },
   {
@@ -14,9 +23,18 @@
     "full_name": "Boston Celtics",
     "city": "Boston",
     "mascot": "Celtics",
-    "abbreviations": ["BOS", "bos"],
-    "polymarket_names": ["Celtics", "Boston Celtics"],
-    "kambi_names": ["BOS Celtics", "Boston Celtics"],
+    "abbreviations": [
+      "BOS",
+      "bos"
+    ],
+    "polymarket_names": [
+      "Celtics",
+      "Boston Celtics"
+    ],
+    "kambi_names": [
+      "BOS Celtics",
+      "Boston Celtics"
+    ],
     "polymarket_slug_abbr": "bos"
   },
   {
@@ -24,9 +42,18 @@
     "full_name": "Brooklyn Nets",
     "city": "Brooklyn",
     "mascot": "Nets",
-    "abbreviations": ["BKN", "bkn"],
-    "polymarket_names": ["Nets", "Brooklyn Nets"],
-    "kambi_names": ["BKN Nets", "Brooklyn Nets"],
+    "abbreviations": [
+      "BKN",
+      "bkn"
+    ],
+    "polymarket_names": [
+      "Nets",
+      "Brooklyn Nets"
+    ],
+    "kambi_names": [
+      "BKN Nets",
+      "Brooklyn Nets"
+    ],
     "polymarket_slug_abbr": "bkn"
   },
   {
@@ -34,9 +61,18 @@
     "full_name": "Charlotte Hornets",
     "city": "Charlotte",
     "mascot": "Hornets",
-    "abbreviations": ["CHA", "cha"],
-    "polymarket_names": ["Hornets", "Charlotte Hornets"],
-    "kambi_names": ["CHA Hornets", "Charlotte Hornets"],
+    "abbreviations": [
+      "CHA",
+      "cha"
+    ],
+    "polymarket_names": [
+      "Hornets",
+      "Charlotte Hornets"
+    ],
+    "kambi_names": [
+      "CHA Hornets",
+      "Charlotte Hornets"
+    ],
     "polymarket_slug_abbr": "cha"
   },
   {
@@ -44,9 +80,18 @@
     "full_name": "Chicago Bulls",
     "city": "Chicago",
     "mascot": "Bulls",
-    "abbreviations": ["CHI", "chi"],
-    "polymarket_names": ["Bulls", "Chicago Bulls"],
-    "kambi_names": ["CHI Bulls", "Chicago Bulls"],
+    "abbreviations": [
+      "CHI",
+      "chi"
+    ],
+    "polymarket_names": [
+      "Bulls",
+      "Chicago Bulls"
+    ],
+    "kambi_names": [
+      "CHI Bulls",
+      "Chicago Bulls"
+    ],
     "polymarket_slug_abbr": "chi"
   },
   {
@@ -54,9 +99,18 @@
     "full_name": "Cleveland Cavaliers",
     "city": "Cleveland",
     "mascot": "Cavaliers",
-    "abbreviations": ["CLE", "cle"],
-    "polymarket_names": ["Cavaliers", "Cleveland Cavaliers"],
-    "kambi_names": ["CLE Cavaliers", "Cleveland Cavaliers"],
+    "abbreviations": [
+      "CLE",
+      "cle"
+    ],
+    "polymarket_names": [
+      "Cavaliers",
+      "Cleveland Cavaliers"
+    ],
+    "kambi_names": [
+      "CLE Cavaliers",
+      "Cleveland Cavaliers"
+    ],
     "polymarket_slug_abbr": "cle"
   },
   {
@@ -64,9 +118,18 @@
     "full_name": "Dallas Mavericks",
     "city": "Dallas",
     "mascot": "Mavericks",
-    "abbreviations": ["DAL", "dal"],
-    "polymarket_names": ["Mavericks", "Dallas Mavericks"],
-    "kambi_names": ["DAL Mavericks", "Dallas Mavericks"],
+    "abbreviations": [
+      "DAL",
+      "dal"
+    ],
+    "polymarket_names": [
+      "Mavericks",
+      "Dallas Mavericks"
+    ],
+    "kambi_names": [
+      "DAL Mavericks",
+      "Dallas Mavericks"
+    ],
     "polymarket_slug_abbr": "dal"
   },
   {
@@ -74,9 +137,18 @@
     "full_name": "Denver Nuggets",
     "city": "Denver",
     "mascot": "Nuggets",
-    "abbreviations": ["DEN", "den"],
-    "polymarket_names": ["Nuggets", "Denver Nuggets"],
-    "kambi_names": ["DEN Nuggets", "Denver Nuggets"],
+    "abbreviations": [
+      "DEN",
+      "den"
+    ],
+    "polymarket_names": [
+      "Nuggets",
+      "Denver Nuggets"
+    ],
+    "kambi_names": [
+      "DEN Nuggets",
+      "Denver Nuggets"
+    ],
     "polymarket_slug_abbr": "den"
   },
   {
@@ -84,9 +156,18 @@
     "full_name": "Detroit Pistons",
     "city": "Detroit",
     "mascot": "Pistons",
-    "abbreviations": ["DET", "det"],
-    "polymarket_names": ["Pistons", "Detroit Pistons"],
-    "kambi_names": ["DET Pistons", "Detroit Pistons"],
+    "abbreviations": [
+      "DET",
+      "det"
+    ],
+    "polymarket_names": [
+      "Pistons",
+      "Detroit Pistons"
+    ],
+    "kambi_names": [
+      "DET Pistons",
+      "Detroit Pistons"
+    ],
     "polymarket_slug_abbr": "det"
   },
   {
@@ -94,9 +175,21 @@
     "full_name": "Golden State Warriors",
     "city": "Golden State",
     "mascot": "Warriors",
-    "abbreviations": ["GSW", "GS", "gsw", "gs"],
-    "polymarket_names": ["Warriors", "Golden State Warriors"],
-    "kambi_names": ["GSW Warriors", "Golden State Warriors"],
+    "abbreviations": [
+      "GSW",
+      "GS",
+      "gsw",
+      "gs"
+    ],
+    "polymarket_names": [
+      "Warriors",
+      "Golden State Warriors"
+    ],
+    "kambi_names": [
+      "GSW Warriors",
+      "Golden State Warriors",
+      "GS Warriors"
+    ],
     "polymarket_slug_abbr": "gsw"
   },
   {
@@ -104,9 +197,18 @@
     "full_name": "Houston Rockets",
     "city": "Houston",
     "mascot": "Rockets",
-    "abbreviations": ["HOU", "hou"],
-    "polymarket_names": ["Rockets", "Houston Rockets"],
-    "kambi_names": ["HOU Rockets", "Houston Rockets"],
+    "abbreviations": [
+      "HOU",
+      "hou"
+    ],
+    "polymarket_names": [
+      "Rockets",
+      "Houston Rockets"
+    ],
+    "kambi_names": [
+      "HOU Rockets",
+      "Houston Rockets"
+    ],
     "polymarket_slug_abbr": "hou"
   },
   {
@@ -114,9 +216,18 @@
     "full_name": "Indiana Pacers",
     "city": "Indiana",
     "mascot": "Pacers",
-    "abbreviations": ["IND", "ind"],
-    "polymarket_names": ["Pacers", "Indiana Pacers"],
-    "kambi_names": ["IND Pacers", "Indiana Pacers"],
+    "abbreviations": [
+      "IND",
+      "ind"
+    ],
+    "polymarket_names": [
+      "Pacers",
+      "Indiana Pacers"
+    ],
+    "kambi_names": [
+      "IND Pacers",
+      "Indiana Pacers"
+    ],
     "polymarket_slug_abbr": "ind"
   },
   {
@@ -124,9 +235,19 @@
     "full_name": "Los Angeles Clippers",
     "city": "Los Angeles",
     "mascot": "Clippers",
-    "abbreviations": ["LAC", "lac"],
-    "polymarket_names": ["Clippers", "Los Angeles Clippers"],
-    "kambi_names": ["LAC Clippers", "Los Angeles Clippers"],
+    "abbreviations": [
+      "LAC",
+      "lac"
+    ],
+    "polymarket_names": [
+      "Clippers",
+      "Los Angeles Clippers"
+    ],
+    "kambi_names": [
+      "LAC Clippers",
+      "Los Angeles Clippers",
+      "LA Clippers"
+    ],
     "polymarket_slug_abbr": "lac"
   },
   {
@@ -134,9 +255,19 @@
     "full_name": "Los Angeles Lakers",
     "city": "Los Angeles",
     "mascot": "Lakers",
-    "abbreviations": ["LAL", "lal"],
-    "polymarket_names": ["Lakers", "Los Angeles Lakers"],
-    "kambi_names": ["LAL Lakers", "Los Angeles Lakers"],
+    "abbreviations": [
+      "LAL",
+      "lal"
+    ],
+    "polymarket_names": [
+      "Lakers",
+      "Los Angeles Lakers"
+    ],
+    "kambi_names": [
+      "LAL Lakers",
+      "Los Angeles Lakers",
+      "LA Lakers"
+    ],
     "polymarket_slug_abbr": "lal"
   },
   {
@@ -144,9 +275,18 @@
     "full_name": "Memphis Grizzlies",
     "city": "Memphis",
     "mascot": "Grizzlies",
-    "abbreviations": ["MEM", "mem"],
-    "polymarket_names": ["Grizzlies", "Memphis Grizzlies"],
-    "kambi_names": ["MEM Grizzlies", "Memphis Grizzlies"],
+    "abbreviations": [
+      "MEM",
+      "mem"
+    ],
+    "polymarket_names": [
+      "Grizzlies",
+      "Memphis Grizzlies"
+    ],
+    "kambi_names": [
+      "MEM Grizzlies",
+      "Memphis Grizzlies"
+    ],
     "polymarket_slug_abbr": "mem"
   },
   {
@@ -154,9 +294,18 @@
     "full_name": "Miami Heat",
     "city": "Miami",
     "mascot": "Heat",
-    "abbreviations": ["MIA", "mia"],
-    "polymarket_names": ["Heat", "Miami Heat"],
-    "kambi_names": ["MIA Heat", "Miami Heat"],
+    "abbreviations": [
+      "MIA",
+      "mia"
+    ],
+    "polymarket_names": [
+      "Heat",
+      "Miami Heat"
+    ],
+    "kambi_names": [
+      "MIA Heat",
+      "Miami Heat"
+    ],
     "polymarket_slug_abbr": "mia"
   },
   {
@@ -164,9 +313,18 @@
     "full_name": "Milwaukee Bucks",
     "city": "Milwaukee",
     "mascot": "Bucks",
-    "abbreviations": ["MIL", "mil"],
-    "polymarket_names": ["Bucks", "Milwaukee Bucks"],
-    "kambi_names": ["MIL Bucks", "Milwaukee Bucks"],
+    "abbreviations": [
+      "MIL",
+      "mil"
+    ],
+    "polymarket_names": [
+      "Bucks",
+      "Milwaukee Bucks"
+    ],
+    "kambi_names": [
+      "MIL Bucks",
+      "Milwaukee Bucks"
+    ],
     "polymarket_slug_abbr": "mil"
   },
   {
@@ -174,9 +332,18 @@
     "full_name": "Minnesota Timberwolves",
     "city": "Minnesota",
     "mascot": "Timberwolves",
-    "abbreviations": ["MIN", "min"],
-    "polymarket_names": ["Timberwolves", "Minnesota Timberwolves"],
-    "kambi_names": ["MIN Timberwolves", "Minnesota Timberwolves"],
+    "abbreviations": [
+      "MIN",
+      "min"
+    ],
+    "polymarket_names": [
+      "Timberwolves",
+      "Minnesota Timberwolves"
+    ],
+    "kambi_names": [
+      "MIN Timberwolves",
+      "Minnesota Timberwolves"
+    ],
     "polymarket_slug_abbr": "min"
   },
   {
@@ -184,9 +351,21 @@
     "full_name": "New Orleans Pelicans",
     "city": "New Orleans",
     "mascot": "Pelicans",
-    "abbreviations": ["NOP", "NOH", "nop", "noh"],
-    "polymarket_names": ["Pelicans", "New Orleans Pelicans"],
-    "kambi_names": ["NOP Pelicans", "New Orleans Pelicans"],
+    "abbreviations": [
+      "NOP",
+      "NOH",
+      "nop",
+      "noh"
+    ],
+    "polymarket_names": [
+      "Pelicans",
+      "New Orleans Pelicans"
+    ],
+    "kambi_names": [
+      "NOP Pelicans",
+      "New Orleans Pelicans",
+      "NO Pelicans"
+    ],
     "polymarket_slug_abbr": "nop"
   },
   {
@@ -194,9 +373,18 @@
     "full_name": "New York Knicks",
     "city": "New York",
     "mascot": "Knicks",
-    "abbreviations": ["NYK", "nyk"],
-    "polymarket_names": ["Knicks", "New York Knicks"],
-    "kambi_names": ["NYK Knicks", "New York Knicks"],
+    "abbreviations": [
+      "NYK",
+      "nyk"
+    ],
+    "polymarket_names": [
+      "Knicks",
+      "New York Knicks"
+    ],
+    "kambi_names": [
+      "NYK Knicks",
+      "New York Knicks"
+    ],
     "polymarket_slug_abbr": "nyk"
   },
   {
@@ -204,9 +392,18 @@
     "full_name": "Oklahoma City Thunder",
     "city": "Oklahoma City",
     "mascot": "Thunder",
-    "abbreviations": ["OKC", "okc"],
-    "polymarket_names": ["Thunder", "Oklahoma City Thunder"],
-    "kambi_names": ["OKC Thunder", "Oklahoma City Thunder"],
+    "abbreviations": [
+      "OKC",
+      "okc"
+    ],
+    "polymarket_names": [
+      "Thunder",
+      "Oklahoma City Thunder"
+    ],
+    "kambi_names": [
+      "OKC Thunder",
+      "Oklahoma City Thunder"
+    ],
     "polymarket_slug_abbr": "okc"
   },
   {
@@ -214,9 +411,18 @@
     "full_name": "Orlando Magic",
     "city": "Orlando",
     "mascot": "Magic",
-    "abbreviations": ["ORL", "orl"],
-    "polymarket_names": ["Magic", "Orlando Magic"],
-    "kambi_names": ["ORL Magic", "Orlando Magic"],
+    "abbreviations": [
+      "ORL",
+      "orl"
+    ],
+    "polymarket_names": [
+      "Magic",
+      "Orlando Magic"
+    ],
+    "kambi_names": [
+      "ORL Magic",
+      "Orlando Magic"
+    ],
     "polymarket_slug_abbr": "orl"
   },
   {
@@ -224,9 +430,18 @@
     "full_name": "Philadelphia 76ers",
     "city": "Philadelphia",
     "mascot": "76ers",
-    "abbreviations": ["PHI", "phi"],
-    "polymarket_names": ["76ers", "Philadelphia 76ers"],
-    "kambi_names": ["PHI 76ers", "Philadelphia 76ers"],
+    "abbreviations": [
+      "PHI",
+      "phi"
+    ],
+    "polymarket_names": [
+      "76ers",
+      "Philadelphia 76ers"
+    ],
+    "kambi_names": [
+      "PHI 76ers",
+      "Philadelphia 76ers"
+    ],
     "polymarket_slug_abbr": "phi"
   },
   {
@@ -234,9 +449,21 @@
     "full_name": "Phoenix Suns",
     "city": "Phoenix",
     "mascot": "Suns",
-    "abbreviations": ["PHX", "PHO", "phx", "pho"],
-    "polymarket_names": ["Suns", "Phoenix Suns"],
-    "kambi_names": ["PHX Suns", "Phoenix Suns"],
+    "abbreviations": [
+      "PHX",
+      "PHO",
+      "phx",
+      "pho"
+    ],
+    "polymarket_names": [
+      "Suns",
+      "Phoenix Suns"
+    ],
+    "kambi_names": [
+      "PHX Suns",
+      "Phoenix Suns",
+      "PHO Suns"
+    ],
     "polymarket_slug_abbr": "phx"
   },
   {
@@ -244,9 +471,18 @@
     "full_name": "Portland Trail Blazers",
     "city": "Portland",
     "mascot": "Trail Blazers",
-    "abbreviations": ["POR", "por"],
-    "polymarket_names": ["Trail Blazers", "Portland Trail Blazers"],
-    "kambi_names": ["POR Trail Blazers", "Portland Trail Blazers"],
+    "abbreviations": [
+      "POR",
+      "por"
+    ],
+    "polymarket_names": [
+      "Trail Blazers",
+      "Portland Trail Blazers"
+    ],
+    "kambi_names": [
+      "POR Trail Blazers",
+      "Portland Trail Blazers"
+    ],
     "polymarket_slug_abbr": "por"
   },
   {
@@ -254,9 +490,18 @@
     "full_name": "Sacramento Kings",
     "city": "Sacramento",
     "mascot": "Kings",
-    "abbreviations": ["SAC", "sac"],
-    "polymarket_names": ["Kings", "Sacramento Kings"],
-    "kambi_names": ["SAC Kings", "Sacramento Kings"],
+    "abbreviations": [
+      "SAC",
+      "sac"
+    ],
+    "polymarket_names": [
+      "Kings",
+      "Sacramento Kings"
+    ],
+    "kambi_names": [
+      "SAC Kings",
+      "Sacramento Kings"
+    ],
     "polymarket_slug_abbr": "sac"
   },
   {
@@ -264,9 +509,21 @@
     "full_name": "San Antonio Spurs",
     "city": "San Antonio",
     "mascot": "Spurs",
-    "abbreviations": ["SAS", "SA", "sas", "sa"],
-    "polymarket_names": ["Spurs", "San Antonio Spurs"],
-    "kambi_names": ["SAS Spurs", "San Antonio Spurs"],
+    "abbreviations": [
+      "SAS",
+      "SA",
+      "sas",
+      "sa"
+    ],
+    "polymarket_names": [
+      "Spurs",
+      "San Antonio Spurs"
+    ],
+    "kambi_names": [
+      "SAS Spurs",
+      "San Antonio Spurs",
+      "SA Spurs"
+    ],
     "polymarket_slug_abbr": "sas"
   },
   {
@@ -274,9 +531,18 @@
     "full_name": "Toronto Raptors",
     "city": "Toronto",
     "mascot": "Raptors",
-    "abbreviations": ["TOR", "tor"],
-    "polymarket_names": ["Raptors", "Toronto Raptors"],
-    "kambi_names": ["TOR Raptors", "Toronto Raptors"],
+    "abbreviations": [
+      "TOR",
+      "tor"
+    ],
+    "polymarket_names": [
+      "Raptors",
+      "Toronto Raptors"
+    ],
+    "kambi_names": [
+      "TOR Raptors",
+      "Toronto Raptors"
+    ],
     "polymarket_slug_abbr": "tor"
   },
   {
@@ -284,9 +550,18 @@
     "full_name": "Utah Jazz",
     "city": "Utah",
     "mascot": "Jazz",
-    "abbreviations": ["UTA", "uta"],
-    "polymarket_names": ["Jazz", "Utah Jazz"],
-    "kambi_names": ["UTA Jazz", "Utah Jazz"],
+    "abbreviations": [
+      "UTA",
+      "uta"
+    ],
+    "polymarket_names": [
+      "Jazz",
+      "Utah Jazz"
+    ],
+    "kambi_names": [
+      "UTA Jazz",
+      "Utah Jazz"
+    ],
     "polymarket_slug_abbr": "uta"
   },
   {
@@ -294,9 +569,18 @@
     "full_name": "Washington Wizards",
     "city": "Washington",
     "mascot": "Wizards",
-    "abbreviations": ["WAS", "was"],
-    "polymarket_names": ["Wizards", "Washington Wizards"],
-    "kambi_names": ["WAS Wizards", "Washington Wizards"],
+    "abbreviations": [
+      "WAS",
+      "was"
+    ],
+    "polymarket_names": [
+      "Wizards",
+      "Washington Wizards"
+    ],
+    "kambi_names": [
+      "WAS Wizards",
+      "Washington Wizards"
+    ],
     "polymarket_slug_abbr": "was"
   }
 ]

@@ -5,6 +5,8 @@ from __future__ import annotations
 import asyncio
 import logging
 
+from dotenv import load_dotenv
+
 from arb.config import get_config
 from arb.kambi_client import KambiClient
 from arb.logging_setup import setup_logging
@@ -13,27 +15,45 @@ from arb.order_manager import OrderManager, build_clob_client
 from arb.pipeline import (
     PRICE_QUEUE_MAX,
     SIGNAL_QUEUE_MAX,
+    fill_tracker,
     kambi_poller,
     order_consumer,
     polymarket_discovery_poller,
+    position_manager,
+    pricing_analysis,
+    reconciliation_poller,
     signal_consumer,
 )
+from arb.ws_market import MarketPriceCache, MarketWSClient
+from arb.ws_user import build_user_ws_client
 from arb.polymarket_client import PolymarketClient
 from arb.registry import TeamRegistry
-from arb.signal_engine import PriceUpdate, Signal, SignalEngine
+from arb.football import FootballSignalCoordinator
+from arb.hockey import HockeySignalCoordinator
+from arb.signal_engine import (
+    ClinchSignalEngine,
+    MoneylineSignalEngine,
+    PriceUpdate,
+    Signal,
+    SignalEngine,
+    TrendSignalEngine,
+)
 from arb.store import StateStore
-from arb.ws_client import PolymarketWSClient
 
 logger = logging.getLogger(__name__)
 
 
 async def main() -> None:
     setup_logging()
+    load_dotenv()  # load .env from project root before config
+
     config = get_config()
     logger.info(
-        "starting basketball-arb (dry_run=%s, leagues=%s)",
+        "starting basketball-arb (dry_run=%s, leagues=%s, trend_variants=%d, ml_variants=%d)",
         config.dry_run,
         config.enabled_leagues,
+        len(config.trend_variants),
+        len(config.moneyline_variants),
     )
 
     # Initialize persistence
@@ -46,8 +66,46 @@ async def main() -> None:
     kambi_client = KambiClient(config)
     matcher = GameMatcher(registry, store)
     engine = SignalEngine(store, config.edge_threshold_pct)
-    clob = build_clob_client(config)
+    trend_engine = TrendSignalEngine(
+        store, config.trend_variants,
+        gap_base=config.trend_gap_base, gap_factor=config.trend_gap_factor,
+    )
+    ml_engine = MoneylineSignalEngine(store, config.moneyline_variants)
+    clinch_engine = ClinchSignalEngine(store)
+    hockey_coordinator = HockeySignalCoordinator(store)
+    football_coordinator = FootballSignalCoordinator(store)
+    # Detect live variants. ARB_DRY_RUN=true is a hard gate: no variant or
+    # engine may trade real money regardless of its is_live flag.
+    live_trend = [v for v in config.trend_variants if v.is_live]
+    live_ml = [v for v in config.moneyline_variants if v.is_live]
+    has_live = bool(live_trend or live_ml) and not config.dry_run
+
+    # With live variants, trading auth is REQUIRED — build_clob_client raises
+    # rather than silently returning a read-only client that fails every order.
+    clob = build_clob_client(config, force_auth=has_live)
     order_mgr = OrderManager(clob, store, dry_run=config.dry_run)
+
+    # Log startup summary
+    if has_live:
+        logger.warning(
+            "TRADING CONFIG: %d live trend, %d live moneyline variants",
+            len(live_trend), len(live_ml),
+        )
+        for v in live_trend:
+            logger.warning(
+                "  LIVE: %s | limit=$%.2f | stop=$%.2f | size=$%.0f",
+                v.name, v.limit_price, v.stop_loss_price, v.order_size_usd,
+            )
+        for v in live_ml:
+            logger.warning(
+                "  LIVE: %s | limit=$%.2f | stop=$%.2f | size=$%.0f",
+                v.name, v.limit_price, v.stop_loss_price, v.order_size_usd,
+            )
+    else:
+        logger.info("All variants in DRY-RUN mode")
+
+    # Market price cache (fed by WebSocket, used by position manager)
+    price_cache = MarketPriceCache()
 
     # Queues
     price_q: asyncio.Queue[PriceUpdate] = asyncio.Queue(maxsize=PRICE_QUEUE_MAX)
@@ -60,20 +118,8 @@ async def main() -> None:
             poly_client, kambi_client, matcher, store, price_q, interval=0,
         )
 
-        # Gather active tokens for WebSocket subscription
-        active_markets = await store.get_all_active_markets()
-        token_id_map: dict[str, int] = {}  # clob_token_id → db token id
-        for market in active_markets:
-            tokens = await store.get_tokens_for_market(market["id"])
-            for token in tokens:
-                yes_id = token.get("clob_token_id_yes")
-                if yes_id:
-                    token_id_map[yes_id] = token["id"]
-                no_id = token.get("clob_token_id_no")
-                if no_id:
-                    token_id_map[no_id] = token["id"]
-
-        # Build task list
+        # Build task list — Polymarket prices come from REST polling
+        # in the discovery poller (CLOB order books), no WebSocket needed.
         tasks: list[asyncio.Task] = [
             asyncio.create_task(
                 polymarket_discovery_poller(
@@ -85,34 +131,62 @@ async def main() -> None:
             asyncio.create_task(
                 kambi_poller(
                     kambi_client, store, price_q,
+                    trend_engine=trend_engine,
+                    signal_queue=signal_q,
+                    poly_client=poly_client,
+                    ml_engine=ml_engine,
+                    hockey_coordinator=hockey_coordinator,
+                    football_coordinator=football_coordinator,
+                    clinch_engine=clinch_engine,
                     interval=config.kambi_poll_interval,
                 ),
                 name="kambi_poller",
             ),
             asyncio.create_task(
-                signal_consumer(engine, price_q, signal_q),
+                signal_consumer(engine, price_q, signal_q, store),
                 name="signal_consumer",
             ),
             asyncio.create_task(
-                order_consumer(order_mgr, store, signal_q, config),
+                order_consumer(order_mgr, store, signal_q, config, poly_client),
                 name="order_consumer",
+            ),
+            asyncio.create_task(
+                reconciliation_poller(store),
+                name="reconciliation_poller",
+            ),
+            asyncio.create_task(
+                position_manager(order_mgr, store, poly_client, config, price_cache),
+                name="position_manager",
+            ),
+            asyncio.create_task(
+                fill_tracker(store, config),
+                name="fill_tracker",
+            ),
+            asyncio.create_task(
+                pricing_analysis(store),
+                name="pricing_analysis",
             ),
         ]
 
-        # Start WebSocket task only if we have tokens to subscribe to
-        if token_id_map:
-            ws_client = PolymarketWSClient(
-                ws_url=config.polymarket_ws_url,
-                token_ids=list(token_id_map.keys()),
-                queue=price_q,
-                token_id_to_db_id=token_id_map,
-            )
+        # Market WebSocket for real-time price cache (public, no auth needed)
+        market_ws = MarketWSClient(
+            ws_url=config.polymarket_ws_url,
+            store=store,
+            cache=price_cache,
+            price_queue=price_q,
+        )
+        tasks.append(
+            asyncio.create_task(market_ws.run(), name="market_ws"),
+        )
+        logger.info("Market WebSocket enabled for real-time price streaming")
+
+        # User WebSocket for real-time fill tracking (if auth available)
+        user_ws = build_user_ws_client(store)
+        if user_ws:
             tasks.append(
-                asyncio.create_task(ws_client.run(), name="ws_client"),
+                asyncio.create_task(user_ws.run(), name="user_ws"),
             )
-            logger.info("WebSocket client started with %d token(s)", len(token_id_map))
-        else:
-            logger.info("No tokens found — WebSocket client not started")
+            logger.info("User WebSocket enabled for real-time fill tracking")
 
         logger.info("Pipeline started with %d tasks", len(tasks))
 

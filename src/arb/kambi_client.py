@@ -1,7 +1,8 @@
-"""KambiClient — Offering API REST integration for basketball events."""
+"""KambiClient — Offering API REST integration for basketball and hockey events."""
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any
 
@@ -19,14 +20,38 @@ _PERIOD_MAP = {
     "FOURTH_QUARTER": "Q4",
     "FIRST_HALF": "H1",
     "SECOND_HALF": "H2",
-    "OVERTIME": "OT",
-    "EXTRA_TIME": "OT",
+    "OVERTIME": "OT1",
+    "EXTRA_TIME": "OT1",
+    # Long-form period names (sent by some Kambi feeds)
+    "1st Quarter": "Q1",
+    "2nd Quarter": "Q2",
+    "3rd Quarter": "Q3",
+    "4th Quarter": "Q4",
+    "1st half": "H1",
+    "2nd half": "H2",
+    "Overtime 1": "OT1",
+    "Overtime 2": "OT2",
+    "Overtime 3": "OT3",
+    # Hockey periods
+    "FIRST_PERIOD": "P1",
+    "SECOND_PERIOD": "P2",
+    "THIRD_PERIOD": "P3",
+    "SHOOTOUT": "SO",
+    "1st period": "P1",
+    "2nd period": "P2",
+    "3rd period": "P3",
+    # Football (soccer) periods — mapped in football.py normalize_period()
+    # since FIRST_HALF/SECOND_HALF overlap with basketball H1/H2.
+    "HALF_TIME": "HT",
 }
 
 _MARKET_TYPE_MAP = {
     "moneyline": "moneyline",
     "point spread": "spread",
     "total points": "total",
+    # Hockey market types
+    "total goals": "total",
+    "puck line": "spread",
 }
 
 
@@ -68,7 +93,11 @@ def parse_bet_offer(raw: dict) -> dict:
     criterion = raw.get("criterion", {})
     criterion_label = criterion.get("englishLabel", "")
 
-    market_type = _MARKET_TYPE_MAP.get(criterion_label.lower().split(" - ")[0], "other")
+    base_label = criterion_label.lower().split(" - ")[0]
+    market_type = _MARKET_TYPE_MAP.get(base_label, "other")
+
+    if " - 1st half" in criterion_label.lower():
+        market_type = market_type + "_h1"
 
     outcomes = []
     for o in raw.get("outcomes", []):
@@ -105,7 +134,17 @@ def parse_kambi_event(raw: dict) -> dict:
     league = ""
     for p in paths:
         term = p.get("termKey", "").lower()
-        if term in ("nba", "ncaab"):
+        if term in (
+            "nba", "ncaab", "nhl",
+            "premier_league", "la_liga", "bundesliga",
+            "serie_a", "ligue_1",
+            "mls", "liga_mx", "super_lig", "eredivisie",
+            "primeira_liga", "superliga", "serie_a_brazil",
+            "saudi_pro_league", "k_league", "j_league",
+            "a_league", "eliteserien", "primera_a",
+            "primera_division", "fortuna_liga",
+            "chinese_super_league", "botola_pro",
+        ):
             league = term
             break
 
@@ -126,7 +165,7 @@ def parse_kambi_event(raw: dict) -> dict:
 
 
 class KambiClient:
-    """Fetches basketball events and bet offers from the Kambi Offering API."""
+    """Fetches basketball and hockey events and bet offers from the Kambi Offering API."""
 
     def __init__(self, config: SystemConfig) -> None:
         self._base = f"{config.kambi_base_url}/{config.kambi_operator}"
@@ -166,20 +205,255 @@ class KambiClient:
         """GET /listView/basketball/ncaab/all/all/matches.json"""
         return await self._list_view("basketball/ncaab/all/all/matches.json")
 
-    async def get_live_basketball_events(self) -> list[dict]:
-        """GET /event/live/open.json — filtered to basketball events."""
-        data = await self._get("/event/live/open.json", params={
-            "lang": "en_US",
-            "market": "US",
-        })
-        events = data.get("events", [])
-        return [
-            e for e in events
-            if any(
-                p.get("termKey", "").lower() == "basketball"
-                for p in e.get("event", {}).get("path", [])
-            )
+    async def get_nhl_events(self) -> list[dict]:
+        """GET /listView/ice_hockey/nhl/all/all/matches.json"""
+        return await self._list_view("ice_hockey/nhl/all/all/matches.json")
+
+    async def get_epl_events(self) -> list[dict]:
+        """GET /listView/football/england/premier_league — EPL matches."""
+        all_england = await self._list_view("football/england/all/all/matches.json")
+        return [e for e in all_england
+                if any(p.get("termKey") == "premier_league"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_laliga_events(self) -> list[dict]:
+        """GET /listView/football/spain — La Liga matches."""
+        all_spain = await self._list_view("football/spain/all/all/matches.json")
+        return [e for e in all_spain
+                if any(p.get("termKey") == "la_liga"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_bundesliga_events(self) -> list[dict]:
+        """GET /listView/football/germany — Bundesliga matches."""
+        all_germany = await self._list_view("football/germany/all/all/matches.json")
+        return [e for e in all_germany
+                if any(p.get("termKey") == "bundesliga"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_seriea_events(self) -> list[dict]:
+        """GET /listView/football/italy — Serie A matches."""
+        all_italy = await self._list_view("football/italy/all/all/matches.json")
+        return [e for e in all_italy
+                if any(p.get("termKey") == "serie_a"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_ligue1_events(self) -> list[dict]:
+        """GET /listView/football/france — Ligue 1 matches."""
+        all_france = await self._list_view("football/france/all/all/matches.json")
+        return [e for e in all_france
+                if any(p.get("termKey") == "ligue_1"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_mls_events(self) -> list[dict]:
+        """GET /listView/football/usa — MLS matches."""
+        all_usa = await self._list_view("football/usa/all/all/matches.json")
+        return [e for e in all_usa
+                if any(p.get("termKey") == "mls"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_ligamx_events(self) -> list[dict]:
+        """GET /listView/football/mexico — Liga MX matches."""
+        all_mexico = await self._list_view("football/mexico/all/all/matches.json")
+        return [e for e in all_mexico
+                if any(p.get("termKey") == "liga_mx"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_turkish_events(self) -> list[dict]:
+        """GET /listView/football/turkey — Super Lig matches."""
+        all_turkey = await self._list_view("football/turkey/all/all/matches.json")
+        return [e for e in all_turkey
+                if any(p.get("termKey") == "super_lig"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_eredivisie_events(self) -> list[dict]:
+        """GET /listView/football/netherlands — Eredivisie matches."""
+        all_nld = await self._list_view("football/netherlands/all/all/matches.json")
+        return [e for e in all_nld
+                if any(p.get("termKey") == "eredivisie"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_portuguese_events(self) -> list[dict]:
+        """GET /listView/football/portugal — Primeira Liga matches."""
+        all_prt = await self._list_view("football/portugal/all/all/matches.json")
+        return [e for e in all_prt
+                if any(p.get("termKey") == "primeira_liga"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_danish_events(self) -> list[dict]:
+        """GET /listView/football/denmark — Superliga matches."""
+        all_den = await self._list_view("football/denmark/all/all/matches.json")
+        return [e for e in all_den
+                if any(p.get("termKey") == "superliga"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_brazilian_events(self) -> list[dict]:
+        """GET /listView/football/brazil — Brasileirao Serie A matches."""
+        all_bra = await self._list_view("football/brazil/all/all/matches.json")
+        return [e for e in all_bra
+                if any(p.get("termKey") == "serie_a_brazil"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_saudi_events(self) -> list[dict]:
+        """GET /listView/football/saudi_arabia — Saudi Pro League matches."""
+        all_sau = await self._list_view(
+            "football/saudi_arabia/all/all/matches.json"
+        )
+        return [e for e in all_sau
+                if any(p.get("termKey") == "saudi_pro_league"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_kleague_events(self) -> list[dict]:
+        """GET /listView/football/south_korea — K-League matches."""
+        all_kor = await self._list_view(
+            "football/south_korea/all/all/matches.json"
+        )
+        return [e for e in all_kor
+                if any(p.get("termKey") == "k_league"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_jleague_events(self) -> list[dict]:
+        """GET /listView/football/japan — J-League matches."""
+        all_jpn = await self._list_view("football/japan/all/all/matches.json")
+        return [e for e in all_jpn
+                if any(p.get("termKey") == "j_league"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_aleague_events(self) -> list[dict]:
+        """GET /listView/football/australia — A-League matches."""
+        all_aus = await self._list_view(
+            "football/australia/all/all/matches.json"
+        )
+        return [e for e in all_aus
+                if any(p.get("termKey") == "a_league"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_norwegian_events(self) -> list[dict]:
+        """GET /listView/football/norway — Eliteserien matches."""
+        all_nor = await self._list_view("football/norway/all/all/matches.json")
+        return [e for e in all_nor
+                if any(p.get("termKey") == "eliteserien"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_romanian_events(self) -> list[dict]:
+        """GET /listView/football/romania — SuperLiga matches."""
+        all_rou = await self._list_view("football/romania/all/all/matches.json")
+        return [e for e in all_rou
+                if any(p.get("termKey") == "superliga"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_colombian_events(self) -> list[dict]:
+        """GET /listView/football/colombia — Primera A matches."""
+        all_col = await self._list_view(
+            "football/colombia/all/all/matches.json"
+        )
+        return [e for e in all_col
+                if any(p.get("termKey") == "primera_a"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_chilean_events(self) -> list[dict]:
+        """GET /listView/football/chile — Primera Division matches."""
+        all_chl = await self._list_view("football/chile/all/all/matches.json")
+        return [e for e in all_chl
+                if any(p.get("termKey") == "primera_division"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_czech_events(self) -> list[dict]:
+        """GET /listView/football/czech_republic — Fortuna Liga matches."""
+        all_cze = await self._list_view(
+            "football/czech_republic/all/all/matches.json"
+        )
+        return [e for e in all_cze
+                if any(p.get("termKey") == "fortuna_liga"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_chinese_events(self) -> list[dict]:
+        """GET /listView/football/china — Chinese Super League matches."""
+        all_chn = await self._list_view("football/china/all/all/matches.json")
+        return [e for e in all_chn
+                if any(p.get("termKey") == "chinese_super_league"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_moroccan_events(self) -> list[dict]:
+        """GET /listView/football/morocco — Botola Pro matches."""
+        all_mar = await self._list_view("football/morocco/all/all/matches.json")
+        return [e for e in all_mar
+                if any(p.get("termKey") == "botola_pro"
+                       for p in e.get("event", {}).get("path", []))]
+
+    async def get_live_football_events(self) -> list[dict]:
+        """Fetch live football events across all supported leagues.
+
+        Uses a cache to avoid hammering Kambi with 23 requests every poll.
+        The cache refreshes every 30 seconds (football events don't change
+        as frequently as basketball scoring).
+        """
+        import time
+        now = time.monotonic()
+        # Refresh cache every 30 seconds
+        if (
+            hasattr(self, "_football_cache")
+            and hasattr(self, "_football_cache_time")
+            and now - self._football_cache_time < 30.0
+        ):
+            return self._football_cache
+
+        events = []
+        fetchers = [
+            self.get_epl_events, self.get_laliga_events,
+            self.get_bundesliga_events, self.get_seriea_events,
+            self.get_ligue1_events, self.get_mls_events,
+            self.get_ligamx_events, self.get_turkish_events,
+            self.get_eredivisie_events, self.get_portuguese_events,
+            self.get_danish_events, self.get_brazilian_events,
+            self.get_saudi_events, self.get_kleague_events,
+            self.get_jleague_events, self.get_aleague_events,
+            self.get_norwegian_events, self.get_romanian_events,
+            self.get_colombian_events, self.get_chilean_events,
+            self.get_czech_events, self.get_chinese_events,
+            self.get_moroccan_events,
         ]
+        failed = 0
+        for fetch in fetchers:
+            try:
+                league_events = await fetch()
+                events.extend(e for e in league_events if e.get("liveData"))
+                await asyncio.sleep(0.3)  # rate limit between league fetches
+            except Exception as exc:
+                # Individual league failures shouldn't block others, but a
+                # league silently failing for days means missed signals —
+                # surface it.
+                failed += 1
+                logger.warning(
+                    "Kambi league fetch %s failed: %s",
+                    getattr(fetch, "__name__", "?"), str(exc)[:120],
+                )
+        if failed:
+            logger.warning(
+                "Kambi football sweep: %d/%d league fetches failed",
+                failed, len(fetchers),
+            )
+
+        self._football_cache = events
+        self._football_cache_time = now
+        return events
+
+    async def get_live_basketball_events(self) -> list[dict]:
+        """Fetch live basketball events from the listView endpoints.
+
+        Uses the working ``/listView/`` endpoints (NBA + NCAAB) instead of
+        ``/event/live/open.json`` which returns 404 for some operators.
+        Returns only events that have ``liveData`` (i.e. currently in-play).
+        Each returned element is a full listView dict including betOffers.
+        """
+        nba = await self.get_nba_events()
+        ncaab = await self.get_ncaab_events()
+        all_events = nba + ncaab
+        return [e for e in all_events if e.get("liveData")]
+
+    async def get_live_hockey_events(self) -> list[dict]:
+        """Fetch live NHL events with liveData (currently in-play)."""
+        nhl = await self.get_nhl_events()
+        return [e for e in nhl if e.get("liveData")]
 
     # ------------------------------------------------------------------
     # Bet offer fetching

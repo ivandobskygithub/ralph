@@ -11,4 +11,11 @@ wheels/
 
 # Application
 arb.log
+arb.log.*
 arbitrage.db
+arbitrage.db-shm
+arbitrage.db-wal
+.env
+
+# Historical data pipeline
+historical_data/data/

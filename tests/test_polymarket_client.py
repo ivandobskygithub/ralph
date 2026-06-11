@@ -9,7 +9,12 @@ import pytest
 import respx
 
 from arb.config import SystemConfig
-from arb.polymarket_client import PolymarketClient, parse_event
+from arb.polymarket_client import (
+    SPORTS_MARKET_TYPES,
+    PolymarketClient,
+    _POLY_TYPE_NORMALIZE,
+    parse_event,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -35,12 +40,56 @@ async def client(config):
 
 
 # ---------------------------------------------------------------------------
-# parse_event tests
+# Helpers
 # ---------------------------------------------------------------------------
 
 
+def _make_raw_market(
+    slug: str = "nba-lal-bos-moneyline",
+    event_slug: str = "nba-lal-bos-2026-02-22",
+    question: str = "Lakers vs. Celtics",
+    event_title: str = "Lakers vs. Celtics",
+    market_type: str = "moneyline",
+    game_id: int = 12345,
+    ended: bool = False,
+    period: str = "",
+    **overrides,
+) -> dict:
+    """Build a minimal raw Gamma /markets response market.
+
+    Mirrors the real API shape: each market has a nested ``events`` list
+    with one entry containing ``slug``, ``title``, ``gameId``, ``ended``, etc.
+    """
+    base = {
+        "id": overrides.pop("id", "market-1"),
+        "conditionId": "cond-1",
+        "slug": slug,
+        "question": question,
+        "sportsMarketType": market_type,
+        "gameStartTime": "2026-02-22 23:30:00+00",
+        "line": overrides.pop("line", None),
+        "negRisk": False,
+        "outcomes": json.dumps(["Yes", "No"]),
+        "outcomePrices": json.dumps(["0.55", "0.45"]),
+        "clobTokenIds": json.dumps(["token-yes-123", "token-no-456"]),
+        "events": [
+            {
+                "slug": event_slug,
+                "title": event_title,
+                "gameId": game_id,
+                "startTime": "2026-02-22T23:30:00Z",
+                "ended": ended,
+                "live": False,
+                "period": period,
+            },
+        ],
+    }
+    base.update(overrides)
+    return base
+
+
 def _make_raw_event(**overrides):
-    """Build a minimal raw Gamma event dict."""
+    """Build a minimal raw Gamma event dict (for parse_event tests)."""
     base = {
         "id": "event-1",
         "slug": "nba-lakers-celtics",
@@ -71,6 +120,27 @@ def _make_raw_event(**overrides):
     }
     base.update(overrides)
     return base
+
+
+def _stub_markets_routes(markets_by_type: dict[str, list[dict]]) -> None:
+    """Set up respx routes for each sports_market_type pagination call."""
+    for market_type in SPORTS_MARKET_TYPES:
+        batch = markets_by_type.get(market_type, [])
+        respx.get(
+            f"{GAMMA_URL}/markets",
+            params={
+                "active": "true",
+                "closed": "false",
+                "sports_market_types": market_type,
+                "limit": "100",
+                "offset": "0",
+            },
+        ).respond(json=batch)
+
+
+# ---------------------------------------------------------------------------
+# parse_event tests
+# ---------------------------------------------------------------------------
 
 
 class TestParseEvent:
@@ -131,6 +201,34 @@ class TestParseEvent:
         assert result["markets"][0]["line"] is None
 
 
+class TestTypeNormalization:
+    """parse_event() should normalize Polymarket plural/prefixed types to Kambi convention."""
+
+    @pytest.mark.parametrize(
+        "raw_type, expected",
+        [
+            ("spreads", "spread"),
+            ("totals", "total"),
+            ("first_half_moneyline", "moneyline_h1"),
+            ("first_half_spreads", "spread_h1"),
+            ("first_half_totals", "total_h1"),
+            ("moneyline", "moneyline"),  # passthrough
+            ("points", "points"),  # player prop passthrough
+        ],
+    )
+    def test_sports_market_type_normalized(self, raw_type, expected):
+        raw = _make_raw_event()
+        raw["markets"][0]["sportsMarketType"] = raw_type
+        result = parse_event(raw)
+        assert result["markets"][0]["sports_market_type"] == expected
+
+    def test_normalize_map_covers_all_non_moneyline_fetch_types(self):
+        """Every fetched type except moneyline should have a normalization entry."""
+        for t in SPORTS_MARKET_TYPES:
+            if t != "moneyline":
+                assert t in _POLY_TYPE_NORMALIZE, f"{t} missing from _POLY_TYPE_NORMALIZE"
+
+
 class TestParseEventWithFixture:
     """Tests using the sample_polymarket_event fixture from conftest."""
 
@@ -174,28 +272,108 @@ class TestParseEventWithFixture:
 class TestGammaAPI:
     @respx.mock
     @pytest.mark.asyncio
-    async def test_get_nba_events_url(self, client):
-        route = respx.get(
-            f"{GAMMA_URL}/events",
-            params={"tag": "nba", "active": "true", "closed": "false"},
-        ).respond(json=[{"id": "e1", "title": "Game 1"}])
+    async def test_get_nba_events_returns_grouped_events(self, client):
+        """get_nba_events fetches /markets per type and groups by event slug."""
+        nba_ml = _make_raw_market(
+            slug="nba-lal-bos-moneyline",
+            event_slug="nba-lal-bos-2026-02-22",
+            market_type="moneyline", id="m1",
+        )
+        nba_spread = _make_raw_market(
+            slug="nba-lal-bos-spread",
+            event_slug="nba-lal-bos-2026-02-22",
+            market_type="spreads", id="m2", line=-4.5,
+        )
+        _stub_markets_routes({
+            "moneyline": [nba_ml],
+            "spreads": [nba_spread],
+        })
 
         result = await client.get_nba_events()
-        assert route.called
         assert len(result) == 1
-        assert result[0]["id"] == "e1"
+        event = result[0]
+        assert event["title"] == "Lakers vs. Celtics"
+        assert len(event["markets"]) == 2
 
     @respx.mock
     @pytest.mark.asyncio
-    async def test_get_ncaab_events(self, client):
-        route = respx.get(
-            f"{GAMMA_URL}/events",
-            params={"tag": "ncaab", "active": "true", "closed": "false"},
-        ).respond(json=[])
+    async def test_get_ncaab_events_filters_by_cbb_prefix(self, client):
+        """get_ncaab_events should only include cbb- slugs."""
+        cbb_market = _make_raw_market(
+            slug="cbb-duke-unc-moneyline",
+            event_slug="cbb-duke-unc-2026-02-22",
+            event_title="Duke vs. UNC",
+            market_type="moneyline", id="c1",
+        )
+        nba_market = _make_raw_market(
+            slug="nba-lal-bos-moneyline",
+            event_slug="nba-lal-bos-2026-02-22",
+            market_type="moneyline", id="n1",
+        )
+        _stub_markets_routes({"moneyline": [cbb_market, nba_market]})
 
         result = await client.get_ncaab_events()
-        assert route.called
+        assert len(result) == 1
+        assert result[0]["title"] == "Duke vs. UNC"
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_get_nba_events_empty(self, client):
+        """No nba- markets → empty result."""
+        _stub_markets_routes({})
+
+        result = await client.get_nba_events()
         assert result == []
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_ended_games_are_filtered_out(self, client):
+        """Markets with events[0].ended=True should be excluded."""
+        active = _make_raw_market(
+            slug="nba-lal-bos-moneyline",
+            event_slug="nba-lal-bos-2026-02-22",
+            market_type="moneyline", id="m1", ended=False,
+        )
+        ended = _make_raw_market(
+            slug="nba-chi-mia-moneyline",
+            event_slug="nba-chi-mia-2026-02-21",
+            market_type="moneyline", id="m2", ended=True,
+        )
+        _stub_markets_routes({"moneyline": [active, ended]})
+
+        result = await client.get_nba_events()
+        assert len(result) == 1
+        assert result[0]["slug"] == "nba-lal-bos-2026-02-22"
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_postponed_and_canceled_filtered_out(self, client):
+        """Markets with period POST or CAN should be excluded."""
+        live = _make_raw_market(
+            slug="nba-lal-bos-moneyline",
+            event_slug="nba-lal-bos-2026-02-22",
+            market_type="moneyline", id="m1", period="Q3",
+        )
+        postponed = _make_raw_market(
+            slug="nba-den-mem-moneyline",
+            event_slug="nba-den-mem-2026-01-25",
+            market_type="moneyline", id="m2", period="POST",
+        )
+        canceled = _make_raw_market(
+            slug="nba-dal-mil-moneyline",
+            event_slug="nba-dal-mil-2026-01-20",
+            market_type="moneyline", id="m3", period="CAN",
+        )
+        finished = _make_raw_market(
+            slug="nba-chi-mia-moneyline",
+            event_slug="nba-chi-mia-2026-02-22",
+            market_type="moneyline", id="m4", period="FT",
+        )
+        _stub_markets_routes({"moneyline": [live, postponed, canceled, finished]})
+
+        result = await client.get_nba_events()
+        assert len(result) == 1
+        assert result[0]["slug"] == "nba-lal-bos-2026-02-22"
 
     @respx.mock
     @pytest.mark.asyncio
@@ -250,35 +428,157 @@ class TestGammaAPI:
     @pytest.mark.asyncio
     async def test_data_envelope_handling(self, client):
         """Gamma sometimes returns {data: [...]} instead of bare list."""
-        respx.get(
-            f"{GAMMA_URL}/events",
-            params={"tag": "nba", "active": "true", "closed": "false"},
-        ).respond(json={"data": [{"id": "e1"}]})
+        nba_market = _make_raw_market()
+        for market_type in SPORTS_MARKET_TYPES:
+            if market_type == "moneyline":
+                respx.get(
+                    f"{GAMMA_URL}/markets",
+                    params={
+                        "active": "true",
+                        "closed": "false",
+                        "sports_market_types": market_type,
+                        "limit": "100",
+                        "offset": "0",
+                    },
+                ).respond(json={"data": [nba_market]})
+            else:
+                respx.get(
+                    f"{GAMMA_URL}/markets",
+                    params={
+                        "active": "true",
+                        "closed": "false",
+                        "sports_market_types": market_type,
+                        "limit": "100",
+                        "offset": "0",
+                    },
+                ).respond(json=[])
 
         result = await client.get_nba_events()
         assert len(result) == 1
-        assert result[0]["id"] == "e1"
 
     @respx.mock
     @pytest.mark.asyncio
     async def test_http_error_raises(self, client):
-        respx.get(
-            f"{GAMMA_URL}/events",
-            params={"tag": "nba", "active": "true", "closed": "false"},
-        ).respond(status_code=500)
+        for market_type in SPORTS_MARKET_TYPES:
+            respx.get(
+                f"{GAMMA_URL}/markets",
+                params={
+                    "active": "true",
+                    "closed": "false",
+                    "sports_market_types": market_type,
+                    "limit": "100",
+                    "offset": "0",
+                },
+            ).respond(status_code=500)
 
         with pytest.raises(httpx.HTTPStatusError):
             await client.get_nba_events()
 
     @respx.mock
     @pytest.mark.asyncio
-    async def test_get_nba_events_with_fixture(self, client, sample_polymarket_event):
-        """Verify get_nba_events returns the full event payload."""
+    async def test_pagination(self, client):
+        """Should paginate through /markets when a batch is full (100 items)."""
+        # First page: 100 markets (triggers next page), each with unique event_slug
+        page1 = [
+            _make_raw_market(
+                slug=f"nba-game{i}-moneyline",
+                event_slug=f"nba-game{i}-2026-02-22",
+                id=f"m{i}",
+            )
+            for i in range(100)
+        ]
+        # Second page: 5 markets (short → stops)
+        page2 = [
+            _make_raw_market(
+                slug=f"nba-game{100+i}-moneyline",
+                event_slug=f"nba-game{100+i}-2026-02-22",
+                id=f"m{100+i}",
+            )
+            for i in range(5)
+        ]
         respx.get(
-            f"{GAMMA_URL}/events",
-            params={"tag": "nba", "active": "true", "closed": "false"},
-        ).respond(json=[sample_polymarket_event])
+            f"{GAMMA_URL}/markets",
+            params={
+                "active": "true", "closed": "false",
+                "sports_market_types": "moneyline",
+                "limit": "100", "offset": "0",
+            },
+        ).respond(json=page1)
+        respx.get(
+            f"{GAMMA_URL}/markets",
+            params={
+                "active": "true", "closed": "false",
+                "sports_market_types": "moneyline",
+                "limit": "100", "offset": "100",
+            },
+        ).respond(json=page2)
+        # Other types empty
+        for mt in SPORTS_MARKET_TYPES:
+            if mt == "moneyline":
+                continue
+            respx.get(
+                f"{GAMMA_URL}/markets",
+                params={
+                    "active": "true", "closed": "false",
+                    "sports_market_types": mt,
+                    "limit": "100", "offset": "0",
+                },
+            ).respond(json=[])
 
-        events = await client.get_nba_events()
-        assert len(events) == 1
-        assert events[0]["title"] == "Lakers vs Celtics"
+        result = await client.get_nba_events()
+        assert len(result) == 105  # 105 unique event slugs
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_multiple_market_types_grouped(self, client):
+        """Moneyline, spread, and total for the same game grouped into one event."""
+        event_slug = "nba-lal-bos-2026-02-22"
+        ml = _make_raw_market(
+            slug="nba-lal-bos-moneyline", event_slug=event_slug,
+            market_type="moneyline", id="ml1",
+        )
+        sp = _make_raw_market(
+            slug="nba-lal-bos-spread", event_slug=event_slug,
+            market_type="spreads", id="sp1", line=-4.5,
+        )
+        tot = _make_raw_market(
+            slug="nba-lal-bos-total", event_slug=event_slug,
+            market_type="totals", id="tot1", line=220.5,
+        )
+        _stub_markets_routes({
+            "moneyline": [ml],
+            "spreads": [sp],
+            "totals": [tot],
+        })
+
+        result = await client.get_nba_events()
+        assert len(result) == 1
+        event = result[0]
+        assert len(event["markets"]) == 3
+        types = {m["sportsMarketType"] for m in event["markets"]}
+        assert types == {"moneyline", "spreads", "totals"}
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_event_uses_moneyline_title(self, client):
+        """Synthetic event title should come from the moneyline event title."""
+        event_slug = "nba-lal-bos-2026-02-22"
+        sp = _make_raw_market(
+            slug="nba-lal-bos-spread", event_slug=event_slug,
+            event_title="Lakers vs. Celtics",
+            question="Will Lakers cover -4.5?",
+            market_type="spreads", id="sp1",
+        )
+        ml = _make_raw_market(
+            slug="nba-lal-bos-moneyline", event_slug=event_slug,
+            event_title="Lakers vs. Celtics",
+            question="Lakers vs. Celtics",
+            market_type="moneyline", id="ml1",
+        )
+        _stub_markets_routes({
+            "moneyline": [ml],
+            "spreads": [sp],
+        })
+
+        result = await client.get_nba_events()
+        assert result[0]["title"] == "Lakers vs. Celtics"

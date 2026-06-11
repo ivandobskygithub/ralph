@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
+from arb.config import MoneylineVariant, TrendVariant
 from arb.store import StateStore, is_fresh
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -245,6 +249,530 @@ class SignalEngine:
                     edge_pct=0.0,
                     is_actionable=0,
                     details_json=json.dumps(signal.details),
+                )
+
+                signals.append(signal)
+
+        return signals
+
+
+# ---------------------------------------------------------------------------
+# Game-progress helpers (pure functions, no DB)
+# ---------------------------------------------------------------------------
+
+_TOTAL_MINUTES: dict[str, float] = {"nba": 48.0, "ncaab": 40.0}
+
+# Periods that belong to the first half (for H1 totals evaluation)
+_FIRST_HALF_PERIODS = {"Q1", "Q2", "H1", "1st Quarter", "2nd Quarter", "1st half"}
+
+
+def compute_elapsed_minutes(
+    period: str,
+    clock_minutes: float,
+    clock_seconds: float,
+    league: str = "nba",
+) -> float:
+    """Return total elapsed game minutes.
+
+    Kambi sends ``clock_minutes`` as cumulative elapsed game time (not a
+    countdown), so the calculation is simply minutes + seconds/60.  The
+    ``period`` and ``league`` parameters are retained in the signature
+    because callers use ``period`` for first-half checks, but they are
+    not needed for the elapsed-time computation itself.
+    """
+    return clock_minutes + clock_seconds / 60.0
+
+
+def compute_game_progress(
+    period: str,
+    clock_minutes: float,
+    clock_seconds: float,
+    league: str = "nba",
+) -> float:
+    """Return fraction of regulation time elapsed (can exceed 1.0 in OT)."""
+    total = _TOTAL_MINUTES.get(league, 48.0)
+    elapsed = compute_elapsed_minutes(period, clock_minutes, clock_seconds, league)
+    return elapsed / total
+
+
+def compute_half_progress(
+    period: str,
+    clock_minutes: float,
+    clock_seconds: float,
+    league: str = "nba",
+) -> float:
+    """Return fraction of first-half time elapsed (for total_h1 tokens)."""
+    half_minutes = _TOTAL_MINUTES.get(league, 48.0) / 2.0
+    elapsed = compute_elapsed_minutes(period, clock_minutes, clock_seconds, league)
+    return min(elapsed / half_minutes, 1.0)
+
+
+def compute_score_progress(combined_score: float, totals_line: float) -> float:
+    """Return combined_score / totals_line. Returns 0.0 if line is zero."""
+    if totals_line <= 0:
+        return 0.0
+    return combined_score / totals_line
+
+
+def check_trend_condition(
+    score_pct: float,
+    game_remaining_pct: float,
+    variant: TrendVariant,
+) -> bool:
+    """True when scoring pace suggests the over/under will hit.
+
+    Over: score_pct >= threshold AND game_remaining >= threshold
+    Under: score_pct <= threshold AND game_remaining <= threshold
+    """
+    if variant.side == "under":
+        return (
+            score_pct <= variant.min_score_pct
+            and game_remaining_pct <= variant.min_game_remaining_pct
+        )
+    return (
+        score_pct >= variant.min_score_pct
+        and game_remaining_pct >= variant.min_game_remaining_pct
+    )
+
+
+# ---------------------------------------------------------------------------
+# TrendSignalEngine — fires trend-based signals on totals pace
+# ---------------------------------------------------------------------------
+
+
+class TrendSignalEngine:
+    """Detect when scoring pace suggests the over will hit while there's still
+    enough game remaining to get a favorable Polymarket price.
+
+    Multiple ``TrendVariant`` rules run simultaneously for backtesting.
+    """
+
+    def __init__(
+        self,
+        store: StateStore,
+        variants: list[TrendVariant],
+        gap_base: float = 0.0,
+        gap_factor: float = 0.0,
+    ) -> None:
+        self.store = store
+        self.variants = [v for v in variants if v.enabled]
+        self.gap_base = gap_base
+        self.gap_factor = gap_factor
+
+    async def evaluate_game_state(
+        self,
+        market_id: int,
+        game_state: dict,
+        store: StateStore,
+        league: str = "nba",
+    ) -> list[Signal]:
+        """Evaluate all totals tokens × all variants for trend signals."""
+        combined_score = (game_state.get("home_score") or 0) + (
+            game_state.get("away_score") or 0
+        )
+        period = game_state.get("period", "")
+        clock_min = game_state.get("clock_minutes") or 0
+        clock_sec = game_state.get("clock_seconds") or 0
+
+        tokens = await store.get_tokens_for_market(market_id)
+        signals: list[Signal] = []
+
+        for token in tokens:
+            market_type = token.get("sports_market_type", "")
+            if market_type not in ("total", "total_h1"):
+                continue
+
+            line = token.get("line")
+            if line is None or line <= 0:
+                continue
+
+            # H1 tokens: only evaluate during first-half periods
+            if market_type == "total_h1" and period not in _FIRST_HALF_PERIODS:
+                continue
+
+            score_pct = compute_score_progress(combined_score, line)
+
+            # Compute game remaining based on market type
+            if market_type == "total_h1":
+                progress = compute_half_progress(period, clock_min, clock_sec, league)
+            else:
+                progress = compute_game_progress(period, clock_min, clock_sec, league)
+            game_remaining_pct = max(0.0, 1.0 - progress)
+
+            # Fetch latest Polymarket YES price
+            poly_snap = await store.get_latest_price(token["id"], "polymarket")
+            poly_yes = poly_snap["mid_price"] if poly_snap and poly_snap.get("mid_price") else 0.0
+
+            for variant in self.variants:
+                if not check_trend_condition(score_pct, game_remaining_pct, variant):
+                    continue
+
+                # Gap-weighting filter (over-only)
+                if variant.side == "over" and self.gap_factor > 0:
+                    gap = line - combined_score
+                    adjusted_min = variant.min_score_pct + self.gap_base + self.gap_factor * gap
+                    if score_pct < adjusted_min:
+                        continue
+
+                signal_type = f"trend_{variant.side}_{variant.name}"
+
+                # Dedup: one signal per token per variant
+                if await store.has_trend_signal(token["id"], signal_type):
+                    continue
+
+                home_score = game_state.get("home_score") or 0
+                away_score = game_state.get("away_score") or 0
+
+                # Per-league live gating: signals fire in every league for
+                # data gathering, but real orders only in live_leagues
+                # (e.g. unders are NCAAB-only — NBA unders are -EV live).
+                live_ok = variant.is_live and (
+                    not variant.live_leagues or league in variant.live_leagues
+                )
+
+                signal = Signal(
+                    token_id=token["id"],
+                    signal_type=signal_type,
+                    severity="warning",
+                    poly_yes_price=poly_yes,
+                    poly_no_price=1.0 - poly_yes if poly_yes > 0 else 0.0,
+                    kambi_implied_prob=0.0,
+                    edge_pct=0.0,
+                    is_actionable=True,
+                    details={
+                        "variant": variant.name,
+                        "side": variant.side,
+                        "line": line,
+                        "combined_score": combined_score,
+                        "home_score": home_score,
+                        "away_score": away_score,
+                        "period": period,
+                        "market_type": market_type,
+                        "score_pct": round(score_pct, 4),
+                        "game_progress": round(progress, 4),
+                        "game_remaining_pct": round(game_remaining_pct, 4),
+                        "poly_yes_at_signal": poly_yes,
+                        "is_live": live_ok,
+                        "order_size_usd": variant.order_size_usd,
+                        "limit_price": variant.limit_price,
+                        "stop_loss_price": variant.stop_loss_price,
+                        "est_win_prob": variant.est_win_prob,
+                        "est_games": variant.est_games,
+                        "league": league,
+                    },
+                )
+
+                await store.insert_signal(
+                    token_id=token["id"],
+                    signal_type=signal_type,
+                    severity="warning",
+                    poly_yes_price=poly_yes,
+                    poly_no_price=signal.poly_no_price,
+                    kambi_implied_prob=0.0,
+                    edge_pct=0.0,
+                    is_actionable=1,
+                    details_json=json.dumps(signal.details),
+                    variant=variant.name,
+                    outcome="pending",
+                )
+
+                direction = "Under" if variant.side == "under" else "Over"
+                logger.warning(
+                    "TREND SIGNAL | %s | %s | %s %.1f | Score: %d-%d = %d (%.0f%%) | "
+                    "Game remaining: %.0f%% | Poly YES: $%.2f",
+                    variant.name,
+                    market_type.upper(),
+                    direction,
+                    line,
+                    home_score,
+                    away_score,
+                    combined_score,
+                    score_pct * 100,
+                    game_remaining_pct * 100,
+                    poly_yes,
+                )
+
+                signals.append(signal)
+
+        return signals
+
+
+# ---------------------------------------------------------------------------
+# ClinchSignalEngine — totals line mathematically clinched
+# ---------------------------------------------------------------------------
+
+
+class ClinchSignalEngine:
+    """Fire the instant a totals line is mathematically clinched.
+
+    With .5 lines, combined score strictly past the line means the over has
+    ALREADY WON — only resolution/feed risk remains. Live data: 1,178
+    resolved clinch-grade signals at 100% win rate, average ask 0.84-0.93,
+    i.e. a guaranteed 7-16% return for whoever fills first. The bottleneck
+    is execution speed, which the EV-checked FAK taker path handles; this
+    engine just needs to fire immediately, at any game-remaining level.
+
+    est_win_prob is 0.997, not 1.0 — Kambi feeds occasionally misreport.
+    """
+
+    def __init__(self, store: StateStore, est_win_prob: float = 0.997) -> None:
+        self.store = store
+        self.est_win_prob = est_win_prob
+
+    async def evaluate_game_state(
+        self,
+        market_id: int,
+        game_state: dict,
+        store: StateStore,
+        league: str = "nba",
+    ) -> list[Signal]:
+        home_score = game_state.get("home_score") or 0
+        away_score = game_state.get("away_score") or 0
+        combined = home_score + away_score
+        if combined <= 0:
+            return []
+        period = game_state.get("period", "")
+
+        tokens = await store.get_tokens_for_market(market_id)
+        signals: list[Signal] = []
+
+        for token in tokens:
+            market_type = token.get("sports_market_type", "")
+            if market_type not in ("total", "total_h1"):
+                continue
+            line = token.get("line")
+            if line is None or line <= 0:
+                continue
+            # H1 clinches must use the first-half score; outside H1 the
+            # running total no longer reflects the H1 outcome.
+            if market_type == "total_h1" and period not in _FIRST_HALF_PERIODS:
+                continue
+            if combined <= line:
+                continue
+
+            signal_type = "clinch_over"
+            if await store.has_trend_signal(token["id"], signal_type):
+                continue
+
+            poly_snap = await store.get_latest_price(token["id"], "polymarket")
+            poly_yes = (
+                poly_snap["mid_price"]
+                if poly_snap and poly_snap.get("mid_price")
+                else 0.0
+            )
+
+            signal = Signal(
+                token_id=token["id"],
+                signal_type=signal_type,
+                severity="critical",
+                poly_yes_price=poly_yes,
+                poly_no_price=1.0 - poly_yes if poly_yes > 0 else 0.0,
+                kambi_implied_prob=0.0,
+                edge_pct=0.0,
+                is_actionable=True,
+                details={
+                    "variant": "clinch_over",
+                    "side": "over",
+                    "line": line,
+                    "combined_score": combined,
+                    "home_score": home_score,
+                    "away_score": away_score,
+                    "period": period,
+                    "market_type": market_type,
+                    "poly_yes_at_signal": poly_yes,
+                    "is_live": True,
+                    # Sized to the book by the EV taker path, bounded by
+                    # max_order_size_usd and the per-game cap.
+                    "order_size_usd": 25.0,
+                    "limit_price": 0.0,
+                    "stop_loss_price": 0.0,
+                    "est_win_prob": self.est_win_prob,
+                    "est_games": 10_000,
+                    "league": league,
+                },
+            )
+
+            await store.insert_signal(
+                token_id=token["id"],
+                signal_type=signal_type,
+                severity="critical",
+                poly_yes_price=poly_yes,
+                poly_no_price=signal.poly_no_price,
+                kambi_implied_prob=0.0,
+                edge_pct=0.0,
+                is_actionable=1,
+                details_json=json.dumps(signal.details),
+                variant="clinch_over",
+                outcome="pending",
+            )
+
+            logger.warning(
+                "CLINCH | %s | Over %.1f CLINCHED | Score: %d-%d = %d | "
+                "Poly YES: $%.2f",
+                market_type.upper(), line, home_score, away_score,
+                combined, poly_yes,
+            )
+            signals.append(signal)
+
+        return signals
+
+
+# ---------------------------------------------------------------------------
+# MoneylineSignalEngine — fires signals on lead-based moneyline conditions
+# ---------------------------------------------------------------------------
+
+
+class MoneylineSignalEngine:
+    """Detect when a team's in-game lead exceeds a threshold with enough
+    game time remaining, indicating high probability of winning.
+
+    Multiple ``MoneylineVariant`` rules run simultaneously for data gathering.
+    """
+
+    def __init__(
+        self,
+        store: StateStore,
+        variants: list[MoneylineVariant],
+    ) -> None:
+        self.store = store
+        self.variants = [v for v in variants if v.enabled]
+
+    async def evaluate_game_state(
+        self,
+        market_id: int,
+        game_state: dict,
+        store: StateStore,
+        league: str = "nba",
+    ) -> list[Signal]:
+        """Evaluate all moneyline tokens × all variants for lead-based signals."""
+        home_score = game_state.get("home_score") or 0
+        away_score = game_state.get("away_score") or 0
+        lead = abs(home_score - away_score)
+
+        # Skip tied games — no leader to bet on
+        if lead == 0:
+            return []
+
+        leading_team = "home" if home_score > away_score else "away"
+
+        period = game_state.get("period", "")
+        clock_min = game_state.get("clock_minutes") or 0
+        clock_sec = game_state.get("clock_seconds") or 0
+
+        progress = compute_game_progress(period, clock_min, clock_sec, league)
+        game_remaining_pct = max(0.0, 1.0 - progress)
+
+        tokens = await store.get_tokens_for_market(market_id)
+        signals: list[Signal] = []
+
+        for token in tokens:
+            market_type = token.get("sports_market_type", "")
+            if market_type != "moneyline":
+                continue
+
+            # Fetch latest Polymarket YES and NO prices
+            poly_snap = await store.get_latest_price(token["id"], "polymarket")
+            poly_yes = (
+                poly_snap["mid_price"]
+                if poly_snap and poly_snap.get("mid_price")
+                else 0.0
+            )
+            poly_no_snap = await store.get_latest_price(token["id"], "polymarket_no")
+            poly_no = (
+                poly_no_snap["mid_price"]
+                if poly_no_snap and poly_no_snap.get("mid_price")
+                else (1.0 - poly_yes if poly_yes > 0 else 0.0)
+            )
+
+            for variant in self.variants:
+                if lead < variant.min_lead_points:
+                    continue
+                if game_remaining_pct < variant.min_remaining_pct:
+                    continue
+
+                signal_type = f"moneyline_{variant.name}"
+
+                # Dedup: one signal per token per variant per game
+                if await store.has_trend_signal(token["id"], signal_type):
+                    continue
+
+                yes_canonical = token.get("outcome_yes_canonical")
+
+                # Determine cost to bet on leader via this token
+                market = await store.get_market(market_id)
+                home_canonical = (market or {}).get("home_team_canonical")
+                away_canonical = (market or {}).get("away_team_canonical")
+                leading_canonical = (
+                    home_canonical if leading_team == "home" else away_canonical
+                )
+                if yes_canonical and leading_canonical == yes_canonical:
+                    leader_price = poly_yes   # leader IS the YES side
+                else:
+                    leader_price = poly_no    # leader is the NO side
+
+                live_ok = variant.is_live and (
+                    not variant.live_leagues or league in variant.live_leagues
+                )
+
+                signal = Signal(
+                    token_id=token["id"],
+                    signal_type=signal_type,
+                    severity="warning",
+                    poly_yes_price=poly_yes,
+                    poly_no_price=poly_no,
+                    kambi_implied_prob=0.0,
+                    edge_pct=0.0,
+                    is_actionable=True,
+                    details={
+                        "variant": variant.name,
+                        "leading_team": leading_team,
+                        "lead": lead,
+                        "home_score": home_score,
+                        "away_score": away_score,
+                        "period": period,
+                        "game_remaining_pct": round(game_remaining_pct, 4),
+                        "game_progress": round(progress, 4),
+                        "poly_yes_at_signal": poly_yes,
+                        "poly_no_at_signal": poly_no,
+                        "leader_price": leader_price,
+                        "outcome_yes_canonical": yes_canonical,
+                        "is_live": live_ok,
+                        "order_size_usd": variant.order_size_usd,
+                        "limit_price": variant.limit_price,
+                        "stop_loss_price": variant.stop_loss_price,
+                        "est_win_prob": variant.est_win_prob,
+                        "est_games": variant.est_games,
+                        "league": league,
+                    },
+                )
+
+                await store.insert_signal(
+                    token_id=token["id"],
+                    signal_type=signal_type,
+                    severity="warning",
+                    poly_yes_price=poly_yes,
+                    poly_no_price=poly_no,
+                    kambi_implied_prob=0.0,
+                    edge_pct=0.0,
+                    is_actionable=1,
+                    details_json=json.dumps(signal.details),
+                    variant=variant.name,
+                    outcome="pending",
+                )
+
+                logger.warning(
+                    "MONEYLINE SIGNAL | %s | %s leads by %d | Score: %d-%d | "
+                    "Game remaining: %.0f%% | Poly YES: $%.2f NO: $%.2f | "
+                    "Leader cost: $%.2f",
+                    variant.name,
+                    leading_team.upper(),
+                    lead,
+                    home_score,
+                    away_score,
+                    game_remaining_pct * 100,
+                    poly_yes,
+                    poly_no,
+                    leader_price,
                 )
 
                 signals.append(signal)

@@ -16,7 +16,8 @@ from arb.kambi_client import parse_kambi_event
 from arb.matcher import GameMatcher
 from arb.order_manager import OrderManager, OrderRequest
 from arb.polymarket_client import parse_event
-from arb.signal_engine import PriceUpdate, SignalEngine
+from arb.config import TrendVariant
+from arb.signal_engine import PriceUpdate, SignalEngine, TrendSignalEngine
 from arb.store import StateStore
 
 
@@ -208,8 +209,8 @@ async def test_pipeline_dry_run_order_from_signal(
     )
     order_row = dict(await cursor.fetchone())
     assert order_row["is_dry_run"] == 1
-    assert order_row["signed_order_json"] is not None
-    assert len(order_row["signed_order_json"]) > 0
+    assert order_row["status"] == "dry_run"
+    # In dry-run mode, no CLOB client call is made so signed_order_json is None
 
     # Mark signal acted on and verify
     await store.mark_signal_acted_on(signal_id)
@@ -220,7 +221,92 @@ async def test_pipeline_dry_run_order_from_signal(
 
 
 # ---------------------------------------------------------------------------
-# Test 4: Schema contract validation
+# Test 4: Trend signal → dry-run order
+# ---------------------------------------------------------------------------
+
+@pytest.mark.asyncio
+async def test_pipeline_trend_signal_dry_run_order(
+    team_registry, sample_polymarket_event, sample_kambi_event
+):
+    """
+    End-to-end: trend signal fires when scoring pace meets variant thresholds,
+    then a dry-run order is placed at the captured Polymarket YES price.
+    """
+    store, results = await _setup_matched_game(
+        team_registry, sample_polymarket_event, sample_kambi_event
+    )
+    market_id = results[0]["market_id"]
+
+    # Find the totals token (line=220.5)
+    tokens = await store.get_tokens_for_market(market_id)
+    totals_token = None
+    for t in tokens:
+        if t.get("sports_market_type") == "total" and t.get("line"):
+            totals_token = t
+            break
+    assert totals_token is not None, "Fixture should have a totals token"
+    token_id = totals_token["id"]
+
+    # Insert a Polymarket price snapshot for the totals token
+    await store.insert_price_snapshot(
+        token_id=token_id,
+        source="polymarket",
+        mid_price=0.62,
+        implied_probability=0.62,
+        captured_at=_now_str(),
+    )
+
+    # Create trend engine with one variant
+    variant = TrendVariant("score75_remaining35", 0.75, 0.35)
+    trend_engine = TrendSignalEngine(store, [variant])
+
+    # Simulate game state: score=170 (77% of 220.5), Q3 5:00 left (35.4% remaining)
+    game_state = {
+        "home_score": 88, "away_score": 82,
+        "period": "Q3", "clock_minutes": 5, "clock_seconds": 0,
+    }
+    signals = await trend_engine.evaluate_game_state(market_id, game_state, store)
+    assert len(signals) == 1
+    signal = signals[0]
+    assert signal.signal_type == "trend_over_score75_remaining35"
+    assert signal.poly_yes_price == pytest.approx(0.62)
+    assert signal.is_actionable is True
+
+    # Build and execute dry-run order
+    actionable = await store.get_actionable_signals()
+    signal_id = None
+    for s in actionable:
+        if s["signal_type"].startswith("trend_over_"):
+            signal_id = s["id"]
+            break
+    assert signal_id is not None
+
+    mock_clob = MagicMock()
+    mgr = OrderManager(mock_clob, store, dry_run=True)
+    req = OrderRequest(
+        signal_id=signal_id,
+        token_id=token_id,
+        clob_token_id=totals_token["clob_token_id_yes"],
+        side="BUY",
+        price=0.62,
+        size=10.0,
+    )
+    result = await mgr.execute(req)
+    assert result["status"] == "dry_run_logged"
+
+    # Verify order persisted
+    cursor = await store.db.execute(
+        "SELECT * FROM orders WHERE id = ?", (result["order_id"],)
+    )
+    order_row = dict(await cursor.fetchone())
+    assert order_row["is_dry_run"] == 1
+    assert order_row["price"] == pytest.approx(0.62)
+
+    await store.close()
+
+
+# ---------------------------------------------------------------------------
+# Test 5: Schema contract validation
 # ---------------------------------------------------------------------------
 
 def test_polymarket_event_fixture_conforms_to_schema(sample_polymarket_event):

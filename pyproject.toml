@@ -12,6 +12,7 @@ dependencies = [
     "backoff>=2.2",
     "python-dateutil>=2.9",
     "pytz>=2024",
+    "python-dotenv>=1.0",
 ]
 
 [dependency-groups]
@@ -24,6 +25,14 @@ dev = [
     "syrupy",
     "jsonschema",
     "ruff",
+]
+historical = [
+    "pandas>=2.0",
+    "numpy>=2.1",
+    "nba-api>=1.4",
+    "tqdm",
+    "tenacity",
+    "requests>=2.28",
 ]
 
 [project.scripts]

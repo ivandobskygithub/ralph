@@ -1,4 +1,4 @@
-"""Tests for TeamRegistry — NBA canonical alias mapping."""
+"""Tests for TeamRegistry — canonical alias mapping (NBA + NCAAB)."""
 
 from arb.registry import TeamRegistry
 
@@ -12,11 +12,65 @@ class TestFromFile:
         reg = _registry()
         assert reg is not None
 
-    def test_all_30_teams_present(self):
+    def test_nba_30_teams_present(self):
         reg = _registry()
-        # Count unique canonical keys
-        canonicals = {t["canonical"] for t in reg._teams.values()}
-        assert len(canonicals) == 30
+        nba_canonicals = {"hawks", "celtics", "nets", "hornets", "bulls",
+                          "cavaliers", "mavericks", "nuggets", "pistons",
+                          "warriors", "rockets", "pacers", "clippers",
+                          "lakers", "grizzlies", "heat", "bucks",
+                          "timberwolves", "pelicans", "knicks", "thunder",
+                          "magic", "76ers", "suns", "trail blazers",
+                          "kings", "spurs", "raptors", "jazz", "wizards"}
+        loaded = {c for c in reg._teams if c in nba_canonicals}
+        assert loaded == nba_canonicals
+
+    def test_total_teams_above_200(self):
+        reg = _registry()
+        assert len(reg._teams) > 200
+
+
+class TestNcaabLoading:
+    def test_ncaab_teams_loaded(self):
+        reg = _registry()
+        for canonical in ["alabama", "duke", "north-carolina", "gonzaga", "kentucky"]:
+            assert canonical in reg._teams, f"{canonical} missing"
+
+    def test_ncaab_poly_name_normalizes(self):
+        reg = _registry()
+        assert reg.normalize("Alabama Crimson Tide") == "alabama"
+
+    def test_ncaab_kambi_name_normalizes(self):
+        reg = _registry()
+        assert reg.normalize("Alabama") == "alabama"
+
+    def test_ranking_prefix_stripped(self):
+        reg = _registry()
+        assert reg.normalize("(16) Alabama") == "alabama"
+        assert reg.normalize("(3) Duke") == "duke"
+        assert reg.normalize("(1) Gonzaga") == "gonzaga"
+
+    def test_ranking_prefix_multi_digit(self):
+        reg = _registry()
+        assert reg.normalize("(25) Kansas") == "kansas"
+
+    def test_division_suffix_stripped(self):
+        reg = _registry()
+        assert reg.normalize("North Carolina A&T (D1)") == "nc-at"
+        assert reg.normalize("Campbell (D1)") == "campbell"
+
+    def test_ranking_prefix_and_division_suffix_combined(self):
+        reg = _registry()
+        assert reg.normalize("(5) North Carolina A&T (D1)") == "nc-at"
+
+    def test_small_conference_teams_loaded(self):
+        reg = _registry()
+        for canonical in ["umbc", "njit", "bryant", "albany", "vermont"]:
+            assert canonical in reg._teams, f"{canonical} missing"
+
+    def test_uncw_poly_alias(self):
+        reg = _registry()
+        assert reg.normalize("UNCW Seahawks") == "uncw"
+        assert reg.normalize("UNC Wilmington Seahawks") == "uncw"
 
 
 class TestNormalize:

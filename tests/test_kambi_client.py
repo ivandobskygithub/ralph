@@ -70,7 +70,7 @@ class TestParseLiveData:
             "score": {"home": "110", "away": "110"},
         }
         result = parse_live_data(raw)
-        assert result["period"] == "OT"
+        assert result["period"] == "OT1"
 
     def test_all_period_mappings(self):
         mappings = {
@@ -80,8 +80,8 @@ class TestParseLiveData:
             "FOURTH_QUARTER": "Q4",
             "FIRST_HALF": "H1",
             "SECOND_HALF": "H2",
-            "OVERTIME": "OT",
-            "EXTRA_TIME": "OT",
+            "OVERTIME": "OT1",
+            "EXTRA_TIME": "OT1",
         }
         for kambi_period, expected in mappings.items():
             raw = {
@@ -89,6 +89,26 @@ class TestParseLiveData:
                 "score": {"home": "0", "away": "0"},
             }
             assert parse_live_data(raw)["period"] == expected
+
+    def test_long_form_period_mappings(self):
+        """Long-form period names sent by some Kambi feeds."""
+        mappings = {
+            "1st Quarter": "Q1",
+            "2nd Quarter": "Q2",
+            "3rd Quarter": "Q3",
+            "4th Quarter": "Q4",
+            "1st half": "H1",
+            "2nd half": "H2",
+            "Overtime 1": "OT1",
+            "Overtime 2": "OT2",
+            "Overtime 3": "OT3",
+        }
+        for kambi_period, expected in mappings.items():
+            raw = {
+                "matchClock": {"period": kambi_period, "minute": 0, "second": 0, "running": False},
+                "score": {"home": "0", "away": "0"},
+            }
+            assert parse_live_data(raw)["period"] == expected, f"Failed for {kambi_period}"
 
 
 # ---------------------------------------------------------------------------
@@ -168,6 +188,47 @@ class TestParseBetOffer:
         }
         result = parse_bet_offer(raw)
         assert result["outcomes"][0]["line_points"] is None
+
+    def test_total_h1_market_type(self):
+        raw = {
+            "criterion": {"englishLabel": "Total Points - 1st Half"},
+            "outcomes": [
+                {"label": "Over 110.5", "participant": "", "type": "OT_OVER", "odds": 1900, "line": 110500},
+            ],
+        }
+        result = parse_bet_offer(raw)
+        assert result["market_type"] == "total_h1"
+
+    def test_spread_h1_market_type(self):
+        raw = {
+            "criterion": {"englishLabel": "Point Spread - 1st Half"},
+            "outcomes": [
+                {"label": "-2.5", "participant": "Team", "type": "OT_ONE", "odds": 1900, "line": -2500},
+            ],
+        }
+        result = parse_bet_offer(raw)
+        assert result["market_type"] == "spread_h1"
+
+    def test_moneyline_h1_market_type(self):
+        raw = {
+            "criterion": {"englishLabel": "Moneyline - 1st Half"},
+            "outcomes": [
+                {"label": "Team", "participant": "Team", "type": "OT_ONE", "odds": 1900},
+            ],
+        }
+        result = parse_bet_offer(raw)
+        assert result["market_type"] == "moneyline_h1"
+
+    def test_full_game_total_unchanged(self):
+        """Full-game total without '1st Half' should stay 'total'."""
+        raw = {
+            "criterion": {"englishLabel": "Total Points"},
+            "outcomes": [
+                {"label": "Over 220.5", "participant": "", "type": "OT_OVER", "odds": 1850, "line": 220500},
+            ],
+        }
+        result = parse_bet_offer(raw)
+        assert result["market_type"] == "total"
 
 
 # ---------------------------------------------------------------------------
@@ -315,11 +376,23 @@ class TestKambiClientHTTP:
     @respx.mock
     @pytest.mark.asyncio
     async def test_get_live_basketball_events(self, client):
-        respx.get(f"{BASE_URL}/event/live/open.json").respond(json={
+        """get_live_basketball_events uses listView and filters for liveData."""
+        respx.get(
+            f"{BASE_URL}/listView/basketball/nba/all/all/matches.json",
+        ).respond(json={
             "events": [
-                {"event": {"id": 1, "path": [{"termKey": "basketball"}, {"termKey": "nba"}]}},
-                {"event": {"id": 2, "path": [{"termKey": "football"}]}},
-                {"event": {"id": 3, "path": [{"termKey": "basketball"}, {"termKey": "ncaab"}]}},
+                {"event": {"id": 1, "path": [{"termKey": "basketball"}, {"termKey": "nba"}]},
+                 "liveData": {"matchClock": {"period": "FIRST_QUARTER"}, "score": {"home": "10", "away": "8"}}},
+                {"event": {"id": 2, "path": [{"termKey": "basketball"}, {"termKey": "nba"}]},
+                 "liveData": None},
+            ]
+        })
+        respx.get(
+            f"{BASE_URL}/listView/basketball/ncaab/all/all/matches.json",
+        ).respond(json={
+            "events": [
+                {"event": {"id": 3, "path": [{"termKey": "basketball"}, {"termKey": "ncaab"}]},
+                 "liveData": {"matchClock": {"period": "SECOND_QUARTER"}, "score": {"home": "30", "away": "25"}}},
             ]
         })
 
@@ -328,6 +401,8 @@ class TestKambiClientHTTP:
         event_ids = [e["event"]["id"] for e in result]
         assert 1 in event_ids
         assert 3 in event_ids
+        # Event 2 has no liveData so should be excluded
+        assert 2 not in event_ids
 
     @respx.mock
     @pytest.mark.asyncio

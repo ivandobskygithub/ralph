@@ -86,9 +86,29 @@ class TestExtractPolyTeams:
         result = extract_poly_teams({"title": "Lakers vs Timberwolves"}, registry)
         assert result == ("lakers", "timberwolves")
 
+    def test_vs_dot_separator(self, registry):
+        """Polymarket uses 'vs.' with period — must be handled."""
+        result = extract_poly_teams({"title": "Lakers vs. Celtics"}, registry)
+        assert result == ("lakers", "celtics")
+
     def test_unknown_team_returns_none(self, registry):
         result = extract_poly_teams({"title": "FakeTeam vs Lakers"}, registry)
         assert result is None
+
+    def test_ncaab_teams_resolve(self, registry):
+        """NCAAB teams now resolve via full Polymarket names."""
+        result = extract_poly_teams({"title": "Alabama Crimson Tide vs. Duke Blue Devils"}, registry)
+        assert result == ("alabama", "duke")
+
+    def test_unknown_team_logs_debug(self, registry, caplog):
+        """Debug log includes title and raw team names when lookup fails."""
+        import logging
+        with caplog.at_level(logging.DEBUG, logger="arb.matcher"):
+            extract_poly_teams({"title": "Imaginary School vs. Fake University"}, registry)
+        debug_msgs = [r for r in caplog.records if r.levelno == logging.DEBUG]
+        assert len(debug_msgs) == 1
+        msg = debug_msgs[0].message
+        assert "Poly team lookup failed" in msg
 
     def test_no_vs_separator_returns_none(self, registry):
         result = extract_poly_teams({"title": "Lakers at Celtics"}, registry)
@@ -109,6 +129,37 @@ class TestExtractKambiTeams:
         event = {"home_name": "BOS Celtics", "away_name": "Unknown Team"}
         result = extract_kambi_teams(event, registry)
         assert result is None
+
+    def test_ncaab_teams_resolve(self, registry):
+        """NCAAB teams now resolve via Kambi short names."""
+        event = {"home_name": "Alabama", "away_name": "Auburn"}
+        result = extract_kambi_teams(event, registry)
+        assert result == ("alabama", "auburn")
+
+    def test_ncaab_ranking_prefix_resolve(self, registry):
+        """Kambi ranking prefixes are stripped before lookup."""
+        event = {"home_name": "(16) Alabama", "away_name": "(1) Duke"}
+        result = extract_kambi_teams(event, registry)
+        assert result == ("alabama", "duke")
+
+    def test_ncaab_division_suffix_resolve(self, registry):
+        """Kambi division suffix (D1) is stripped before lookup."""
+        event = {"home_name": "Campbell", "away_name": "North Carolina A&T (D1)"}
+        result = extract_kambi_teams(event, registry)
+        assert result == ("campbell", "nc-at")
+
+    def test_unknown_team_logs_debug(self, registry, caplog):
+        """Debug log includes raw team names when lookup fails."""
+        import logging
+        with caplog.at_level(logging.DEBUG, logger="arb.matcher"):
+            extract_kambi_teams(
+                {"home_name": "Imaginary School", "away_name": "Fake University"},
+                registry,
+            )
+        debug_msgs = [r for r in caplog.records if r.levelno == logging.DEBUG]
+        assert len(debug_msgs) == 1
+        msg = debug_msgs[0].message
+        assert "Kambi team lookup failed" in msg
 
 
 # ---------------------------------------------------------------------------
@@ -244,3 +295,50 @@ class TestMatchAndPersist:
     async def test_no_events_returns_empty(self, matcher):
         results = await matcher.match_and_persist([], [], "nba")
         assert results == []
+
+
+# ---------------------------------------------------------------------------
+# build index summary warnings
+# ---------------------------------------------------------------------------
+
+class TestBuildIndexSummaryLogs:
+    def test_poly_index_summary_warning(self, matcher, caplog):
+        """build_poly_index emits one summary WARNING for failed lookups."""
+        import logging
+        events = [
+            _poly_event("Imaginary School vs. Fake University", "2026-02-22T20:00:00Z"),
+            _poly_event("Unknown Team vs. Mystery Squad", "2026-02-22T21:00:00Z"),
+        ]
+        with caplog.at_level(logging.WARNING, logger="arb.matcher"):
+            matcher.build_poly_index(events)
+        warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
+        assert len(warnings) == 1
+        assert "2/2 events failed" in warnings[0].message
+
+    def test_kambi_index_summary_warning(self, matcher, caplog):
+        """build_kambi_index emits one summary WARNING for failed lookups."""
+        import logging
+        events = [
+            _kambi_event("Imaginary School", "Fake University", "2026-02-22T20:00:00Z"),
+            _kambi_event("Unknown Team", "Mystery Squad", "2026-02-22T21:00:00Z"),
+        ]
+        with caplog.at_level(logging.WARNING, logger="arb.matcher"):
+            matcher.build_kambi_index(events)
+        warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
+        assert len(warnings) == 1
+        assert "2/2 events failed" in warnings[0].message
+
+    def test_ncaab_events_indexed_successfully(self, matcher):
+        """NCAAB events with registered teams should index without warnings."""
+        poly_events = [
+            _poly_event("Alabama Crimson Tide vs. Duke Blue Devils", "2026-02-22T20:00:00Z"),
+        ]
+        kambi_events = [
+            _kambi_event("Alabama", "Duke", "2026-02-22T20:00:00Z"),
+        ]
+        poly_index = matcher.build_poly_index(poly_events)
+        kambi_index = matcher.build_kambi_index(kambi_events)
+        assert len(poly_index) == 1
+        assert len(kambi_index) == 1
+        # Same game key
+        assert set(poly_index.keys()) == set(kambi_index.keys())

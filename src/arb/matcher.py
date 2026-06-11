@@ -33,14 +33,26 @@ def make_game_key(date_et: str, canonical_a: str, canonical_b: str) -> str:
 def extract_poly_teams(
     event: dict, registry: TeamRegistry
 ) -> tuple[str, str] | None:
-    """Extract canonical team pair from Polymarket event title ('A vs B')."""
+    """Extract canonical team pair from Polymarket event title ('A vs B' or 'A vs. B')."""
     title = event.get("title", "")
-    parts = title.split(" vs ")
+    # Strip Polymarket suffixes like " - More Markets", " - Specials"
+    for suffix in (" - More Markets", " - Specials", " - Player Props"):
+        if title.endswith(suffix):
+            title = title[:-len(suffix)]
+    # Split on " vs" to handle both " vs " and " vs. " separators
+    parts = title.split(" vs")
     if len(parts) != 2:
         return None
-    a = registry.normalize(parts[0].strip())
-    b = registry.normalize(parts[1].strip())
+    # Strip leading dots, spaces from the second part (handles ". Team" → "Team")
+    raw_a = parts[0].strip()
+    raw_b = parts[1].lstrip(". ").strip()
+    a = registry.normalize(raw_a)
+    b = registry.normalize(raw_b)
     if a is None or b is None:
+        logger.debug(
+            "Poly team lookup failed: title=%r | %r→%s, %r→%s",
+            title, raw_a, a, raw_b, b,
+        )
         return None
     return (a, b)
 
@@ -49,9 +61,15 @@ def extract_kambi_teams(
     event: dict, registry: TeamRegistry
 ) -> tuple[str, str] | None:
     """Extract canonical team pair from Kambi event (home_name, away_name)."""
-    home = registry.normalize(event.get("home_name", ""))
-    away = registry.normalize(event.get("away_name", ""))
+    raw_home = event.get("home_name", "")
+    raw_away = event.get("away_name", "")
+    home = registry.normalize(raw_home)
+    away = registry.normalize(raw_away)
     if home is None or away is None:
+        logger.debug(
+            "Kambi team lookup failed: %r→%s, %r→%s",
+            raw_home, home, raw_away, away,
+        )
         return None
     return (home, away)
 
@@ -66,27 +84,41 @@ class GameMatcher:
     def build_poly_index(self, poly_events: list[dict]) -> dict[str, dict]:
         """Build game_key -> poly_event index."""
         index: dict[str, dict] = {}
+        failed_titles: list[str] = []
         for event in poly_events:
             teams = extract_poly_teams(event, self.registry)
             if teams is None:
-                logger.debug("Polymarket event skipped (team lookup failed): %s", event.get("title"))
+                failed_titles.append(event.get("title", "?"))
                 continue
             date_et = utc_to_et_date(event["start_time"])
             key = make_game_key(date_et, teams[0], teams[1])
             index[key] = event
+        if failed_titles:
+            sample = failed_titles[:5]
+            logger.warning(
+                "Poly: %d/%d events failed team lookup (sample: %s)",
+                len(failed_titles), len(poly_events), sample,
+            )
         return index
 
     def build_kambi_index(self, kambi_events: list[dict]) -> dict[str, dict]:
         """Build game_key -> kambi_event index."""
         index: dict[str, dict] = {}
+        failed_names: list[str] = []
         for event in kambi_events:
             teams = extract_kambi_teams(event, self.registry)
             if teams is None:
-                logger.debug("Kambi event skipped (team lookup failed): %s", event.get("english_name"))
+                failed_names.append(event.get("english_name", "?"))
                 continue
             date_et = utc_to_et_date(event["start_time"])
             key = make_game_key(date_et, teams[0], teams[1])
             index[key] = event
+        if failed_names:
+            sample = failed_names[:5]
+            logger.warning(
+                "Kambi: %d/%d events failed team lookup (sample: %s)",
+                len(failed_names), len(kambi_events), sample,
+            )
         return index
 
     def align_markets(
@@ -146,8 +178,16 @@ class GameMatcher:
             poly_event = poly_index[key]
             kambi_event = kambi_index[key]
 
-            # Extract canonical teams from the key
-            _date, team_a, team_b = key.split("|")
+            # Use Kambi's home/away (matches liveData score mapping).
+            # The game key is alphabetically sorted for matching,
+            # but home/away must reflect Kambi's actual venue designation
+            # because liveData.score.home = score of Kambi's homeName team.
+            kambi_teams = extract_kambi_teams(kambi_event, self.registry)
+            if kambi_teams:
+                kambi_home, kambi_away = kambi_teams
+            else:
+                # Fallback to sorted key order
+                _date, kambi_home, kambi_away = key.split("|")
 
             # Upsert market row
             market_id = await self.store.upsert_market(
@@ -156,8 +196,8 @@ class GameMatcher:
                 polymarket_event_id=poly_event.get("id"),
                 polymarket_event_slug=poly_event.get("slug"),
                 kambi_event_id=kambi_event.get("event_id"),
-                home_team_canonical=team_a,
-                away_team_canonical=team_b,
+                home_team_canonical=kambi_home,
+                away_team_canonical=kambi_away,
                 game_start_time=poly_event.get("start_time"),
                 status=poly_event.get("game_status", "scheduled"),
             )
@@ -178,6 +218,59 @@ class GameMatcher:
                     "line": pm.get("line"),
                     "polymarket_slug": pm.get("slug"),
                 }
+                # Determine which team YES represents from the market outcomes
+                if pm.get("sports_market_type") == "moneyline":
+                    question = pm.get("question", "")
+                    slug = pm.get("slug", "")
+
+                    # Detect draw market: "end in a draw?" or slug contains "-draw"
+                    is_draw = (
+                        "end in a draw" in question.lower()
+                        or "draw?" in question.lower()
+                        or slug.endswith("-draw")
+                    )
+                    if is_draw:
+                        token_fields["outcome_yes_canonical"] = "draw"
+                        token_fields["sports_market_type"] = "moneyline_draw"
+                    else:
+                        outcomes = pm.get("outcomes") or []
+                        if outcomes:
+                            # outcomes[0] is the YES outcome name
+                            yes_name = outcomes[0]
+                            yes_canonical = self.registry.normalize(yes_name)
+                            if yes_canonical and yes_canonical in (kambi_home, kambi_away):
+                                token_fields["outcome_yes_canonical"] = yes_canonical
+                            else:
+                                # Fallback: check question text for team names.
+                                # Football uses "Will X win on date?" format.
+                                matched = False
+                                for candidate in [kambi_home, kambi_away]:
+                                    if self.registry.matches_text(
+                                        candidate, question
+                                    ):
+                                        token_fields[
+                                            "outcome_yes_canonical"
+                                        ] = candidate
+                                        matched = True
+                                        break
+                                if not matched:
+                                    # Second fallback: check yes_name
+                                    for candidate in [kambi_home, kambi_away]:
+                                        if self.registry.matches_text(
+                                            candidate, yes_name
+                                        ):
+                                            token_fields[
+                                                "outcome_yes_canonical"
+                                            ] = candidate
+                                            matched = True
+                                            break
+                                if not matched:
+                                    logger.warning(
+                                        "Cannot determine YES team: outcomes[0]=%r question=%r",
+                                        yes_name,
+                                        question,
+                                    )
+
                 if "kambi_bet_offer" in alignment:
                     ko = alignment["kambi_bet_offer"]
                     token_fields["kambi_criterion_label"] = ko.get("criterion_label")
