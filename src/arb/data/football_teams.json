@@ -1,0 +1,9579 @@
+[
+  {
+    "canonical": "arsenal",
+    "full_name": "Arsenal",
+    "city": "London",
+    "mascot": "Gunners",
+    "abbreviations": [
+      "ARS",
+      "ars"
+    ],
+    "polymarket_names": [
+      "Arsenal",
+      "Arsenal FC",
+      "Arsenal F.C.",
+      "The Gunners",
+      "Gunners"
+    ],
+    "kambi_names": [
+      "Arsenal",
+      "Arsenal FC",
+      "Arsenal F.C.",
+      "The Gunners",
+      "Gunners"
+    ],
+    "polymarket_slug_abbr": "ars",
+    "league": "epl"
+  },
+  {
+    "canonical": "chelsea",
+    "full_name": "Chelsea",
+    "city": "London",
+    "mascot": "Blues",
+    "abbreviations": [
+      "CHE",
+      "che"
+    ],
+    "polymarket_names": [
+      "Chelsea",
+      "Chelsea FC",
+      "Chelsea F.C.",
+      "CFC"
+    ],
+    "kambi_names": [
+      "Chelsea",
+      "Chelsea FC",
+      "Chelsea F.C.",
+      "CFC"
+    ],
+    "polymarket_slug_abbr": "che",
+    "league": "epl"
+  },
+  {
+    "canonical": "manchester-city",
+    "full_name": "Manchester City",
+    "city": "Manchester",
+    "mascot": "Citizens",
+    "abbreviations": [
+      "MCI",
+      "mci"
+    ],
+    "polymarket_names": [
+      "Manchester City",
+      "Manchester City FC",
+      "Man City",
+      "Man. City",
+      "MCFC",
+      "The Citizens",
+      "City"
+    ],
+    "kambi_names": [
+      "Manchester City",
+      "Manchester City FC",
+      "Man City",
+      "Man. City",
+      "MCFC",
+      "The Citizens",
+      "City"
+    ],
+    "polymarket_slug_abbr": "mci",
+    "league": "epl"
+  },
+  {
+    "canonical": "manchester-united",
+    "full_name": "Manchester United",
+    "city": "Manchester",
+    "mascot": "Red Devils",
+    "abbreviations": [
+      "MUN",
+      "mun"
+    ],
+    "polymarket_names": [
+      "Manchester United",
+      "Manchester United FC",
+      "Man Utd",
+      "Man United",
+      "Man. Utd",
+      "MUFC",
+      "The Red Devils",
+      "United"
+    ],
+    "kambi_names": [
+      "Manchester United",
+      "Manchester United FC",
+      "Man Utd",
+      "Man United",
+      "Man. Utd",
+      "MUFC",
+      "The Red Devils",
+      "United"
+    ],
+    "polymarket_slug_abbr": "mun",
+    "league": "epl"
+  },
+  {
+    "canonical": "liverpool",
+    "full_name": "Liverpool",
+    "city": "Liverpool",
+    "mascot": "Reds",
+    "abbreviations": [
+      "LIV",
+      "liv"
+    ],
+    "polymarket_names": [
+      "Liverpool",
+      "Liverpool FC",
+      "LFC",
+      "The Kop",
+      "Reds",
+      "Pool"
+    ],
+    "kambi_names": [
+      "Liverpool",
+      "Liverpool FC",
+      "LFC",
+      "The Kop",
+      "Reds",
+      "Pool"
+    ],
+    "polymarket_slug_abbr": "liv",
+    "league": "epl"
+  },
+  {
+    "canonical": "tottenham-hotspur",
+    "full_name": "Tottenham Hotspur",
+    "city": "London",
+    "mascot": "Spurs",
+    "abbreviations": [
+      "TOT",
+      "tot"
+    ],
+    "polymarket_names": [
+      "Tottenham Hotspur",
+      "Tottenham Hotspur FC",
+      "Spurs",
+      "Tottenham",
+      "THFC",
+      "Hotspur"
+    ],
+    "kambi_names": [
+      "Tottenham Hotspur",
+      "Tottenham Hotspur FC",
+      "Spurs",
+      "Tottenham",
+      "THFC",
+      "Hotspur"
+    ],
+    "polymarket_slug_abbr": "tot",
+    "league": "epl"
+  },
+  {
+    "canonical": "newcastle-united",
+    "full_name": "Newcastle United",
+    "city": "Newcastle",
+    "mascot": "Magpies",
+    "abbreviations": [
+      "NEW",
+      "new"
+    ],
+    "polymarket_names": [
+      "Newcastle United",
+      "Newcastle United FC",
+      "Newcastle",
+      "NUFC",
+      "Toon",
+      "Toon Army"
+    ],
+    "kambi_names": [
+      "Newcastle United",
+      "Newcastle United FC",
+      "Newcastle",
+      "NUFC",
+      "Toon",
+      "Toon Army"
+    ],
+    "polymarket_slug_abbr": "new",
+    "league": "epl"
+  },
+  {
+    "canonical": "aston-villa",
+    "full_name": "Aston Villa",
+    "city": "Birmingham",
+    "mascot": "Villans",
+    "abbreviations": [
+      "AVL",
+      "avl"
+    ],
+    "polymarket_names": [
+      "Aston Villa",
+      "Aston Villa FC",
+      "Villa",
+      "AVFC",
+      "The Villans",
+      "Villans",
+      "AVL"
+    ],
+    "kambi_names": [
+      "Aston Villa",
+      "Aston Villa FC",
+      "Villa",
+      "AVFC",
+      "The Villans",
+      "Villans",
+      "AVL"
+    ],
+    "polymarket_slug_abbr": "avl",
+    "league": "epl"
+  },
+  {
+    "canonical": "brighton-and-hove-albion",
+    "full_name": "Brighton & Hove Albion",
+    "city": "Brighton",
+    "mascot": "Seagulls",
+    "abbreviations": [
+      "BHA",
+      "bha"
+    ],
+    "polymarket_names": [
+      "Brighton & Hove Albion",
+      "Brighton & Hove Albion FC",
+      "Brighton",
+      "Brighton and Hove Albion",
+      "BHAFC",
+      "The Seagulls",
+      "Albion"
+    ],
+    "kambi_names": [
+      "Brighton & Hove Albion",
+      "Brighton & Hove Albion FC",
+      "Brighton",
+      "Brighton and Hove Albion",
+      "BHAFC",
+      "The Seagulls",
+      "Albion"
+    ],
+    "polymarket_slug_abbr": "bha",
+    "league": "epl"
+  },
+  {
+    "canonical": "west-ham-united",
+    "full_name": "West Ham United",
+    "city": "London",
+    "mascot": "Hammers",
+    "abbreviations": [
+      "WHU",
+      "whu"
+    ],
+    "polymarket_names": [
+      "West Ham United",
+      "West Ham United FC",
+      "West Ham",
+      "WHUFC",
+      "The Hammers",
+      "Hammers"
+    ],
+    "kambi_names": [
+      "West Ham United",
+      "West Ham United FC",
+      "West Ham",
+      "WHUFC",
+      "The Hammers",
+      "Hammers"
+    ],
+    "polymarket_slug_abbr": "whu",
+    "league": "epl"
+  },
+  {
+    "canonical": "brentford",
+    "full_name": "Brentford",
+    "city": "London",
+    "mascot": "Bees",
+    "abbreviations": [
+      "BRE",
+      "bre"
+    ],
+    "polymarket_names": [
+      "Brentford",
+      "Brentford FC",
+      "The Bees",
+      "Bees",
+      "BFC",
+      "BRE"
+    ],
+    "kambi_names": [
+      "Brentford",
+      "Brentford FC",
+      "The Bees",
+      "Bees",
+      "BFC",
+      "BRE"
+    ],
+    "polymarket_slug_abbr": "bre",
+    "league": "epl"
+  },
+  {
+    "canonical": "everton",
+    "full_name": "Everton",
+    "city": "Liverpool",
+    "mascot": "Toffees",
+    "abbreviations": [
+      "EVE",
+      "eve"
+    ],
+    "polymarket_names": [
+      "Everton",
+      "Everton FC",
+      "EFC",
+      "The Toffees",
+      "Toffees",
+      "The People's Club"
+    ],
+    "kambi_names": [
+      "Everton",
+      "Everton FC",
+      "EFC",
+      "The Toffees",
+      "Toffees",
+      "The People's Club"
+    ],
+    "polymarket_slug_abbr": "eve",
+    "league": "epl"
+  },
+  {
+    "canonical": "wolverhampton-wanderers",
+    "full_name": "Wolverhampton Wanderers",
+    "city": "Wolverhampton",
+    "mascot": "Wolves",
+    "abbreviations": [
+      "WOL",
+      "wol"
+    ],
+    "polymarket_names": [
+      "Wolverhampton Wanderers",
+      "Wolverhampton Wanderers FC",
+      "Wolves",
+      "Wolverhampton",
+      "WWFC",
+      "WOL"
+    ],
+    "kambi_names": [
+      "Wolverhampton Wanderers",
+      "Wolverhampton Wanderers FC",
+      "Wolves",
+      "Wolverhampton",
+      "WWFC",
+      "WOL"
+    ],
+    "polymarket_slug_abbr": "wol",
+    "league": "epl"
+  },
+  {
+    "canonical": "crystal-palace",
+    "full_name": "Crystal Palace",
+    "city": "London",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "CRY",
+      "cry"
+    ],
+    "polymarket_names": [
+      "Crystal Palace",
+      "Crystal Palace FC",
+      "Palace",
+      "CPFC",
+      "The Eagles",
+      "Eagles"
+    ],
+    "kambi_names": [
+      "Crystal Palace",
+      "Crystal Palace FC",
+      "Palace",
+      "CPFC",
+      "The Eagles",
+      "Eagles"
+    ],
+    "polymarket_slug_abbr": "cry",
+    "league": "epl"
+  },
+  {
+    "canonical": "fulham",
+    "full_name": "Fulham",
+    "city": "London",
+    "mascot": "Cottagers",
+    "abbreviations": [
+      "FUL",
+      "ful"
+    ],
+    "polymarket_names": [
+      "Fulham",
+      "Fulham FC",
+      "FFC",
+      "The Cottagers",
+      "Cottagers",
+      "FUL"
+    ],
+    "kambi_names": [
+      "Fulham",
+      "Fulham FC",
+      "FFC",
+      "The Cottagers",
+      "Cottagers",
+      "FUL"
+    ],
+    "polymarket_slug_abbr": "ful",
+    "league": "epl"
+  },
+  {
+    "canonical": "nottingham-forest",
+    "full_name": "Nottingham Forest",
+    "city": "Nottingham",
+    "mascot": "Forest",
+    "abbreviations": [
+      "NFO",
+      "nfo"
+    ],
+    "polymarket_names": [
+      "Nottingham Forest",
+      "Nottingham Forest FC",
+      "Forest",
+      "NFFC",
+      "Notts Forest",
+      "NFO"
+    ],
+    "kambi_names": [
+      "Nottingham Forest",
+      "Nottingham Forest FC",
+      "Forest",
+      "NFFC",
+      "Notts Forest",
+      "NFO"
+    ],
+    "polymarket_slug_abbr": "nfo",
+    "league": "epl"
+  },
+  {
+    "canonical": "leicester-city",
+    "full_name": "Leicester City",
+    "city": "Leicester",
+    "mascot": "Foxes",
+    "abbreviations": [
+      "LEI",
+      "lei"
+    ],
+    "polymarket_names": [
+      "Leicester City",
+      "Leicester City FC",
+      "Leicester",
+      "LCFC",
+      "The Foxes",
+      "Foxes"
+    ],
+    "kambi_names": [
+      "Leicester City",
+      "Leicester City FC",
+      "Leicester",
+      "LCFC",
+      "The Foxes",
+      "Foxes"
+    ],
+    "polymarket_slug_abbr": "lei",
+    "league": "epl"
+  },
+  {
+    "canonical": "ipswich-town",
+    "full_name": "Ipswich Town",
+    "city": "Ipswich",
+    "mascot": "Tractor Boys",
+    "abbreviations": [
+      "IPS",
+      "ips"
+    ],
+    "polymarket_names": [
+      "Ipswich Town",
+      "Ipswich Town FC",
+      "Ipswich",
+      "ITFC",
+      "The Tractor Boys",
+      "Tractor Boys",
+      "IPS"
+    ],
+    "kambi_names": [
+      "Ipswich Town",
+      "Ipswich Town FC",
+      "Ipswich",
+      "ITFC",
+      "The Tractor Boys",
+      "Tractor Boys",
+      "IPS"
+    ],
+    "polymarket_slug_abbr": "ips",
+    "league": "epl"
+  },
+  {
+    "canonical": "southampton",
+    "full_name": "Southampton",
+    "city": "Southampton",
+    "mascot": "Saints",
+    "abbreviations": [
+      "SOU",
+      "sou"
+    ],
+    "polymarket_names": [
+      "Southampton",
+      "Southampton FC",
+      "Saints",
+      "SFC",
+      "The Saints",
+      "SOU"
+    ],
+    "kambi_names": [
+      "Southampton",
+      "Southampton FC",
+      "Saints",
+      "SFC",
+      "The Saints",
+      "SOU"
+    ],
+    "polymarket_slug_abbr": "sou",
+    "league": "epl"
+  },
+  {
+    "canonical": "bournemouth",
+    "full_name": "Bournemouth",
+    "city": "Bournemouth",
+    "mascot": "Cherries",
+    "abbreviations": [
+      "BOU",
+      "bou"
+    ],
+    "polymarket_names": [
+      "Bournemouth",
+      "Bournemouth FC",
+      "AFC Bournemouth",
+      "AFCB",
+      "The Cherries",
+      "Cherries",
+      "BOU"
+    ],
+    "kambi_names": [
+      "Bournemouth",
+      "Bournemouth FC",
+      "AFC Bournemouth",
+      "AFCB",
+      "The Cherries",
+      "Cherries",
+      "BOU"
+    ],
+    "polymarket_slug_abbr": "bou",
+    "league": "epl"
+  },
+  {
+    "canonical": "real-madrid",
+    "full_name": "Real Madrid",
+    "city": "Madrid",
+    "mascot": "Los Blancos",
+    "abbreviations": [
+      "RMA",
+      "rma"
+    ],
+    "polymarket_names": [
+      "Real Madrid",
+      "Real Madrid FC",
+      "Real Madrid CF",
+      "R. Madrid",
+      "Los Blancos",
+      "Los Merengues",
+      "Merengues",
+      "RMA"
+    ],
+    "kambi_names": [
+      "Real Madrid",
+      "Real Madrid FC",
+      "Real Madrid CF",
+      "R. Madrid",
+      "Los Blancos",
+      "Los Merengues",
+      "Merengues",
+      "RMA"
+    ],
+    "polymarket_slug_abbr": "rma",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "barcelona",
+    "full_name": "Barcelona",
+    "city": "Barcelona",
+    "mascot": "Blaugrana",
+    "abbreviations": [
+      "BAR",
+      "bar"
+    ],
+    "polymarket_names": [
+      "Barcelona",
+      "Barcelona FC",
+      "FC Barcelona",
+      "BarÃ§a",
+      "Barca",
+      "Blaugrana",
+      "BAR"
+    ],
+    "kambi_names": [
+      "Barcelona",
+      "Barcelona FC",
+      "FC Barcelona",
+      "BarÃ§a",
+      "Barca",
+      "Blaugrana",
+      "BAR"
+    ],
+    "polymarket_slug_abbr": "bar",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "atletico-madrid",
+    "full_name": "Atletico Madrid",
+    "city": "Madrid",
+    "mascot": "Colchoneros",
+    "abbreviations": [
+      "ATM",
+      "atm"
+    ],
+    "polymarket_names": [
+      "Atletico Madrid",
+      "Atletico Madrid FC",
+      "AtlÃ©tico Madrid",
+      "AtlÃ©tico de Madrid",
+      "Atletico de Madrid",
+      "Atleti",
+      "ATM",
+      "Club Atletico de Madrid",
+      "Los Colchoneros",
+      "Colchoneros"
+    ],
+    "kambi_names": [
+      "Atletico Madrid",
+      "Atletico Madrid FC",
+      "AtlÃ©tico Madrid",
+      "AtlÃ©tico de Madrid",
+      "Atletico de Madrid",
+      "Atleti",
+      "ATM",
+      "Club Atletico de Madrid",
+      "Los Colchoneros",
+      "Colchoneros"
+    ],
+    "polymarket_slug_abbr": "atm",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "sevilla",
+    "full_name": "Sevilla",
+    "city": "Seville",
+    "mascot": "Nervionenses",
+    "abbreviations": [
+      "SEV",
+      "sev"
+    ],
+    "polymarket_names": [
+      "Sevilla",
+      "Sevilla FC",
+      "Sevilla F.C.",
+      "SEV",
+      "Los Nervionenses",
+      "Nervionenses",
+      "Sevillistas"
+    ],
+    "kambi_names": [
+      "Sevilla",
+      "Sevilla FC",
+      "Sevilla F.C.",
+      "SEV",
+      "Los Nervionenses",
+      "Nervionenses",
+      "Sevillistas"
+    ],
+    "polymarket_slug_abbr": "sev",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "real-sociedad",
+    "full_name": "Real Sociedad",
+    "city": "San Sebastian",
+    "mascot": "La Real",
+    "abbreviations": [
+      "RSO",
+      "rso"
+    ],
+    "polymarket_names": [
+      "Real Sociedad",
+      "Real Sociedad FC",
+      "Real Sociedad de FÃºtbol",
+      "Real Sociedad de Futbol",
+      "La Real",
+      "RSO",
+      "RSC",
+      "Real Sociedad CF"
+    ],
+    "kambi_names": [
+      "Real Sociedad",
+      "Real Sociedad FC",
+      "Real Sociedad de FÃºtbol",
+      "Real Sociedad de Futbol",
+      "La Real",
+      "RSO",
+      "RSC",
+      "Real Sociedad CF"
+    ],
+    "polymarket_slug_abbr": "rso",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "villarreal",
+    "full_name": "Villarreal",
+    "city": "Villarreal",
+    "mascot": "Yellow Submarine",
+    "abbreviations": [
+      "VIL",
+      "vil"
+    ],
+    "polymarket_names": [
+      "Villarreal",
+      "Villarreal FC",
+      "Villarreal CF",
+      "Villarreal C.F.",
+      "El Submarino Amarillo",
+      "Yellow Submarine",
+      "VIL",
+      "The Yellow Submarine"
+    ],
+    "kambi_names": [
+      "Villarreal",
+      "Villarreal FC",
+      "Villarreal CF",
+      "Villarreal C.F.",
+      "El Submarino Amarillo",
+      "Yellow Submarine",
+      "VIL",
+      "The Yellow Submarine"
+    ],
+    "polymarket_slug_abbr": "vil",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "athletic-club",
+    "full_name": "Athletic Club",
+    "city": "Bilbao",
+    "mascot": "Los Leones",
+    "abbreviations": [
+      "ATH",
+      "ath"
+    ],
+    "polymarket_names": [
+      "Athletic Club",
+      "Athletic Club FC",
+      "Athletic Bilbao",
+      "Athletic Club de Bilbao",
+      "Athletic de Bilbao",
+      "ATH",
+      "Los Leones",
+      "Leones",
+      "Athletic"
+    ],
+    "kambi_names": [
+      "Athletic Club",
+      "Athletic Club FC",
+      "Athletic Bilbao",
+      "Athletic Club de Bilbao",
+      "Athletic de Bilbao",
+      "ATH",
+      "Los Leones",
+      "Leones",
+      "Athletic"
+    ],
+    "polymarket_slug_abbr": "ath",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "real-betis",
+    "full_name": "Real Betis",
+    "city": "Seville",
+    "mascot": "Verdiblancos",
+    "abbreviations": [
+      "BET",
+      "bet"
+    ],
+    "polymarket_names": [
+      "Real Betis",
+      "Real Betis FC",
+      "Real Betis BalompiÃ©",
+      "Real Betis Balompie",
+      "Betis",
+      "BET",
+      "Los Verdiblancos",
+      "Verdiblancos",
+      "Real Betis CF"
+    ],
+    "kambi_names": [
+      "Real Betis",
+      "Real Betis FC",
+      "Real Betis BalompiÃ©",
+      "Real Betis Balompie",
+      "Betis",
+      "BET",
+      "Los Verdiblancos",
+      "Verdiblancos",
+      "Real Betis CF"
+    ],
+    "polymarket_slug_abbr": "bet",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "valencia",
+    "full_name": "Valencia",
+    "city": "Valencia",
+    "mascot": "Los Ches",
+    "abbreviations": [
+      "VAL",
+      "val"
+    ],
+    "polymarket_names": [
+      "Valencia",
+      "Valencia FC",
+      "Valencia CF",
+      "Valencia C.F.",
+      "VCF",
+      "VAL",
+      "Los Ches",
+      "Ches",
+      "MurciÃ©lagos"
+    ],
+    "kambi_names": [
+      "Valencia",
+      "Valencia FC",
+      "Valencia CF",
+      "Valencia C.F.",
+      "VCF",
+      "VAL",
+      "Los Ches",
+      "Ches",
+      "MurciÃ©lagos"
+    ],
+    "polymarket_slug_abbr": "val",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "celta-vigo",
+    "full_name": "Celta Vigo",
+    "city": "Vigo",
+    "mascot": "Celestes",
+    "abbreviations": [
+      "CEL",
+      "cel"
+    ],
+    "polymarket_names": [
+      "Celta Vigo",
+      "Celta Vigo FC",
+      "Real Club Celta de Vigo",
+      "Celta de Vigo",
+      "RC Celta",
+      "CEL",
+      "Los Celestes",
+      "Celestes",
+      "RC Celta de Vigo"
+    ],
+    "kambi_names": [
+      "Celta Vigo",
+      "Celta Vigo FC",
+      "Real Club Celta de Vigo",
+      "Celta de Vigo",
+      "RC Celta",
+      "CEL",
+      "Los Celestes",
+      "Celestes",
+      "RC Celta de Vigo"
+    ],
+    "polymarket_slug_abbr": "cel",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "osasuna",
+    "full_name": "Osasuna",
+    "city": "Pamplona",
+    "mascot": "Rojillos",
+    "abbreviations": [
+      "OSA",
+      "osa"
+    ],
+    "polymarket_names": [
+      "Osasuna",
+      "Osasuna FC",
+      "Club AtlÃ©tico Osasuna",
+      "Club Atletico Osasuna",
+      "CA Osasuna",
+      "OSA",
+      "Los Rojillos",
+      "Rojillos"
+    ],
+    "kambi_names": [
+      "Osasuna",
+      "Osasuna FC",
+      "Club AtlÃ©tico Osasuna",
+      "Club Atletico Osasuna",
+      "CA Osasuna",
+      "OSA",
+      "Los Rojillos",
+      "Rojillos"
+    ],
+    "polymarket_slug_abbr": "osa",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "rayo-vallecano",
+    "full_name": "Rayo Vallecano",
+    "city": "Madrid",
+    "mascot": "Franjirrojos",
+    "abbreviations": [
+      "RAY",
+      "ray"
+    ],
+    "polymarket_names": [
+      "Rayo Vallecano",
+      "Rayo Vallecano FC",
+      "Rayo Vallecano de Madrid",
+      "Rayo",
+      "RAY",
+      "Los Franjirrojos",
+      "Franjirrojos"
+    ],
+    "kambi_names": [
+      "Rayo Vallecano",
+      "Rayo Vallecano FC",
+      "Rayo Vallecano de Madrid",
+      "Rayo",
+      "RAY",
+      "Los Franjirrojos",
+      "Franjirrojos"
+    ],
+    "polymarket_slug_abbr": "ray",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "getafe",
+    "full_name": "Getafe",
+    "city": "Getafe",
+    "mascot": "Azulones",
+    "abbreviations": [
+      "GET",
+      "get"
+    ],
+    "polymarket_names": [
+      "Getafe",
+      "Getafe FC",
+      "Getafe CF",
+      "Getafe C.F.",
+      "GET",
+      "Los Azulones",
+      "Azulones"
+    ],
+    "kambi_names": [
+      "Getafe",
+      "Getafe FC",
+      "Getafe CF",
+      "Getafe C.F.",
+      "GET",
+      "Los Azulones",
+      "Azulones"
+    ],
+    "polymarket_slug_abbr": "get",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "girona",
+    "full_name": "Girona",
+    "city": "Girona",
+    "mascot": "Blanquirrojos",
+    "abbreviations": [
+      "GIR",
+      "gir"
+    ],
+    "polymarket_names": [
+      "Girona",
+      "Girona FC",
+      "Girona F.C.",
+      "GIR",
+      "Los Blanquirrojos",
+      "Blanquirrojos"
+    ],
+    "kambi_names": [
+      "Girona",
+      "Girona FC",
+      "Girona F.C.",
+      "GIR",
+      "Los Blanquirrojos",
+      "Blanquirrojos"
+    ],
+    "polymarket_slug_abbr": "gir",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "alaves",
+    "full_name": "Alaves",
+    "city": "Vitoria-Gasteiz",
+    "mascot": "Babazorros",
+    "abbreviations": [
+      "ALV",
+      "alv"
+    ],
+    "polymarket_names": [
+      "Alaves",
+      "Alaves FC",
+      "AlavÃ©s",
+      "Deportivo AlavÃ©s",
+      "Deportivo Alaves",
+      "ALV",
+      "Los Babazorros",
+      "Babazorros"
+    ],
+    "kambi_names": [
+      "Alaves",
+      "Alaves FC",
+      "AlavÃ©s",
+      "Deportivo AlavÃ©s",
+      "Deportivo Alaves",
+      "ALV",
+      "Los Babazorros",
+      "Babazorros"
+    ],
+    "polymarket_slug_abbr": "alv",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "leganes",
+    "full_name": "Leganes",
+    "city": "Leganes",
+    "mascot": "Pepineros",
+    "abbreviations": [
+      "LEG",
+      "leg"
+    ],
+    "polymarket_names": [
+      "Leganes",
+      "Leganes FC",
+      "LeganÃ©s",
+      "CD LeganÃ©s",
+      "CD Leganes",
+      "LEG",
+      "Los Pepineros",
+      "Pepineros"
+    ],
+    "kambi_names": [
+      "Leganes",
+      "Leganes FC",
+      "LeganÃ©s",
+      "CD LeganÃ©s",
+      "CD Leganes",
+      "LEG",
+      "Los Pepineros",
+      "Pepineros"
+    ],
+    "polymarket_slug_abbr": "leg",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "mallorca",
+    "full_name": "Mallorca",
+    "city": "Palma",
+    "mascot": "Bermellones",
+    "abbreviations": [
+      "MAL",
+      "mal"
+    ],
+    "polymarket_names": [
+      "Mallorca",
+      "Mallorca FC",
+      "RCD Mallorca",
+      "Real Club Deportivo Mallorca",
+      "MAL",
+      "Los Bermellones",
+      "Vermells"
+    ],
+    "kambi_names": [
+      "Mallorca",
+      "Mallorca FC",
+      "RCD Mallorca",
+      "Real Club Deportivo Mallorca",
+      "MAL",
+      "Los Bermellones",
+      "Vermells"
+    ],
+    "polymarket_slug_abbr": "mal",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "las-palmas",
+    "full_name": "Las Palmas",
+    "city": "Las Palmas",
+    "mascot": "Amarillos",
+    "abbreviations": [
+      "LPA",
+      "lpa"
+    ],
+    "polymarket_names": [
+      "Las Palmas",
+      "Las Palmas FC",
+      "UD Las Palmas",
+      "UniÃ³n Deportiva Las Palmas",
+      "Union Deportiva Las Palmas",
+      "LPA",
+      "Los Amarillos",
+      "Amarillos"
+    ],
+    "kambi_names": [
+      "Las Palmas",
+      "Las Palmas FC",
+      "UD Las Palmas",
+      "UniÃ³n Deportiva Las Palmas",
+      "Union Deportiva Las Palmas",
+      "LPA",
+      "Los Amarillos",
+      "Amarillos"
+    ],
+    "polymarket_slug_abbr": "lpa",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "espanyol",
+    "full_name": "Espanyol",
+    "city": "Barcelona",
+    "mascot": "Periquitos",
+    "abbreviations": [
+      "ESP",
+      "esp"
+    ],
+    "polymarket_names": [
+      "Espanyol",
+      "Espanyol FC",
+      "RCD Espanyol",
+      "Real Club Deportivo EspaÃ±ol",
+      "Real Club Deportivo Espanol",
+      "EspaÃ±ol",
+      "Espanol",
+      "ESP",
+      "Periquitos",
+      "RCD Espanyol de Barcelona"
+    ],
+    "kambi_names": [
+      "Espanyol",
+      "Espanyol FC",
+      "RCD Espanyol",
+      "Real Club Deportivo EspaÃ±ol",
+      "Real Club Deportivo Espanol",
+      "EspaÃ±ol",
+      "Espanol",
+      "ESP",
+      "Periquitos"
+    ],
+    "polymarket_slug_abbr": "esp",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "real-valladolid",
+    "full_name": "Real Valladolid",
+    "city": "Valladolid",
+    "mascot": "Pucelanos",
+    "abbreviations": [
+      "VLD",
+      "vld"
+    ],
+    "polymarket_names": [
+      "Real Valladolid",
+      "Real Valladolid FC",
+      "Real Valladolid CF",
+      "Valladolid",
+      "VLD",
+      "Los Pucelanos",
+      "Pucelanos"
+    ],
+    "kambi_names": [
+      "Real Valladolid",
+      "Real Valladolid FC",
+      "Real Valladolid CF",
+      "Valladolid",
+      "VLD",
+      "Los Pucelanos",
+      "Pucelanos"
+    ],
+    "polymarket_slug_abbr": "vld",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "bayern-munich",
+    "full_name": "Bayern Munich",
+    "city": "Munich",
+    "mascot": "Die Roten",
+    "abbreviations": [
+      "BAY",
+      "bay"
+    ],
+    "polymarket_names": [
+      "Bayern Munich",
+      "Bayern Munich FC",
+      "Bayern MÃ¼nchen",
+      "FC Bayern MÃ¼nchen",
+      "FC Bayern Munich",
+      "Bayern",
+      "FCB",
+      "Bayern München",
+      "FC Bayern München"
+    ],
+    "kambi_names": [
+      "Bayern Munich",
+      "Bayern Munich FC",
+      "Bayern MÃ¼nchen",
+      "FC Bayern MÃ¼nchen",
+      "FC Bayern Munich",
+      "Bayern",
+      "FCB",
+      "Bayern München",
+      "FC Bayern München"
+    ],
+    "polymarket_slug_abbr": "bay",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "borussia-dortmund",
+    "full_name": "Borussia Dortmund",
+    "city": "Dortmund",
+    "mascot": "Die Schwarzgelben",
+    "abbreviations": [
+      "BVB",
+      "bvb"
+    ],
+    "polymarket_names": [
+      "Borussia Dortmund",
+      "Borussia Dortmund FC",
+      "BVB",
+      "BVB 09",
+      "Dortmund",
+      "Borussia Dortmund 09",
+      "BVB Dortmund",
+      "Die Schwarzgelben",
+      "Der BVB",
+      "BV Borussia 09 Dortmund"
+    ],
+    "kambi_names": [
+      "Borussia Dortmund",
+      "Borussia Dortmund FC",
+      "BVB",
+      "BVB 09",
+      "Dortmund",
+      "Borussia Dortmund 09",
+      "BVB Dortmund",
+      "Die Schwarzgelben",
+      "Der BVB",
+      "BV Borussia 09 Dortmund"
+    ],
+    "polymarket_slug_abbr": "bvb",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "bayer-leverkusen",
+    "full_name": "Bayer Leverkusen",
+    "city": "Leverkusen",
+    "mascot": "Werkself",
+    "abbreviations": [
+      "B04",
+      "b04"
+    ],
+    "polymarket_names": [
+      "Bayer Leverkusen",
+      "Bayer Leverkusen FC",
+      "Leverkusen",
+      "Bayer 04 Leverkusen",
+      "Bayer 04",
+      "B04",
+      "Die Werkself",
+      "Werkself",
+      "Neverkusen"
+    ],
+    "kambi_names": [
+      "Bayer Leverkusen",
+      "Bayer Leverkusen FC",
+      "Leverkusen",
+      "Bayer 04 Leverkusen",
+      "Bayer 04",
+      "B04",
+      "Die Werkself",
+      "Werkself",
+      "Neverkusen"
+    ],
+    "polymarket_slug_abbr": "b04",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "rb-leipzig",
+    "full_name": "RB Leipzig",
+    "city": "Leipzig",
+    "mascot": "Roten Bullen",
+    "abbreviations": [
+      "RBL",
+      "rbl"
+    ],
+    "polymarket_names": [
+      "RB Leipzig",
+      "RB Leipzig FC",
+      "Red Bull Leipzig",
+      "Leipzig",
+      "Rasenballsport Leipzig",
+      "RBL",
+      "Roten Bullen AUT",
+      "Roten Bullen"
+    ],
+    "kambi_names": [
+      "RB Leipzig",
+      "RB Leipzig FC",
+      "Red Bull Leipzig",
+      "Leipzig",
+      "Rasenballsport Leipzig",
+      "RBL",
+      "Roten Bullen AUT",
+      "Roten Bullen"
+    ],
+    "polymarket_slug_abbr": "rbl",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "eintracht-frankfurt",
+    "full_name": "Eintracht Frankfurt",
+    "city": "Frankfurt",
+    "mascot": "Adler",
+    "abbreviations": [
+      "SGE",
+      "sge"
+    ],
+    "polymarket_names": [
+      "Eintracht Frankfurt",
+      "Eintracht Frankfurt FC",
+      "Frankfurt",
+      "SGE",
+      "Eintracht",
+      "Die Adler",
+      "Adler",
+      "Eagles Frankfurt",
+      "The Eagles Frankfurt"
+    ],
+    "kambi_names": [
+      "Eintracht Frankfurt",
+      "Eintracht Frankfurt FC",
+      "Frankfurt",
+      "SGE",
+      "Eintracht",
+      "Die Adler",
+      "Adler",
+      "Eagles Frankfurt",
+      "The Eagles Frankfurt"
+    ],
+    "polymarket_slug_abbr": "sge",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "vfb-stuttgart",
+    "full_name": "VfB Stuttgart",
+    "city": "Stuttgart",
+    "mascot": "Schwaben",
+    "abbreviations": [
+      "VFB",
+      "vfb"
+    ],
+    "polymarket_names": [
+      "VfB Stuttgart",
+      "VfB Stuttgart FC",
+      "Stuttgart",
+      "VfB",
+      "Die Schwaben",
+      "Schwaben",
+      "VFB Stuttgart",
+      "Der VfB"
+    ],
+    "kambi_names": [
+      "VfB Stuttgart",
+      "VfB Stuttgart FC",
+      "Stuttgart",
+      "VfB",
+      "Die Schwaben",
+      "Schwaben",
+      "VFB Stuttgart",
+      "Der VfB"
+    ],
+    "polymarket_slug_abbr": "vfb",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "borussia-monchengladbach",
+    "full_name": "Borussia Monchengladbach",
+    "city": "Monchengladbach",
+    "mascot": "Fohlen",
+    "abbreviations": [
+      "BMG",
+      "bmg"
+    ],
+    "polymarket_names": [
+      "Borussia Monchengladbach",
+      "Borussia Monchengladbach FC",
+      "Borussia MÃ¶nchengladbach",
+      "Borussia Moenchengladbach",
+      "MÃ¶nchengladbach",
+      "Monchengladbach",
+      "Moenchengladbach",
+      "Gladbach",
+      "BMG",
+      "Die Fohlen",
+      "Fohlen"
+    ],
+    "kambi_names": [
+      "Borussia Monchengladbach",
+      "Borussia Monchengladbach FC",
+      "Borussia MÃ¶nchengladbach",
+      "Borussia Moenchengladbach",
+      "MÃ¶nchengladbach",
+      "Monchengladbach",
+      "Moenchengladbach",
+      "Gladbach",
+      "BMG",
+      "Die Fohlen",
+      "Fohlen"
+    ],
+    "polymarket_slug_abbr": "bmg",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "sc-freiburg",
+    "full_name": "SC Freiburg",
+    "city": "Freiburg",
+    "mascot": "Breisgauer",
+    "abbreviations": [
+      "SCF",
+      "scf"
+    ],
+    "polymarket_names": [
+      "SC Freiburg",
+      "SC Freiburg FC",
+      "Freiburg",
+      "Sport-Club Freiburg",
+      "SCF",
+      "Die Breisgau-Brasilianer",
+      "Breisgauer"
+    ],
+    "kambi_names": [
+      "SC Freiburg",
+      "SC Freiburg FC",
+      "Freiburg",
+      "Sport-Club Freiburg",
+      "SCF",
+      "Die Breisgau-Brasilianer",
+      "Breisgauer"
+    ],
+    "polymarket_slug_abbr": "scf",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "werder-bremen",
+    "full_name": "Werder Bremen",
+    "city": "Bremen",
+    "mascot": "Werderaner",
+    "abbreviations": [
+      "SVW",
+      "svw"
+    ],
+    "polymarket_names": [
+      "Werder Bremen",
+      "Werder Bremen FC",
+      "Bremen",
+      "SV Werder Bremen",
+      "SVW",
+      "Die Werderaner",
+      "Werderaner",
+      "GrÃ¼n-WeiÃŸen",
+      "Grun-Weissen"
+    ],
+    "kambi_names": [
+      "Werder Bremen",
+      "Werder Bremen FC",
+      "Bremen",
+      "SV Werder Bremen",
+      "SVW",
+      "Die Werderaner",
+      "Werderaner",
+      "GrÃ¼n-WeiÃŸen",
+      "Grun-Weissen"
+    ],
+    "polymarket_slug_abbr": "svw",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "union-berlin",
+    "full_name": "Union Berlin",
+    "city": "Berlin",
+    "mascot": "Eisernen",
+    "abbreviations": [
+      "FCU",
+      "fcu"
+    ],
+    "polymarket_names": [
+      "Union Berlin",
+      "Union Berlin FC",
+      "1. FC Union Berlin",
+      "FC Union Berlin",
+      "FCU",
+      "Die Eisernen",
+      "Eisernen",
+      "Iron Ones"
+    ],
+    "kambi_names": [
+      "Union Berlin",
+      "Union Berlin FC",
+      "1. FC Union Berlin",
+      "FC Union Berlin",
+      "FCU",
+      "Die Eisernen",
+      "Eisernen",
+      "Iron Ones"
+    ],
+    "polymarket_slug_abbr": "fcu",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "vfl-wolfsburg",
+    "full_name": "VfL Wolfsburg",
+    "city": "Wolfsburg",
+    "mascot": "Wolves",
+    "abbreviations": [
+      "WOB",
+      "wob"
+    ],
+    "polymarket_names": [
+      "VfL Wolfsburg",
+      "VfL Wolfsburg FC",
+      "Wolfsburg",
+      "VfL",
+      "Die WÃ¶lfe",
+      "Die Wolfe",
+      "Wolves Wolfsburg",
+      "WÃ–LFE",
+      "WOB"
+    ],
+    "kambi_names": [
+      "VfL Wolfsburg",
+      "VfL Wolfsburg FC",
+      "Wolfsburg",
+      "VfL",
+      "Die WÃ¶lfe",
+      "Die Wolfe",
+      "Wolves Wolfsburg",
+      "WÃ–LFE",
+      "WOB"
+    ],
+    "polymarket_slug_abbr": "wob",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "tsg-hoffenheim",
+    "full_name": "TSG Hoffenheim",
+    "city": "Sinsheim",
+    "mascot": "Kraichgauer",
+    "abbreviations": [
+      "TSG",
+      "tsg"
+    ],
+    "polymarket_names": [
+      "TSG Hoffenheim",
+      "TSG Hoffenheim FC",
+      "Hoffenheim",
+      "TSG 1899 Hoffenheim",
+      "TSG",
+      "1899 Hoffenheim",
+      "Die Kraichgauer",
+      "Kraichgauer"
+    ],
+    "kambi_names": [
+      "TSG Hoffenheim",
+      "TSG Hoffenheim FC",
+      "Hoffenheim",
+      "TSG 1899 Hoffenheim",
+      "TSG",
+      "1899 Hoffenheim",
+      "Die Kraichgauer",
+      "Kraichgauer"
+    ],
+    "polymarket_slug_abbr": "tsg",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "fc-augsburg",
+    "full_name": "FC Augsburg",
+    "city": "Augsburg",
+    "mascot": "Fuggerstadter",
+    "abbreviations": [
+      "FCA",
+      "fca"
+    ],
+    "polymarket_names": [
+      "FC Augsburg",
+      "FC Augsburg FC",
+      "Augsburg",
+      "FCA",
+      "Die FuggerstÃ¤dter",
+      "Fuggerstadter",
+      "Die Rot-GrÃ¼n-WeiÃŸen",
+      "Augsburg FC"
+    ],
+    "kambi_names": [
+      "FC Augsburg",
+      "FC Augsburg FC",
+      "Augsburg",
+      "FCA",
+      "Die FuggerstÃ¤dter",
+      "Fuggerstadter",
+      "Die Rot-GrÃ¼n-WeiÃŸen",
+      "Augsburg FC"
+    ],
+    "polymarket_slug_abbr": "fca",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "vfl-bochum",
+    "full_name": "VfL Bochum",
+    "city": "Bochum",
+    "mascot": "Unabsteigbaren",
+    "abbreviations": [
+      "BOC",
+      "boc"
+    ],
+    "polymarket_names": [
+      "VfL Bochum",
+      "VfL Bochum FC",
+      "Bochum",
+      "VfL Bochum 1848",
+      "Die Unabsteigbaren",
+      "Unabsteigbaren",
+      "VfLB",
+      "BOC"
+    ],
+    "kambi_names": [
+      "VfL Bochum",
+      "VfL Bochum FC",
+      "Bochum",
+      "VfL Bochum 1848",
+      "Die Unabsteigbaren",
+      "Unabsteigbaren",
+      "VfLB",
+      "BOC"
+    ],
+    "polymarket_slug_abbr": "boc",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "mainz-05",
+    "full_name": "Mainz 05",
+    "city": "Mainz",
+    "mascot": "Nullfunfer",
+    "abbreviations": [
+      "M05",
+      "m05"
+    ],
+    "polymarket_names": [
+      "Mainz 05",
+      "Mainz 05 FC",
+      "1. FSV Mainz 05",
+      "FSV Mainz 05",
+      "Mainz",
+      "Die NullfÃ¼nfer",
+      "NullfÃ¼nfer",
+      "Nullfunfer",
+      "M05"
+    ],
+    "kambi_names": [
+      "Mainz 05",
+      "Mainz 05 FC",
+      "1. FSV Mainz 05",
+      "FSV Mainz 05",
+      "Mainz",
+      "Die NullfÃ¼nfer",
+      "NullfÃ¼nfer",
+      "Nullfunfer",
+      "M05"
+    ],
+    "polymarket_slug_abbr": "m05",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "fc-heidenheim",
+    "full_name": "FC Heidenheim",
+    "city": "Heidenheim",
+    "mascot": "Vogtlander",
+    "abbreviations": [
+      "FCH",
+      "fch"
+    ],
+    "polymarket_names": [
+      "FC Heidenheim",
+      "FC Heidenheim FC",
+      "Heidenheim",
+      "1. FC Heidenheim",
+      "1. FC Heidenheim 1846",
+      "FCH",
+      "Die VogtlÃ¤nder",
+      "Vogtlander"
+    ],
+    "kambi_names": [
+      "FC Heidenheim",
+      "FC Heidenheim FC",
+      "Heidenheim",
+      "1. FC Heidenheim",
+      "1. FC Heidenheim 1846",
+      "FCH",
+      "Die VogtlÃ¤nder",
+      "Vogtlander"
+    ],
+    "polymarket_slug_abbr": "fch",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "holstein-kiel",
+    "full_name": "Holstein Kiel",
+    "city": "Kiel",
+    "mascot": "Storche",
+    "abbreviations": [
+      "HOL",
+      "hol"
+    ],
+    "polymarket_names": [
+      "Holstein Kiel",
+      "Holstein Kiel FC",
+      "Kiel",
+      "KSV Holstein",
+      "KSV Holstein Kiel",
+      "Die StÃ¶rche",
+      "Storche",
+      "HOL",
+      "Holstein"
+    ],
+    "kambi_names": [
+      "Holstein Kiel",
+      "Holstein Kiel FC",
+      "Kiel",
+      "KSV Holstein",
+      "KSV Holstein Kiel",
+      "Die StÃ¶rche",
+      "Storche",
+      "HOL",
+      "Holstein"
+    ],
+    "polymarket_slug_abbr": "hol",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "fc-st-pauli",
+    "full_name": "FC St. Pauli",
+    "city": "Hamburg",
+    "mascot": "Kiezkicker",
+    "abbreviations": [
+      "STP",
+      "stp"
+    ],
+    "polymarket_names": [
+      "FC St. Pauli",
+      "FC St. Pauli FC",
+      "St. Pauli",
+      "St Pauli",
+      "FCSP",
+      "FC St. Pauli 1910",
+      "Die Kiezkicker",
+      "Kiezkicker"
+    ],
+    "kambi_names": [
+      "FC St. Pauli",
+      "FC St. Pauli FC",
+      "St. Pauli",
+      "St Pauli",
+      "FCSP",
+      "FC St. Pauli 1910",
+      "Die Kiezkicker",
+      "Kiezkicker"
+    ],
+    "polymarket_slug_abbr": "stp",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "juventus",
+    "full_name": "Juventus",
+    "city": "Turin",
+    "mascot": "Bianconeri",
+    "abbreviations": [
+      "JUV",
+      "juv"
+    ],
+    "polymarket_names": [
+      "Juventus",
+      "Juventus FC",
+      "Juve",
+      "JuvÃ©",
+      "The Old Lady",
+      "La Vecchia Signora",
+      "Bianconeri",
+      "JUV"
+    ],
+    "kambi_names": [
+      "Juventus",
+      "Juventus FC",
+      "Juve",
+      "JuvÃ©",
+      "The Old Lady",
+      "La Vecchia Signora",
+      "Bianconeri",
+      "JUV"
+    ],
+    "polymarket_slug_abbr": "juv",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "ac-milan",
+    "full_name": "AC Milan",
+    "city": "Milan",
+    "mascot": "Rossoneri",
+    "abbreviations": [
+      "ACM",
+      "acm"
+    ],
+    "polymarket_names": [
+      "AC Milan",
+      "AC Milan FC",
+      "Milan",
+      "Associazione Calcio Milan",
+      "Rossoneri",
+      "Il Diavolo",
+      "ACM",
+      "MIL"
+    ],
+    "kambi_names": [
+      "AC Milan",
+      "AC Milan FC",
+      "Milan",
+      "Associazione Calcio Milan",
+      "Rossoneri",
+      "Il Diavolo",
+      "ACM",
+      "MIL"
+    ],
+    "polymarket_slug_abbr": "acm",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "inter-milan",
+    "full_name": "Inter Milan",
+    "city": "Milan",
+    "mascot": "Nerazzurri",
+    "abbreviations": [
+      "INT",
+      "int"
+    ],
+    "polymarket_names": [
+      "Inter Milan",
+      "Inter Milan FC",
+      "Inter",
+      "FC Internazionale Milano",
+      "Internazionale",
+      "FC Inter",
+      "Nerazzurri",
+      "Il Biscione",
+      "INT"
+    ],
+    "kambi_names": [
+      "Inter Milan",
+      "Inter Milan FC",
+      "Inter",
+      "FC Internazionale Milano",
+      "Internazionale",
+      "FC Inter",
+      "Nerazzurri",
+      "Il Biscione",
+      "INT"
+    ],
+    "polymarket_slug_abbr": "int",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "as-roma",
+    "full_name": "AS Roma",
+    "city": "Rome",
+    "mascot": "Giallorossi",
+    "abbreviations": [
+      "ROM",
+      "rom"
+    ],
+    "polymarket_names": [
+      "AS Roma",
+      "AS Roma FC",
+      "Roma",
+      "Associazione Sportiva Roma",
+      "A.S. Roma",
+      "Giallorossi",
+      "I Lupi",
+      "ROM"
+    ],
+    "kambi_names": [
+      "AS Roma",
+      "AS Roma FC",
+      "Roma",
+      "Associazione Sportiva Roma",
+      "A.S. Roma",
+      "Giallorossi",
+      "I Lupi",
+      "ROM"
+    ],
+    "polymarket_slug_abbr": "rom",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "ss-lazio",
+    "full_name": "SS Lazio",
+    "city": "Rome",
+    "mascot": "Biancocelesti",
+    "abbreviations": [
+      "LAZ",
+      "laz"
+    ],
+    "polymarket_names": [
+      "SS Lazio",
+      "SS Lazio FC",
+      "Lazio",
+      "SocietÃ  Sportiva Lazio",
+      "Societa Sportiva Lazio",
+      "S.S. Lazio",
+      "Biancocelesti",
+      "Aquile",
+      "LAZ"
+    ],
+    "kambi_names": [
+      "SS Lazio",
+      "SS Lazio FC",
+      "Lazio",
+      "SocietÃ  Sportiva Lazio",
+      "Societa Sportiva Lazio",
+      "S.S. Lazio",
+      "Biancocelesti",
+      "Aquile",
+      "LAZ"
+    ],
+    "polymarket_slug_abbr": "laz",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "ssc-napoli",
+    "full_name": "SSC Napoli",
+    "city": "Naples",
+    "mascot": "Partenopei",
+    "abbreviations": [
+      "NAP",
+      "nap"
+    ],
+    "polymarket_names": [
+      "SSC Napoli",
+      "SSC Napoli FC",
+      "Napoli",
+      "SocietÃ  Sportiva Calcio Napoli",
+      "Societa Sportiva Calcio Napoli",
+      "S.S.C. Napoli",
+      "Partenopei",
+      "Gli Azzurri",
+      "NAP"
+    ],
+    "kambi_names": [
+      "SSC Napoli",
+      "SSC Napoli FC",
+      "Napoli",
+      "SocietÃ  Sportiva Calcio Napoli",
+      "Societa Sportiva Calcio Napoli",
+      "S.S.C. Napoli",
+      "Partenopei",
+      "Gli Azzurri",
+      "NAP"
+    ],
+    "polymarket_slug_abbr": "nap",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "acf-fiorentina",
+    "full_name": "ACF Fiorentina",
+    "city": "Florence",
+    "mascot": "Viola",
+    "abbreviations": [
+      "FIO",
+      "fio"
+    ],
+    "polymarket_names": [
+      "ACF Fiorentina",
+      "ACF Fiorentina FC",
+      "Fiorentina",
+      "Associazione Calcio Firenze Fiorentina",
+      "AC Fiorentina",
+      "Viola",
+      "La Viola",
+      "FIO"
+    ],
+    "kambi_names": [
+      "ACF Fiorentina",
+      "ACF Fiorentina FC",
+      "Fiorentina",
+      "Associazione Calcio Firenze Fiorentina",
+      "AC Fiorentina",
+      "Viola",
+      "La Viola",
+      "FIO"
+    ],
+    "polymarket_slug_abbr": "fio",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "atalanta",
+    "full_name": "Atalanta",
+    "city": "Bergamo",
+    "mascot": "Dea",
+    "abbreviations": [
+      "ATA",
+      "ata"
+    ],
+    "polymarket_names": [
+      "Atalanta",
+      "Atalanta FC",
+      "Atalanta BC",
+      "Atalanta Bergamo",
+      "Dea",
+      "La Dea",
+      "Nerazzurri Bergamo",
+      "ATA"
+    ],
+    "kambi_names": [
+      "Atalanta",
+      "Atalanta FC",
+      "Atalanta BC",
+      "Atalanta Bergamo",
+      "Dea",
+      "La Dea",
+      "Nerazzurri Bergamo",
+      "ATA"
+    ],
+    "polymarket_slug_abbr": "ata",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "bologna",
+    "full_name": "Bologna",
+    "city": "Bologna",
+    "mascot": "Rossoblu",
+    "abbreviations": [
+      "BOL",
+      "bol"
+    ],
+    "polymarket_names": [
+      "Bologna",
+      "Bologna FC",
+      "Bologna FC 1909",
+      "RossoblÃ¹",
+      "Rossoblu",
+      "Felsinei",
+      "BOL"
+    ],
+    "kambi_names": [
+      "Bologna",
+      "Bologna FC",
+      "Bologna FC 1909",
+      "RossoblÃ¹",
+      "Rossoblu",
+      "Felsinei",
+      "BOL"
+    ],
+    "polymarket_slug_abbr": "bol",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "torino",
+    "full_name": "Torino",
+    "city": "Turin",
+    "mascot": "Granata",
+    "abbreviations": [
+      "TOR",
+      "tor"
+    ],
+    "polymarket_names": [
+      "Torino",
+      "Torino FC",
+      "Toro",
+      "Il Toro",
+      "Granata",
+      "TOR"
+    ],
+    "kambi_names": [
+      "Torino",
+      "Torino FC",
+      "Toro",
+      "Il Toro",
+      "Granata",
+      "TOR"
+    ],
+    "polymarket_slug_abbr": "tor",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "genoa",
+    "full_name": "Genoa",
+    "city": "Genoa",
+    "mascot": "Grifone",
+    "abbreviations": [
+      "GEN",
+      "gen"
+    ],
+    "polymarket_names": [
+      "Genoa",
+      "Genoa FC",
+      "Genoa CFC",
+      "Genoa Cricket and Football Club",
+      "Grifone",
+      "Il Grifone",
+      "GEN"
+    ],
+    "kambi_names": [
+      "Genoa",
+      "Genoa FC",
+      "Genoa CFC",
+      "Genoa Cricket and Football Club",
+      "Grifone",
+      "Il Grifone",
+      "GEN"
+    ],
+    "polymarket_slug_abbr": "gen",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "udinese",
+    "full_name": "Udinese",
+    "city": "Udine",
+    "mascot": "Friulani",
+    "abbreviations": [
+      "UDI",
+      "udi"
+    ],
+    "polymarket_names": [
+      "Udinese",
+      "Udinese FC",
+      "Udinese Calcio",
+      "Friulani",
+      "Zebrette",
+      "UDI"
+    ],
+    "kambi_names": [
+      "Udinese",
+      "Udinese FC",
+      "Udinese Calcio",
+      "Friulani",
+      "Zebrette",
+      "UDI"
+    ],
+    "polymarket_slug_abbr": "udi",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "cagliari",
+    "full_name": "Cagliari",
+    "city": "Cagliari",
+    "mascot": "Isolani",
+    "abbreviations": [
+      "CAG",
+      "cag"
+    ],
+    "polymarket_names": [
+      "Cagliari",
+      "Cagliari FC",
+      "Cagliari Calcio",
+      "RossoblÃ¹ Sardi",
+      "Rossoblu Sardi",
+      "Isolani",
+      "CAG"
+    ],
+    "kambi_names": [
+      "Cagliari",
+      "Cagliari FC",
+      "Cagliari Calcio",
+      "RossoblÃ¹ Sardi",
+      "Rossoblu Sardi",
+      "Isolani",
+      "CAG"
+    ],
+    "polymarket_slug_abbr": "cag",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "empoli",
+    "full_name": "Empoli",
+    "city": "Empoli",
+    "mascot": "Azzurri Toscani",
+    "abbreviations": [
+      "EMP",
+      "emp"
+    ],
+    "polymarket_names": [
+      "Empoli",
+      "Empoli FC",
+      "Azzurri Toscani",
+      "EMO",
+      "EMP"
+    ],
+    "kambi_names": [
+      "Empoli",
+      "Empoli FC",
+      "Azzurri Toscani",
+      "EMO",
+      "EMP"
+    ],
+    "polymarket_slug_abbr": "emp",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "parma",
+    "full_name": "Parma",
+    "city": "Parma",
+    "mascot": "Crociati",
+    "abbreviations": [
+      "PAR",
+      "par"
+    ],
+    "polymarket_names": [
+      "Parma",
+      "Parma FC",
+      "Parma Calcio",
+      "Parma Calcio 1913",
+      "Ducali",
+      "Crociati",
+      "PAR"
+    ],
+    "kambi_names": [
+      "Parma",
+      "Parma FC",
+      "Parma Calcio",
+      "Parma Calcio 1913",
+      "Ducali",
+      "Crociati",
+      "PAR"
+    ],
+    "polymarket_slug_abbr": "par",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "venezia",
+    "full_name": "Venezia",
+    "city": "Venice",
+    "mascot": "Arancioneroverdi",
+    "abbreviations": [
+      "VEN",
+      "ven"
+    ],
+    "polymarket_names": [
+      "Venezia",
+      "Venezia FC",
+      "FC Venezia",
+      "Arancioneroverdi",
+      "VEN"
+    ],
+    "kambi_names": [
+      "Venezia",
+      "Venezia FC",
+      "FC Venezia",
+      "Arancioneroverdi",
+      "VEN"
+    ],
+    "polymarket_slug_abbr": "ven",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "hellas-verona",
+    "full_name": "Hellas Verona",
+    "city": "Verona",
+    "mascot": "Gialloblu",
+    "abbreviations": [
+      "HEL",
+      "hel"
+    ],
+    "polymarket_names": [
+      "Hellas Verona",
+      "Hellas Verona FC",
+      "Verona",
+      "HVF",
+      "Gialloblu",
+      "HEL",
+      "VER"
+    ],
+    "kambi_names": [
+      "Hellas Verona",
+      "Hellas Verona FC",
+      "Verona",
+      "HVF",
+      "Gialloblu",
+      "HEL",
+      "VER"
+    ],
+    "polymarket_slug_abbr": "hel",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "como",
+    "full_name": "Como",
+    "city": "Como",
+    "mascot": "Lariani",
+    "abbreviations": [
+      "COM",
+      "com"
+    ],
+    "polymarket_names": [
+      "Como",
+      "Como FC",
+      "Como 1907",
+      "Calcio Como",
+      "COM",
+      "Lariani"
+    ],
+    "kambi_names": [
+      "Como",
+      "Como FC",
+      "Como 1907",
+      "Calcio Como",
+      "COM",
+      "Lariani"
+    ],
+    "polymarket_slug_abbr": "com",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "lecce",
+    "full_name": "Lecce",
+    "city": "Lecce",
+    "mascot": "Giallorossi Salentini",
+    "abbreviations": [
+      "LEC",
+      "lec"
+    ],
+    "polymarket_names": [
+      "Lecce",
+      "Lecce FC",
+      "US Lecce",
+      "Unione Sportiva Lecce",
+      "Giallorossi Salentini",
+      "LEC"
+    ],
+    "kambi_names": [
+      "Lecce",
+      "Lecce FC",
+      "US Lecce",
+      "Unione Sportiva Lecce",
+      "Giallorossi Salentini",
+      "LEC"
+    ],
+    "polymarket_slug_abbr": "lec",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "monza",
+    "full_name": "Monza",
+    "city": "Monza",
+    "mascot": "Brianzoli",
+    "abbreviations": [
+      "MON",
+      "mon"
+    ],
+    "polymarket_names": [
+      "Monza",
+      "Monza FC",
+      "AC Monza",
+      "Brianzoli",
+      "MON"
+    ],
+    "kambi_names": [
+      "Monza",
+      "Monza FC",
+      "AC Monza",
+      "Brianzoli",
+      "MON"
+    ],
+    "polymarket_slug_abbr": "mon",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "paris-saint-germain",
+    "full_name": "Paris Saint-Germain",
+    "city": "Paris",
+    "mascot": "Les Parisiens",
+    "abbreviations": [
+      "PSG",
+      "psg"
+    ],
+    "polymarket_names": [
+      "Paris Saint-Germain",
+      "Paris Saint-Germain FC",
+      "PSG",
+      "Paris SG",
+      "Paris Saint Germain",
+      "Paris",
+      "Les Parisiens"
+    ],
+    "kambi_names": [
+      "Paris Saint-Germain",
+      "Paris Saint-Germain FC",
+      "PSG",
+      "Paris SG",
+      "Paris Saint Germain",
+      "Paris",
+      "Les Parisiens"
+    ],
+    "polymarket_slug_abbr": "psg",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "olympique-de-marseille",
+    "full_name": "Olympique de Marseille",
+    "city": "Marseille",
+    "mascot": "Les Phoceens",
+    "abbreviations": [
+      "OM",
+      "om"
+    ],
+    "polymarket_names": [
+      "Olympique de Marseille",
+      "Olympique de Marseille FC",
+      "Marseille",
+      "OM",
+      "Olympique Marseille",
+      "L'OM",
+      "Les Phoceens",
+      "Phoceens"
+    ],
+    "kambi_names": [
+      "Olympique de Marseille",
+      "Olympique de Marseille FC",
+      "Marseille",
+      "OM",
+      "Olympique Marseille",
+      "L'OM",
+      "Les Phoceens",
+      "Phoceens"
+    ],
+    "polymarket_slug_abbr": "om",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "olympique-lyonnais",
+    "full_name": "Olympique Lyonnais",
+    "city": "Lyon",
+    "mascot": "Les Gones",
+    "abbreviations": [
+      "OL",
+      "ol"
+    ],
+    "polymarket_names": [
+      "Olympique Lyonnais",
+      "Olympique Lyonnais FC",
+      "Lyon",
+      "OL",
+      "Olympique Lyon",
+      "L'OL",
+      "Les Gones",
+      "Gones"
+    ],
+    "kambi_names": [
+      "Olympique Lyonnais",
+      "Olympique Lyonnais FC",
+      "Lyon",
+      "OL",
+      "Olympique Lyon",
+      "L'OL",
+      "Les Gones",
+      "Gones"
+    ],
+    "polymarket_slug_abbr": "ol",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "as-monaco",
+    "full_name": "AS Monaco",
+    "city": "Monaco",
+    "mascot": "Les Monegasques",
+    "abbreviations": [
+      "ASM",
+      "asm"
+    ],
+    "polymarket_names": [
+      "AS Monaco",
+      "AS Monaco FC",
+      "Monaco",
+      "ASM",
+      "Association Sportive de Monaco",
+      "Les Monegasques",
+      "Monegasques"
+    ],
+    "kambi_names": [
+      "AS Monaco",
+      "AS Monaco FC",
+      "Monaco",
+      "ASM",
+      "Association Sportive de Monaco",
+      "Les Monegasques",
+      "Monegasques"
+    ],
+    "polymarket_slug_abbr": "asm",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "losc-lille",
+    "full_name": "LOSC Lille",
+    "city": "Lille",
+    "mascot": "Les Dogues",
+    "abbreviations": [
+      "LIL",
+      "lil"
+    ],
+    "polymarket_names": [
+      "LOSC Lille",
+      "LOSC Lille FC",
+      "Lille",
+      "LOSC",
+      "Lille OSC",
+      "Les Dogues",
+      "Dogues",
+      "LIL"
+    ],
+    "kambi_names": [
+      "LOSC Lille",
+      "LOSC Lille FC",
+      "Lille",
+      "LOSC",
+      "Lille OSC",
+      "Les Dogues",
+      "Dogues",
+      "LIL"
+    ],
+    "polymarket_slug_abbr": "lil",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "ogc-nice",
+    "full_name": "OGC Nice",
+    "city": "Nice",
+    "mascot": "Les Aiglons",
+    "abbreviations": [
+      "NIC",
+      "nic"
+    ],
+    "polymarket_names": [
+      "OGC Nice",
+      "OGC Nice FC",
+      "Nice",
+      "OGCN",
+      "Gymase",
+      "Les Aiglons",
+      "Aiglons",
+      "NIC"
+    ],
+    "kambi_names": [
+      "OGC Nice",
+      "OGC Nice FC",
+      "Nice",
+      "OGCN",
+      "Gymase",
+      "Les Aiglons",
+      "Aiglons",
+      "NIC"
+    ],
+    "polymarket_slug_abbr": "nic",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "stade-rennais",
+    "full_name": "Stade Rennais",
+    "city": "Rennes",
+    "mascot": "Rouge et Noirs",
+    "abbreviations": [
+      "REN",
+      "ren"
+    ],
+    "polymarket_names": [
+      "Stade Rennais",
+      "Stade Rennais FC",
+      "Rennes",
+      "Stade Rennais FC 1901",
+      "SRFC",
+      "Les Rouge et Noirs",
+      "REN"
+    ],
+    "kambi_names": [
+      "Stade Rennais",
+      "Stade Rennais FC",
+      "Rennes",
+      "Stade Rennais FC 1901",
+      "SRFC",
+      "Les Rouge et Noirs",
+      "REN"
+    ],
+    "polymarket_slug_abbr": "ren",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "rc-lens",
+    "full_name": "RC Lens",
+    "city": "Lens",
+    "mascot": "Sang et Or",
+    "abbreviations": [
+      "RCL",
+      "rcl"
+    ],
+    "polymarket_names": [
+      "RC Lens",
+      "RC Lens FC",
+      "Lens",
+      "Racing Club de Lens",
+      "RCL",
+      "Les Sang et Or",
+      "Sang et Or",
+      "LNS"
+    ],
+    "kambi_names": [
+      "RC Lens",
+      "RC Lens FC",
+      "Lens",
+      "Racing Club de Lens",
+      "RCL",
+      "Les Sang et Or",
+      "Sang et Or",
+      "LNS"
+    ],
+    "polymarket_slug_abbr": "rcl",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "stade-de-reims",
+    "full_name": "Stade de Reims",
+    "city": "Reims",
+    "mascot": "Rouges et Blancs",
+    "abbreviations": [
+      "REI",
+      "rei"
+    ],
+    "polymarket_names": [
+      "Stade de Reims",
+      "Stade de Reims FC",
+      "Reims",
+      "SDR",
+      "Les Rouges et Blancs",
+      "REI",
+      "Stade Reims"
+    ],
+    "kambi_names": [
+      "Stade de Reims",
+      "Stade de Reims FC",
+      "Reims",
+      "SDR",
+      "Les Rouges et Blancs",
+      "REI",
+      "Stade Reims"
+    ],
+    "polymarket_slug_abbr": "rei",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "rc-strasbourg",
+    "full_name": "RC Strasbourg",
+    "city": "Strasbourg",
+    "mascot": "Bleus et Blancs",
+    "abbreviations": [
+      "STR",
+      "str"
+    ],
+    "polymarket_names": [
+      "RC Strasbourg",
+      "RC Strasbourg FC",
+      "Strasbourg",
+      "RCSA",
+      "RC Strasbourg Alsace",
+      "Racing Club de Strasbourg",
+      "Racing Club Strasbourg Alsace",
+      "Les Bleus et Blancs",
+      "STR"
+    ],
+    "kambi_names": [
+      "RC Strasbourg",
+      "RC Strasbourg FC",
+      "Strasbourg",
+      "RCSA",
+      "RC Strasbourg Alsace",
+      "Racing Club de Strasbourg",
+      "Racing Club Strasbourg Alsace",
+      "Les Bleus et Blancs",
+      "STR"
+    ],
+    "polymarket_slug_abbr": "str",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "montpellier-hsc",
+    "full_name": "Montpellier HSC",
+    "city": "Montpellier",
+    "mascot": "Pailladins",
+    "abbreviations": [
+      "MTP",
+      "mtp"
+    ],
+    "polymarket_names": [
+      "Montpellier HSC",
+      "Montpellier",
+      "MHSC",
+      "Montpellier Herault SC",
+      "Montpellier Herault Sport Club",
+      "Les Pailladins",
+      "MTP"
+    ],
+    "kambi_names": [
+      "Montpellier HSC",
+      "Montpellier",
+      "MHSC",
+      "Montpellier Herault SC",
+      "Montpellier Herault Sport Club",
+      "Les Pailladins",
+      "MTP"
+    ],
+    "polymarket_slug_abbr": "mtp",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "toulouse-fc",
+    "full_name": "Toulouse FC",
+    "city": "Toulouse",
+    "mascot": "Les Violets",
+    "abbreviations": [
+      "TFC",
+      "tfc"
+    ],
+    "polymarket_names": [
+      "Toulouse FC",
+      "Toulouse",
+      "TFC",
+      "Les Violets",
+      "Violets",
+      "TLS"
+    ],
+    "kambi_names": [
+      "Toulouse FC",
+      "Toulouse",
+      "TFC",
+      "Les Violets",
+      "Violets",
+      "TLS"
+    ],
+    "polymarket_slug_abbr": "tfc",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "nantes",
+    "full_name": "Nantes",
+    "city": "Nantes",
+    "mascot": "Les Canaris",
+    "abbreviations": [
+      "NAN",
+      "nan"
+    ],
+    "polymarket_names": [
+      "Nantes",
+      "Nantes FC",
+      "FC Nantes",
+      "FC-NAN",
+      "Les Canaris",
+      "Canaris",
+      "NAN"
+    ],
+    "kambi_names": [
+      "Nantes",
+      "Nantes FC",
+      "FC Nantes",
+      "FC-NAN",
+      "Les Canaris",
+      "Canaris",
+      "NAN"
+    ],
+    "polymarket_slug_abbr": "nan",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "le-havre-ac",
+    "full_name": "Le Havre AC",
+    "city": "Le Havre",
+    "mascot": "Ciel et Marine",
+    "abbreviations": [
+      "HAC",
+      "hac"
+    ],
+    "polymarket_names": [
+      "Le Havre AC",
+      "Le Havre",
+      "HAC",
+      "AC Le Havre",
+      "LHA",
+      "HAC76"
+    ],
+    "kambi_names": [
+      "Le Havre AC",
+      "Le Havre",
+      "HAC",
+      "AC Le Havre",
+      "LHA",
+      "HAC76"
+    ],
+    "polymarket_slug_abbr": "hac",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "stade-brestois",
+    "full_name": "Stade Brestois",
+    "city": "Brest",
+    "mascot": "Les Pirates",
+    "abbreviations": [
+      "SB29",
+      "sb29"
+    ],
+    "polymarket_names": [
+      "Stade Brestois",
+      "Stade Brestois FC",
+      "Brest",
+      "SB29",
+      "Stade Brestois 29",
+      "Les Pirates",
+      "BRE-FR"
+    ],
+    "kambi_names": [
+      "Stade Brestois",
+      "Stade Brestois FC",
+      "Brest",
+      "SB29",
+      "Stade Brestois 29",
+      "Les Pirates",
+      "BRE-FR"
+    ],
+    "polymarket_slug_abbr": "sb29",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "angers-sco",
+    "full_name": "Angers SCO",
+    "city": "Angers",
+    "mascot": "Les Scoistes",
+    "abbreviations": [
+      "SCO",
+      "sco"
+    ],
+    "polymarket_names": [
+      "Angers SCO",
+      "Angers",
+      "SCO",
+      "SCO d'Angers",
+      "Les Scoistes",
+      "ANG"
+    ],
+    "kambi_names": [
+      "Angers SCO",
+      "Angers",
+      "SCO",
+      "SCO d'Angers",
+      "Les Scoistes",
+      "ANG"
+    ],
+    "polymarket_slug_abbr": "sco",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "saint-etienne",
+    "full_name": "Saint-Etienne",
+    "city": "Saint-Etienne",
+    "mascot": "Les Verts",
+    "abbreviations": [
+      "ASSE",
+      "asse"
+    ],
+    "polymarket_names": [
+      "Saint-Etienne",
+      "Saint-Etienne FC",
+      "Saint-Ã‰tienne",
+      "AS Saint-Etienne",
+      "AS Saint-Ã‰tienne",
+      "ASSE",
+      "Les Verts",
+      "Verts",
+      "STE"
+    ],
+    "kambi_names": [
+      "Saint-Etienne",
+      "Saint-Etienne FC",
+      "Saint-Ã‰tienne",
+      "AS Saint-Etienne",
+      "AS Saint-Ã‰tienne",
+      "ASSE",
+      "Les Verts",
+      "Verts",
+      "STE"
+    ],
+    "polymarket_slug_abbr": "asse",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "auxerre",
+    "full_name": "Auxerre",
+    "city": "Auxerre",
+    "mascot": "Les Ajaistes",
+    "abbreviations": [
+      "AJA",
+      "aja"
+    ],
+    "polymarket_names": [
+      "Auxerre",
+      "Auxerre FC",
+      "AJ Auxerre",
+      "AJA",
+      "L'AJA",
+      "AUX"
+    ],
+    "kambi_names": [
+      "Auxerre",
+      "Auxerre FC",
+      "AJ Auxerre",
+      "AJA",
+      "L'AJA",
+      "AUX"
+    ],
+    "polymarket_slug_abbr": "aja",
+    "league": "ligue-1"
+  },
+  {
+    "canonical": "inter-miami",
+    "full_name": "Inter Miami CF",
+    "city": "Miami",
+    "mascot": "Herons",
+    "abbreviations": [
+      "MIA",
+      "mia"
+    ],
+    "polymarket_names": [
+      "Inter Miami",
+      "Inter Miami CF",
+      "Miami",
+      "The Herons"
+    ],
+    "kambi_names": [
+      "Inter Miami",
+      "Inter Miami CF",
+      "Miami",
+      "The Herons"
+    ],
+    "polymarket_slug_abbr": "mia",
+    "league": "mls"
+  },
+  {
+    "canonical": "la-galaxy",
+    "full_name": "LA Galaxy",
+    "city": "Los Angeles",
+    "mascot": "Galaxy",
+    "abbreviations": [
+      "LAG",
+      "lag"
+    ],
+    "polymarket_names": [
+      "LA Galaxy",
+      "Los Angeles Galaxy",
+      "Galaxy",
+      "The Galaxy"
+    ],
+    "kambi_names": [
+      "LA Galaxy",
+      "Los Angeles Galaxy",
+      "Galaxy",
+      "The Galaxy"
+    ],
+    "polymarket_slug_abbr": "lag",
+    "league": "mls"
+  },
+  {
+    "canonical": "lafc",
+    "full_name": "Los Angeles FC",
+    "city": "Los Angeles",
+    "mascot": "Black and Gold",
+    "abbreviations": [
+      "LAFC",
+      "lafc"
+    ],
+    "polymarket_names": [
+      "Los Angeles FC",
+      "LAFC",
+      "Los Angeles Football Club",
+      "Black and Gold"
+    ],
+    "kambi_names": [
+      "Los Angeles FC",
+      "LAFC",
+      "Los Angeles Football Club",
+      "Black and Gold"
+    ],
+    "polymarket_slug_abbr": "laf",
+    "league": "mls"
+  },
+  {
+    "canonical": "seattle-sounders",
+    "full_name": "Seattle Sounders FC",
+    "city": "Seattle",
+    "mascot": "Sounders",
+    "abbreviations": [
+      "SEA",
+      "sea"
+    ],
+    "polymarket_names": [
+      "Seattle Sounders",
+      "Seattle Sounders FC",
+      "Sounders",
+      "Sounders FC"
+    ],
+    "kambi_names": [
+      "Seattle Sounders",
+      "Seattle Sounders FC",
+      "Sounders",
+      "Sounders FC",
+      "SEA Sounders"
+    ],
+    "polymarket_slug_abbr": "sea",
+    "league": "mls"
+  },
+  {
+    "canonical": "portland-timbers",
+    "full_name": "Portland Timbers",
+    "city": "Portland",
+    "mascot": "Timbers",
+    "abbreviations": [
+      "POR",
+      "por"
+    ],
+    "polymarket_names": [
+      "Portland Timbers",
+      "Portland Timbers FC",
+      "Timbers",
+      "The Timbers"
+    ],
+    "kambi_names": [
+      "Portland Timbers",
+      "Portland Timbers FC",
+      "Timbers",
+      "The Timbers",
+      "POR Timbers"
+    ],
+    "polymarket_slug_abbr": "por",
+    "league": "mls"
+  },
+  {
+    "canonical": "atlanta-united",
+    "full_name": "Atlanta United FC",
+    "city": "Atlanta",
+    "mascot": "Five Stripes",
+    "abbreviations": [
+      "ATL",
+      "atl"
+    ],
+    "polymarket_names": [
+      "Atlanta United",
+      "Atlanta United FC",
+      "The Five Stripes",
+      "Five Stripes",
+      "ATL UTD"
+    ],
+    "kambi_names": [
+      "Atlanta United",
+      "Atlanta United FC",
+      "The Five Stripes",
+      "Five Stripes",
+      "ATL UTD"
+    ],
+    "polymarket_slug_abbr": "atl",
+    "league": "mls"
+  },
+  {
+    "canonical": "fc-dallas",
+    "full_name": "FC Dallas",
+    "city": "Dallas",
+    "mascot": "Hoops",
+    "abbreviations": [
+      "FCD",
+      "fcd"
+    ],
+    "polymarket_names": [
+      "FC Dallas",
+      "Dallas",
+      "Hoops"
+    ],
+    "kambi_names": [
+      "FC Dallas",
+      "Dallas",
+      "Hoops"
+    ],
+    "polymarket_slug_abbr": "fcd",
+    "league": "mls"
+  },
+  {
+    "canonical": "columbus-crew",
+    "full_name": "Columbus Crew",
+    "city": "Columbus",
+    "mascot": "Crew",
+    "abbreviations": [
+      "CLB",
+      "clb"
+    ],
+    "polymarket_names": [
+      "Columbus Crew",
+      "Columbus Crew SC",
+      "Crew",
+      "The Crew"
+    ],
+    "kambi_names": [
+      "Columbus Crew",
+      "Columbus Crew SC",
+      "Crew",
+      "The Crew",
+      "COL Crew"
+    ],
+    "polymarket_slug_abbr": "clb",
+    "league": "mls"
+  },
+  {
+    "canonical": "new-york-city-fc",
+    "full_name": "New York City FC",
+    "city": "New York",
+    "mascot": "Pigeons",
+    "abbreviations": [
+      "NYC",
+      "nyc"
+    ],
+    "polymarket_names": [
+      "New York City FC",
+      "NYCFC",
+      "NYC FC",
+      "New York City"
+    ],
+    "kambi_names": [
+      "New York City FC",
+      "NYCFC",
+      "NYC FC",
+      "New York City"
+    ],
+    "polymarket_slug_abbr": "nyc",
+    "league": "mls"
+  },
+  {
+    "canonical": "new-york-red-bulls",
+    "full_name": "New York Red Bulls",
+    "city": "New York",
+    "mascot": "Red Bulls",
+    "abbreviations": [
+      "NYRB",
+      "nyrb"
+    ],
+    "polymarket_names": [
+      "New York Red Bulls",
+      "Red Bulls",
+      "NY Red Bulls",
+      "NYRB"
+    ],
+    "kambi_names": [
+      "New York Red Bulls",
+      "Red Bulls",
+      "NY Red Bulls",
+      "NYRB"
+    ],
+    "polymarket_slug_abbr": "nyrb",
+    "league": "mls"
+  },
+  {
+    "canonical": "chicago-fire",
+    "full_name": "Chicago Fire FC",
+    "city": "Chicago",
+    "mascot": "Fire",
+    "abbreviations": [
+      "CHI",
+      "chi"
+    ],
+    "polymarket_names": [
+      "Chicago Fire",
+      "Chicago Fire FC",
+      "Fire",
+      "The Fire"
+    ],
+    "kambi_names": [
+      "Chicago Fire",
+      "Chicago Fire FC",
+      "Fire",
+      "The Fire",
+      "CHI Fire"
+    ],
+    "polymarket_slug_abbr": "chi",
+    "league": "mls"
+  },
+  {
+    "canonical": "dc-united",
+    "full_name": "DC United",
+    "city": "Washington DC",
+    "mascot": "United",
+    "abbreviations": [
+      "DCU",
+      "dcu"
+    ],
+    "polymarket_names": [
+      "DC United",
+      "D.C. United",
+      "United DC"
+    ],
+    "kambi_names": [
+      "DC United",
+      "D.C. United",
+      "United DC"
+    ],
+    "polymarket_slug_abbr": "dcu",
+    "league": "mls"
+  },
+  {
+    "canonical": "real-salt-lake",
+    "full_name": "Real Salt Lake",
+    "city": "Salt Lake City",
+    "mascot": "Claret-and-Cobalt",
+    "abbreviations": [
+      "RSL",
+      "rsl"
+    ],
+    "polymarket_names": [
+      "Real Salt Lake",
+      "RSL",
+      "Salt Lake"
+    ],
+    "kambi_names": [
+      "Real Salt Lake",
+      "RSL",
+      "Salt Lake"
+    ],
+    "polymarket_slug_abbr": "rsl",
+    "league": "mls"
+  },
+  {
+    "canonical": "colorado-rapids",
+    "full_name": "Colorado Rapids",
+    "city": "Denver",
+    "mascot": "Rapids",
+    "abbreviations": [
+      "COL",
+      "col"
+    ],
+    "polymarket_names": [
+      "Colorado Rapids",
+      "Rapids",
+      "Colorado"
+    ],
+    "kambi_names": [
+      "Colorado Rapids",
+      "Rapids",
+      "Colorado",
+      "COL Rapids"
+    ],
+    "polymarket_slug_abbr": "col",
+    "league": "mls"
+  },
+  {
+    "canonical": "houston-dynamo",
+    "full_name": "Houston Dynamo FC",
+    "city": "Houston",
+    "mascot": "Dynamo",
+    "abbreviations": [
+      "HOU",
+      "hou"
+    ],
+    "polymarket_names": [
+      "Houston Dynamo",
+      "Houston Dynamo FC",
+      "Dynamo FC",
+      "HOU Dynamo"
+    ],
+    "kambi_names": [
+      "Houston Dynamo",
+      "Houston Dynamo FC",
+      "Dynamo FC",
+      "HOU Dynamo"
+    ],
+    "polymarket_slug_abbr": "hou",
+    "league": "mls"
+  },
+  {
+    "canonical": "sporting-kansas-city",
+    "full_name": "Sporting Kansas City",
+    "city": "Kansas City",
+    "mascot": "Sporting",
+    "abbreviations": [
+      "SKC",
+      "skc"
+    ],
+    "polymarket_names": [
+      "Sporting Kansas City",
+      "Sporting KC",
+      "SKC",
+      "Kansas City"
+    ],
+    "kambi_names": [
+      "Sporting Kansas City",
+      "Sporting KC",
+      "SKC",
+      "Kansas City"
+    ],
+    "polymarket_slug_abbr": "skc",
+    "league": "mls"
+  },
+  {
+    "canonical": "minnesota-united",
+    "full_name": "Minnesota United FC",
+    "city": "Minneapolis",
+    "mascot": "Loons",
+    "abbreviations": [
+      "MIN",
+      "min"
+    ],
+    "polymarket_names": [
+      "Minnesota United",
+      "Minnesota United FC",
+      "MNUFC",
+      "Loons",
+      "The Loons"
+    ],
+    "kambi_names": [
+      "Minnesota United",
+      "Minnesota United FC",
+      "MNUFC",
+      "Loons",
+      "The Loons",
+      "MIN United"
+    ],
+    "polymarket_slug_abbr": "min",
+    "league": "mls"
+  },
+  {
+    "canonical": "vancouver-whitecaps",
+    "full_name": "Vancouver Whitecaps FC",
+    "city": "Vancouver",
+    "mascot": "Whitecaps",
+    "abbreviations": [
+      "VAN",
+      "van"
+    ],
+    "polymarket_names": [
+      "Vancouver Whitecaps",
+      "Whitecaps",
+      "Vancouver Whitecaps FC",
+      "Caps"
+    ],
+    "kambi_names": [
+      "Vancouver Whitecaps",
+      "Whitecaps",
+      "Vancouver Whitecaps FC",
+      "Caps",
+      "VAN Whitecaps FC",
+      "VAN Whitecaps"
+    ],
+    "polymarket_slug_abbr": "van",
+    "league": "mls"
+  },
+  {
+    "canonical": "san-jose-earthquakes",
+    "full_name": "San Jose Earthquakes",
+    "city": "San Jose",
+    "mascot": "Quakes",
+    "abbreviations": [
+      "SJE",
+      "sje"
+    ],
+    "polymarket_names": [
+      "San Jose Earthquakes",
+      "Earthquakes",
+      "SJ Earthquakes",
+      "Quakes"
+    ],
+    "kambi_names": [
+      "San Jose Earthquakes",
+      "Earthquakes",
+      "SJ Earthquakes",
+      "Quakes"
+    ],
+    "polymarket_slug_abbr": "sje",
+    "league": "mls"
+  },
+  {
+    "canonical": "toronto-fc",
+    "full_name": "Toronto FC",
+    "city": "Toronto",
+    "mascot": "Reds",
+    "abbreviations": [
+      "TOR",
+      "tor"
+    ],
+    "polymarket_names": [
+      "Toronto FC",
+      "Toronto",
+      "TFC",
+      "The Reds TFC"
+    ],
+    "kambi_names": [
+      "Toronto FC",
+      "Toronto",
+      "TFC",
+      "The Reds TFC"
+    ],
+    "polymarket_slug_abbr": "tor",
+    "league": "mls"
+  },
+  {
+    "canonical": "cf-montreal",
+    "full_name": "CF Montreal",
+    "city": "Montreal",
+    "mascot": "Impact",
+    "abbreviations": [
+      "MTL",
+      "mtl"
+    ],
+    "polymarket_names": [
+      "CF Montreal",
+      "CF MontrÃ©al",
+      "Montreal",
+      "Impact",
+      "CFM"
+    ],
+    "kambi_names": [
+      "CF Montreal",
+      "CF MontrÃ©al",
+      "Montreal",
+      "Impact",
+      "CFM"
+    ],
+    "polymarket_slug_abbr": "mtl",
+    "league": "mls"
+  },
+  {
+    "canonical": "orlando-city",
+    "full_name": "Orlando City SC",
+    "city": "Orlando",
+    "mascot": "Lions",
+    "abbreviations": [
+      "ORL",
+      "orl"
+    ],
+    "polymarket_names": [
+      "Orlando City",
+      "Orlando City SC",
+      "Orlando",
+      "The Lions MLS"
+    ],
+    "kambi_names": [
+      "Orlando City",
+      "Orlando City SC",
+      "Orlando",
+      "The Lions MLS",
+      "ORL City SC",
+      "ORL City"
+    ],
+    "polymarket_slug_abbr": "orl",
+    "league": "mls"
+  },
+  {
+    "canonical": "philadelphia-union",
+    "full_name": "Philadelphia Union",
+    "city": "Philadelphia",
+    "mascot": "Union",
+    "abbreviations": [
+      "PHI",
+      "phi"
+    ],
+    "polymarket_names": [
+      "Philadelphia Union",
+      "Philly Union",
+      "Philadelphia",
+      "The Union"
+    ],
+    "kambi_names": [
+      "Philadelphia Union",
+      "Philly Union",
+      "Philadelphia",
+      "The Union",
+      "PHI Union"
+    ],
+    "polymarket_slug_abbr": "phi",
+    "league": "mls"
+  },
+  {
+    "canonical": "new-england-revolution",
+    "full_name": "New England Revolution",
+    "city": "Foxborough",
+    "mascot": "Revs",
+    "abbreviations": [
+      "NE",
+      "ne"
+    ],
+    "polymarket_names": [
+      "New England Revolution",
+      "Revolution",
+      "NE Revolution",
+      "Revs"
+    ],
+    "kambi_names": [
+      "New England Revolution",
+      "Revolution",
+      "NE Revolution",
+      "Revs"
+    ],
+    "polymarket_slug_abbr": "ne",
+    "league": "mls"
+  },
+  {
+    "canonical": "fc-cincinnati",
+    "full_name": "FC Cincinnati",
+    "city": "Cincinnati",
+    "mascot": "Orange and Blue",
+    "abbreviations": [
+      "FCC",
+      "fcc"
+    ],
+    "polymarket_names": [
+      "FC Cincinnati",
+      "Cincinnati",
+      "FCC",
+      "FC Cincy"
+    ],
+    "kambi_names": [
+      "FC Cincinnati",
+      "Cincinnati",
+      "FCC",
+      "FC Cincy"
+    ],
+    "polymarket_slug_abbr": "fcc",
+    "league": "mls"
+  },
+  {
+    "canonical": "nashville-sc",
+    "full_name": "Nashville SC",
+    "city": "Nashville",
+    "mascot": "Boys in Gold",
+    "abbreviations": [
+      "NSC",
+      "nsc"
+    ],
+    "polymarket_names": [
+      "Nashville SC",
+      "Nashville",
+      "Nashville Soccer Club"
+    ],
+    "kambi_names": [
+      "Nashville SC",
+      "Nashville",
+      "Nashville Soccer Club"
+    ],
+    "polymarket_slug_abbr": "nsc",
+    "league": "mls"
+  },
+  {
+    "canonical": "austin-fc",
+    "full_name": "Austin FC",
+    "city": "Austin",
+    "mascot": "Verde",
+    "abbreviations": [
+      "ATX",
+      "atx"
+    ],
+    "polymarket_names": [
+      "Austin FC",
+      "Austin",
+      "Verde ATX",
+      "Verde and Black"
+    ],
+    "kambi_names": [
+      "Austin FC",
+      "Austin",
+      "Verde ATX",
+      "Verde and Black"
+    ],
+    "polymarket_slug_abbr": "atx",
+    "league": "mls"
+  },
+  {
+    "canonical": "charlotte-fc",
+    "full_name": "Charlotte FC",
+    "city": "Charlotte",
+    "mascot": "Crown",
+    "abbreviations": [
+      "CLT",
+      "clt"
+    ],
+    "polymarket_names": [
+      "Charlotte FC",
+      "Charlotte",
+      "Charlotte Football Club",
+      "The Crown"
+    ],
+    "kambi_names": [
+      "Charlotte FC",
+      "Charlotte",
+      "Charlotte Football Club",
+      "The Crown"
+    ],
+    "polymarket_slug_abbr": "clt",
+    "league": "mls"
+  },
+  {
+    "canonical": "st-louis-city",
+    "full_name": "St. Louis City SC",
+    "city": "St. Louis",
+    "mascot": "City SC",
+    "abbreviations": [
+      "STL",
+      "stl"
+    ],
+    "polymarket_names": [
+      "St. Louis City",
+      "St. Louis City SC",
+      "Saint Louis City",
+      "City SC"
+    ],
+    "kambi_names": [
+      "St. Louis City",
+      "St. Louis City SC",
+      "Saint Louis City",
+      "City SC"
+    ],
+    "polymarket_slug_abbr": "stl",
+    "league": "mls"
+  },
+  {
+    "canonical": "san-diego-fc",
+    "full_name": "San Diego FC",
+    "city": "San Diego",
+    "mascot": "SDFC",
+    "abbreviations": [
+      "SDFC",
+      "sdfc"
+    ],
+    "polymarket_names": [
+      "San Diego FC",
+      "San Diego",
+      "SDFC",
+      "San Diego Football Club"
+    ],
+    "kambi_names": [
+      "San Diego FC",
+      "San Diego",
+      "SDFC",
+      "San Diego Football Club"
+    ],
+    "polymarket_slug_abbr": "sdfc",
+    "league": "mls"
+  },
+  {
+    "canonical": "club-america",
+    "full_name": "Club America",
+    "city": "Mexico City",
+    "mascot": "Aguilas",
+    "abbreviations": [
+      "AME",
+      "ame"
+    ],
+    "polymarket_names": [
+      "Club America",
+      "Club AmÃ©rica",
+      "America",
+      "Las Aguilas",
+      "CF AmÃ©rica",
+      "CF América",
+      "CF America"
+    ],
+    "kambi_names": [
+      "Club America",
+      "Club AmÃ©rica",
+      "America",
+      "Las Aguilas",
+      "CF AmÃ©rica",
+      "CF América",
+      "CF America"
+    ],
+    "polymarket_slug_abbr": "ame",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "chivas-guadalajara",
+    "full_name": "Chivas Guadalajara",
+    "city": "Guadalajara",
+    "mascot": "Chivas",
+    "abbreviations": [
+      "GUA",
+      "gua"
+    ],
+    "polymarket_names": [
+      "Chivas Guadalajara",
+      "Chivas",
+      "CD Guadalajara",
+      "Club Deportivo Guadalajara",
+      "El RebaÃ±o Sagrado"
+    ],
+    "kambi_names": [
+      "Chivas Guadalajara",
+      "Chivas",
+      "CD Guadalajara",
+      "Club Deportivo Guadalajara"
+    ],
+    "polymarket_slug_abbr": "gua",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "cruz-azul",
+    "full_name": "Cruz Azul",
+    "city": "Mexico City",
+    "mascot": "La Maquina",
+    "abbreviations": [
+      "CAZ",
+      "caz"
+    ],
+    "polymarket_names": [
+      "Cruz Azul",
+      "CD Cruz Azul",
+      "CF Cruz Azul",
+      "La Maquina",
+      "Blue Cross"
+    ],
+    "kambi_names": [
+      "Cruz Azul",
+      "CD Cruz Azul",
+      "CF Cruz Azul",
+      "La Maquina",
+      "Blue Cross"
+    ],
+    "polymarket_slug_abbr": "caz",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "monterrey",
+    "full_name": "CF Monterrey",
+    "city": "Monterrey",
+    "mascot": "Rayados",
+    "abbreviations": [
+      "MON",
+      "mon"
+    ],
+    "polymarket_names": [
+      "Monterrey",
+      "CF Monterrey",
+      "Rayados",
+      "Rayados Monterrey",
+      "Club Monterrey"
+    ],
+    "kambi_names": [
+      "Monterrey",
+      "CF Monterrey",
+      "Rayados",
+      "Rayados Monterrey",
+      "Club Monterrey"
+    ],
+    "polymarket_slug_abbr": "mon1",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "club-tigres",
+    "full_name": "Club Tigres UANL",
+    "city": "Monterrey",
+    "mascot": "Tigres",
+    "abbreviations": [
+      "TIG",
+      "tig"
+    ],
+    "polymarket_names": [
+      "Club Tigres",
+      "Tigres UANL",
+      "Tigres",
+      "Los Felinos",
+      "Tigres de la UANL"
+    ],
+    "kambi_names": [
+      "Club Tigres",
+      "Tigres UANL",
+      "Tigres",
+      "Los Felinos",
+      "Tigres de la UANL"
+    ],
+    "polymarket_slug_abbr": "tig",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "leon-fc",
+    "full_name": "Leon FC",
+    "city": "Leon",
+    "mascot": "La Fiera",
+    "abbreviations": [
+      "LEO",
+      "leo"
+    ],
+    "polymarket_names": [
+      "Leon FC",
+      "Club LeÃ³n",
+      "Leon",
+      "La Fiera",
+      "Esmeraldas",
+      "Club LeÃ³n FC"
+    ],
+    "kambi_names": [
+      "Leon FC",
+      "Club LeÃ³n",
+      "Leon",
+      "La Fiera",
+      "Esmeraldas",
+      "Club LeÃ³n FC"
+    ],
+    "polymarket_slug_abbr": "leo",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "toluca",
+    "full_name": "Deportivo Toluca FC",
+    "city": "Toluca",
+    "mascot": "Diablos",
+    "abbreviations": [
+      "TOL",
+      "tol"
+    ],
+    "polymarket_names": [
+      "Toluca",
+      "Deportivo Toluca FC",
+      "Toluca FC",
+      "Los Diablos Rojos",
+      "Diablos"
+    ],
+    "kambi_names": [
+      "Toluca",
+      "Deportivo Toluca FC",
+      "Toluca FC",
+      "Los Diablos Rojos",
+      "Diablos"
+    ],
+    "polymarket_slug_abbr": "tol",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "pumas-unam",
+    "full_name": "Pumas UNAM",
+    "city": "Mexico City",
+    "mascot": "Pumas",
+    "abbreviations": [
+      "PUM",
+      "pum"
+    ],
+    "polymarket_names": [
+      "Pumas UNAM",
+      "Pumas de la UNAM",
+      "Pumas",
+      "Club Universidad Nacional",
+      "Los Pumas"
+    ],
+    "kambi_names": [
+      "Pumas UNAM",
+      "Pumas de la UNAM",
+      "Pumas",
+      "Club Universidad Nacional",
+      "Los Pumas"
+    ],
+    "polymarket_slug_abbr": "pum",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "santos-laguna",
+    "full_name": "Santos Laguna",
+    "city": "Torreon",
+    "mascot": "Guerreros",
+    "abbreviations": [
+      "SAN",
+      "san"
+    ],
+    "polymarket_names": [
+      "Santos Laguna",
+      "Club Santos Laguna",
+      "Santos Mexico",
+      "Guerreros"
+    ],
+    "kambi_names": [
+      "Santos Laguna",
+      "Club Santos Laguna",
+      "Santos Mexico",
+      "Guerreros"
+    ],
+    "polymarket_slug_abbr": "san",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "atletico-san-luis",
+    "full_name": "Atletico San Luis",
+    "city": "San Luis Potosi",
+    "mascot": "San Luis",
+    "abbreviations": [
+      "ASL",
+      "asl"
+    ],
+    "polymarket_names": [
+      "Atletico San Luis",
+      "AtlÃ©tico San Luis",
+      "AtlÃ©tico de San Luis",
+      "San Luis",
+      "Atletico SL"
+    ],
+    "kambi_names": [
+      "Atletico San Luis",
+      "AtlÃ©tico San Luis",
+      "AtlÃ©tico de San Luis",
+      "San Luis",
+      "Atletico SL"
+    ],
+    "polymarket_slug_abbr": "asl",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "pachuca",
+    "full_name": "CF Pachuca",
+    "city": "Pachuca",
+    "mascot": "Tuzos",
+    "abbreviations": [
+      "PAC",
+      "pac"
+    ],
+    "polymarket_names": [
+      "Pachuca",
+      "CF Pachuca",
+      "Club Pachuca",
+      "Tuzos",
+      "Los Tuzos"
+    ],
+    "kambi_names": [
+      "Pachuca",
+      "CF Pachuca",
+      "Club Pachuca",
+      "Tuzos",
+      "Los Tuzos"
+    ],
+    "polymarket_slug_abbr": "pac",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "atlas-fc",
+    "full_name": "Atlas FC",
+    "city": "Guadalajara",
+    "mascot": "Rojinegros",
+    "abbreviations": [
+      "ATL",
+      "atl"
+    ],
+    "polymarket_names": [
+      "Atlas FC",
+      "Club Atlas",
+      "Atlas",
+      "Rojinegros",
+      "Los Zorros"
+    ],
+    "kambi_names": [
+      "Atlas FC",
+      "Club Atlas",
+      "Atlas",
+      "Rojinegros",
+      "Los Zorros"
+    ],
+    "polymarket_slug_abbr": "atl",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "necaxa",
+    "full_name": "Club Necaxa",
+    "city": "Aguascalientes",
+    "mascot": "Rayos",
+    "abbreviations": [
+      "NEC",
+      "nec"
+    ],
+    "polymarket_names": [
+      "Necaxa",
+      "Club Necaxa",
+      "Rayos",
+      "Los Rayos"
+    ],
+    "kambi_names": [
+      "Necaxa",
+      "Club Necaxa",
+      "Rayos",
+      "Los Rayos"
+    ],
+    "polymarket_slug_abbr": "nec",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "club-tijuana",
+    "full_name": "Club Tijuana",
+    "city": "Tijuana",
+    "mascot": "Xolos",
+    "abbreviations": [
+      "TIJ",
+      "tij"
+    ],
+    "polymarket_names": [
+      "Club Tijuana",
+      "Tijuana",
+      "Xolos",
+      "Xoloitzcuintles"
+    ],
+    "kambi_names": [
+      "Club Tijuana",
+      "Tijuana",
+      "Xolos",
+      "Xoloitzcuintles"
+    ],
+    "polymarket_slug_abbr": "tij",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "fc-juarez",
+    "full_name": "FC Juarez",
+    "city": "Ciudad Juarez",
+    "mascot": "Bravos",
+    "abbreviations": [
+      "JUA",
+      "jua"
+    ],
+    "polymarket_names": [
+      "FC Juarez",
+      "FC JuÃ¡rez",
+      "Juarez",
+      "JuÃ¡rez",
+      "Bravos",
+      "Bravos de Juarez"
+    ],
+    "kambi_names": [
+      "FC Juarez",
+      "FC JuÃ¡rez",
+      "Juarez",
+      "JuÃ¡rez",
+      "Bravos",
+      "Bravos de Juarez"
+    ],
+    "polymarket_slug_abbr": "jua",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "mazatlan-fc",
+    "full_name": "Mazatlan FC",
+    "city": "Mazatlan",
+    "mascot": "Canoneros",
+    "abbreviations": [
+      "MAZ",
+      "maz"
+    ],
+    "polymarket_names": [
+      "Mazatlan FC",
+      "MazatlÃ¡n FC",
+      "Mazatlan",
+      "MazatlÃ¡n"
+    ],
+    "kambi_names": [
+      "Mazatlan FC",
+      "MazatlÃ¡n FC",
+      "Mazatlan",
+      "MazatlÃ¡n"
+    ],
+    "polymarket_slug_abbr": "maz",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "puebla",
+    "full_name": "Club Puebla",
+    "city": "Puebla",
+    "mascot": "La Franja",
+    "abbreviations": [
+      "PUE",
+      "pue"
+    ],
+    "polymarket_names": [
+      "Puebla",
+      "Puebla FC",
+      "Club Puebla",
+      "La Franja",
+      "Camoteros"
+    ],
+    "kambi_names": [
+      "Puebla",
+      "Puebla FC",
+      "Club Puebla",
+      "La Franja",
+      "Camoteros"
+    ],
+    "polymarket_slug_abbr": "pue",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "queretaro",
+    "full_name": "Queretaro FC",
+    "city": "Queretaro",
+    "mascot": "Gallos Blancos",
+    "abbreviations": [
+      "QRO",
+      "qro"
+    ],
+    "polymarket_names": [
+      "Queretaro",
+      "QuerÃ©taro FC",
+      "QuerÃ©taro",
+      "Club Queretaro",
+      "Gallos Blancos"
+    ],
+    "kambi_names": [
+      "Queretaro",
+      "QuerÃ©taro FC",
+      "QuerÃ©taro",
+      "Club Queretaro",
+      "Gallos Blancos"
+    ],
+    "polymarket_slug_abbr": "qro",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "galatasaray",
+    "full_name": "Galatasaray SK",
+    "city": "Istanbul",
+    "mascot": "Cim Bom",
+    "abbreviations": [
+      "GS",
+      "gs"
+    ],
+    "polymarket_names": [
+      "Galatasaray",
+      "Galatasaray SK",
+      "Gala",
+      "Cim Bom"
+    ],
+    "kambi_names": [
+      "Galatasaray",
+      "Galatasaray SK",
+      "Gala",
+      "Cim Bom"
+    ],
+    "polymarket_slug_abbr": "gal",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "fenerbahce",
+    "full_name": "Fenerbahce SK",
+    "city": "Istanbul",
+    "mascot": "Fener",
+    "abbreviations": [
+      "FEN",
+      "fen"
+    ],
+    "polymarket_names": [
+      "FenerbahÃ§e",
+      "Fenerbahce",
+      "FenerbahÃ§e SK",
+      "Fenerbahce SK",
+      "Fener"
+    ],
+    "kambi_names": [
+      "FenerbahÃ§e",
+      "Fenerbahce",
+      "FenerbahÃ§e SK",
+      "Fenerbahce SK",
+      "Fener"
+    ],
+    "polymarket_slug_abbr": "fen",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "besiktas",
+    "full_name": "Besiktas JK",
+    "city": "Istanbul",
+    "mascot": "Kartal",
+    "abbreviations": [
+      "BES",
+      "bes"
+    ],
+    "polymarket_names": [
+      "BeÅŸiktaÅŸ",
+      "Besiktas",
+      "BeÅŸiktaÅŸ JK",
+      "Besiktas JK",
+      "BJK"
+    ],
+    "kambi_names": [
+      "BeÅŸiktaÅŸ",
+      "Besiktas",
+      "BeÅŸiktaÅŸ JK",
+      "Besiktas JK",
+      "BJK"
+    ],
+    "polymarket_slug_abbr": "bes",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "trabzonspor",
+    "full_name": "Trabzonspor",
+    "city": "Trabzon",
+    "mascot": "Bordo-Mavili",
+    "abbreviations": [
+      "TRA",
+      "tra"
+    ],
+    "polymarket_names": [
+      "Trabzonspor",
+      "Trabzon",
+      "Trabzonspor AS",
+      "Bordo Mavili"
+    ],
+    "kambi_names": [
+      "Trabzonspor",
+      "Trabzon",
+      "Trabzonspor AS",
+      "Bordo Mavili"
+    ],
+    "polymarket_slug_abbr": "tra",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "basaksehir",
+    "full_name": "Istanbul Basaksehir FK",
+    "city": "Istanbul",
+    "mascot": "Basak",
+    "abbreviations": [
+      "IBA",
+      "iba"
+    ],
+    "polymarket_names": [
+      "BaÅŸakÅŸehir",
+      "Basaksehir",
+      "Istanbul Basaksehir",
+      "Ä°stanbul BaÅŸakÅŸehir",
+      "BaÅŸakÅŸehir FK",
+      "Basaksehir FK",
+      "Rams BaÅŸakÅŸehir FK",
+      "Istanbul Başakşehir",
+      "Rams Başakşehir FK",
+      "Başakşehir"
+    ],
+    "kambi_names": [
+      "BaÅŸakÅŸehir",
+      "Basaksehir",
+      "Istanbul Basaksehir",
+      "Ä°stanbul BaÅŸakÅŸehir",
+      "BaÅŸakÅŸehir FK",
+      "Basaksehir FK",
+      "Istanbul Başakşehir",
+      "Rams Başakşehir FK",
+      "Başakşehir"
+    ],
+    "polymarket_slug_abbr": "iba",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "sivasspor",
+    "full_name": "Sivasspor",
+    "city": "Sivas",
+    "mascot": "Yigidos",
+    "abbreviations": [
+      "SIV",
+      "siv"
+    ],
+    "polymarket_names": [
+      "Sivasspor",
+      "Sivas",
+      "Sivasspor AS"
+    ],
+    "kambi_names": [
+      "Sivasspor",
+      "Sivas",
+      "Sivasspor AS"
+    ],
+    "polymarket_slug_abbr": "siv",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "kasimpasa",
+    "full_name": "Kasimpasa SK",
+    "city": "Istanbul",
+    "mascot": "Apaches",
+    "abbreviations": [
+      "KAS",
+      "kas"
+    ],
+    "polymarket_names": [
+      "KasÄ±mpaÅŸa",
+      "Kasimpasa",
+      "KasÄ±mpaÅŸa SK",
+      "Kasimpasa SK",
+      "Kasımpaşa SK",
+      "Kasımpaşa"
+    ],
+    "kambi_names": [
+      "KasÄ±mpaÅŸa",
+      "Kasimpasa",
+      "KasÄ±mpaÅŸa SK",
+      "Kasimpasa SK",
+      "Kasımpaşa SK",
+      "Kasımpaşa"
+    ],
+    "polymarket_slug_abbr": "kas",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "konyaspor",
+    "full_name": "Konyaspor",
+    "city": "Konya",
+    "mascot": "Anadolu Kartallari",
+    "abbreviations": [
+      "KON",
+      "kon"
+    ],
+    "polymarket_names": [
+      "Konyaspor",
+      "Konya",
+      "Konyaspor AS"
+    ],
+    "kambi_names": [
+      "Konyaspor",
+      "Konya",
+      "Konyaspor AS"
+    ],
+    "polymarket_slug_abbr": "kon",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "antalyaspor",
+    "full_name": "Antalyaspor",
+    "city": "Antalya",
+    "mascot": "Akrepler",
+    "abbreviations": [
+      "ANT",
+      "ant"
+    ],
+    "polymarket_names": [
+      "Antalyaspor",
+      "Antalya",
+      "Antalyaspor AS",
+      "Fraport TAV Antalyaspor"
+    ],
+    "kambi_names": [
+      "Antalyaspor",
+      "Antalya",
+      "Antalyaspor AS",
+      "Fraport TAV Antalyaspor"
+    ],
+    "polymarket_slug_abbr": "ant",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "kayserispor",
+    "full_name": "Kayserispor",
+    "city": "Kayseri",
+    "mascot": "Yellow-Reds",
+    "abbreviations": [
+      "KAY",
+      "kay"
+    ],
+    "polymarket_names": [
+      "Kayserispor",
+      "Kayseri",
+      "Kayserispor AS"
+    ],
+    "kambi_names": [
+      "Kayserispor",
+      "Kayseri",
+      "Kayserispor AS"
+    ],
+    "polymarket_slug_abbr": "kay",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "rizespor",
+    "full_name": "Caykur Rizespor",
+    "city": "Rize",
+    "mascot": "Lazmolar",
+    "abbreviations": [
+      "RIZ",
+      "riz"
+    ],
+    "polymarket_names": [
+      "Rizespor",
+      "Rize",
+      "Ã‡aykur Rizespor",
+      "Caykur Rizespor"
+    ],
+    "kambi_names": [
+      "Rizespor",
+      "Rize",
+      "Ã‡aykur Rizespor",
+      "Caykur Rizespor"
+    ],
+    "polymarket_slug_abbr": "riz",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "gaziantep-fk",
+    "full_name": "Gaziantep FK",
+    "city": "Gaziantep",
+    "mascot": "Sehit Kamil",
+    "abbreviations": [
+      "GFK",
+      "gfk"
+    ],
+    "polymarket_names": [
+      "Gaziantep FK",
+      "Gaziantep",
+      "Gaziantep Football Club",
+      "Gaziantep F.K."
+    ],
+    "kambi_names": [
+      "Gaziantep FK",
+      "Gaziantep",
+      "Gaziantep Football Club",
+      "Gaziantep F.K."
+    ],
+    "polymarket_slug_abbr": "gfk",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "alanyaspor",
+    "full_name": "Alanyaspor",
+    "city": "Alanya",
+    "mascot": "Turuncu-Yesil",
+    "abbreviations": [
+      "ALA",
+      "ala"
+    ],
+    "polymarket_names": [
+      "Alanyaspor",
+      "Alanya",
+      "Alanyaspor AS",
+      "Corendon Alanyaspor"
+    ],
+    "kambi_names": [
+      "Alanyaspor",
+      "Alanya",
+      "Alanyaspor AS",
+      "Corendon Alanyaspor"
+    ],
+    "polymarket_slug_abbr": "ala",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "adana-demirspor",
+    "full_name": "Adana Demirspor",
+    "city": "Adana",
+    "mascot": "Demirspor",
+    "abbreviations": [
+      "ADS",
+      "ads"
+    ],
+    "polymarket_names": [
+      "Adana Demirspor",
+      "Adana Demir",
+      "Demirspor",
+      "Adana DS"
+    ],
+    "kambi_names": [
+      "Adana Demirspor",
+      "Adana Demir",
+      "Demirspor",
+      "Adana DS"
+    ],
+    "polymarket_slug_abbr": "ads",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "ankaragucu",
+    "full_name": "MKE Ankaragucu",
+    "city": "Ankara",
+    "mascot": "Gecekondu",
+    "abbreviations": [
+      "AGC",
+      "agc"
+    ],
+    "polymarket_names": [
+      "AnkaragÃ¼cÃ¼",
+      "Ankaragucu",
+      "MKE AnkaragÃ¼cÃ¼",
+      "MKE Ankaragucu",
+      "Ankara Gucu"
+    ],
+    "kambi_names": [
+      "AnkaragÃ¼cÃ¼",
+      "Ankaragucu",
+      "MKE AnkaragÃ¼cÃ¼",
+      "MKE Ankaragucu",
+      "Ankara Gucu"
+    ],
+    "polymarket_slug_abbr": "agc",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "samsunspor",
+    "full_name": "Samsunspor",
+    "city": "Samsun",
+    "mascot": "Kuzey Yildizi",
+    "abbreviations": [
+      "SAM",
+      "sam"
+    ],
+    "polymarket_names": [
+      "Samsunspor",
+      "Samsun",
+      "Samsunspor AS"
+    ],
+    "kambi_names": [
+      "Samsunspor",
+      "Samsun",
+      "Samsunspor AS"
+    ],
+    "polymarket_slug_abbr": "sam",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "bodrum-fk",
+    "full_name": "Bodrum FK",
+    "city": "Bodrum",
+    "mascot": "Bodrumspor",
+    "abbreviations": [
+      "BOD",
+      "bod"
+    ],
+    "polymarket_names": [
+      "Bodrum FK",
+      "Bodrum",
+      "Bodrumspor"
+    ],
+    "kambi_names": [
+      "Bodrum FK",
+      "Bodrum",
+      "Bodrumspor"
+    ],
+    "polymarket_slug_abbr": "bod",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "eyupspor",
+    "full_name": "Eyupspor",
+    "city": "Istanbul",
+    "mascot": "Yesil-Beyaz",
+    "abbreviations": [
+      "EYU",
+      "eyu"
+    ],
+    "polymarket_names": [
+      "EyÃ¼pspor",
+      "Eyupspor",
+      "EyÃ¼p",
+      "Eyup"
+    ],
+    "kambi_names": [
+      "EyÃ¼pspor",
+      "Eyupspor",
+      "EyÃ¼p",
+      "Eyup"
+    ],
+    "polymarket_slug_abbr": "eyu",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "goztepe",
+    "full_name": "Goztepe SK",
+    "city": "Izmir",
+    "mascot": "Yellow-Reds",
+    "abbreviations": [
+      "GOZ",
+      "goz"
+    ],
+    "polymarket_names": [
+      "GÃ¶ztepe",
+      "Goztepe",
+      "GÃ¶ztepe SK",
+      "Goztepe SK"
+    ],
+    "kambi_names": [
+      "GÃ¶ztepe",
+      "Goztepe",
+      "GÃ¶ztepe SK",
+      "Goztepe SK"
+    ],
+    "polymarket_slug_abbr": "goz",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "hatayspor",
+    "full_name": "Hatayspor",
+    "city": "Hatay",
+    "mascot": "Hatay",
+    "abbreviations": [
+      "HAT",
+      "hat"
+    ],
+    "polymarket_names": [
+      "Hatayspor",
+      "Hatay",
+      "AtakaÅŸ Hatayspor",
+      "Atakas Hatayspor"
+    ],
+    "kambi_names": [
+      "Hatayspor",
+      "Hatay",
+      "AtakaÅŸ Hatayspor",
+      "Atakas Hatayspor"
+    ],
+    "polymarket_slug_abbr": "hat",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "genclerbirligi",
+    "full_name": "Genclerbirligi SK",
+    "city": "Ankara",
+    "mascot": "Red-Blacks",
+    "abbreviations": [
+      "GNB",
+      "gnb"
+    ],
+    "polymarket_names": [
+      "GenÃ§lerbirliÄŸi",
+      "Genclerbirligi",
+      "GenÃ§lerbirliÄŸi SK",
+      "Genclerbirligi SK",
+      "Gençlerbirliği SK",
+      "Gençlerbirliği"
+    ],
+    "kambi_names": [
+      "GenÃ§lerbirliÄŸi",
+      "Genclerbirligi",
+      "GenÃ§lerbirliÄŸi SK",
+      "Genclerbirligi SK",
+      "Gençlerbirliği SK",
+      "Gençlerbirliği"
+    ],
+    "polymarket_slug_abbr": "gen",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "kocaelispor",
+    "full_name": "Kocaelispor",
+    "city": "Kocaeli",
+    "mascot": "Kocaeli",
+    "abbreviations": [
+      "KOC",
+      "koc"
+    ],
+    "polymarket_names": [
+      "Kocaelispor",
+      "Kocaeli"
+    ],
+    "kambi_names": [
+      "Kocaelispor",
+      "Kocaeli"
+    ],
+    "polymarket_slug_abbr": "koc",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "ajax",
+    "full_name": "AFC Ajax",
+    "city": "Amsterdam",
+    "mascot": "Godenzonen",
+    "abbreviations": [
+      "AJX",
+      "ajx"
+    ],
+    "polymarket_names": [
+      "Ajax",
+      "AFC Ajax",
+      "Ajax Amsterdam",
+      "De Godenzonen"
+    ],
+    "kambi_names": [
+      "Ajax",
+      "AFC Ajax",
+      "Ajax Amsterdam",
+      "De Godenzonen"
+    ],
+    "polymarket_slug_abbr": "ajx",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "psv-eindhoven",
+    "full_name": "PSV Eindhoven",
+    "city": "Eindhoven",
+    "mascot": "Boeren",
+    "abbreviations": [
+      "PSV",
+      "psv"
+    ],
+    "polymarket_names": [
+      "PSV Eindhoven",
+      "PSV",
+      "Philips Sport Vereniging"
+    ],
+    "kambi_names": [
+      "PSV Eindhoven",
+      "PSV",
+      "Philips Sport Vereniging"
+    ],
+    "polymarket_slug_abbr": "psv",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "feyenoord",
+    "full_name": "Feyenoord Rotterdam",
+    "city": "Rotterdam",
+    "mascot": "Stadionclub",
+    "abbreviations": [
+      "FEY",
+      "fey"
+    ],
+    "polymarket_names": [
+      "Feyenoord",
+      "Feyenoord Rotterdam",
+      "De Rotterdammers"
+    ],
+    "kambi_names": [
+      "Feyenoord",
+      "Feyenoord Rotterdam",
+      "De Rotterdammers"
+    ],
+    "polymarket_slug_abbr": "fey",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "az-alkmaar",
+    "full_name": "AZ Alkmaar",
+    "city": "Alkmaar",
+    "mascot": "Kaaskoppen",
+    "abbreviations": [
+      "AZ",
+      "az"
+    ],
+    "polymarket_names": [
+      "AZ Alkmaar",
+      "AZ",
+      "Alkmaarse Zaanstreek"
+    ],
+    "kambi_names": [
+      "AZ Alkmaar",
+      "AZ",
+      "Alkmaarse Zaanstreek"
+    ],
+    "polymarket_slug_abbr": "az",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "fc-twente",
+    "full_name": "FC Twente",
+    "city": "Enschede",
+    "mascot": "Tukkers",
+    "abbreviations": [
+      "TWE",
+      "twe"
+    ],
+    "polymarket_names": [
+      "FC Twente",
+      "Twente",
+      "FC Twente Enschede",
+      "Tukkers"
+    ],
+    "kambi_names": [
+      "FC Twente",
+      "Twente",
+      "FC Twente Enschede",
+      "Tukkers"
+    ],
+    "polymarket_slug_abbr": "twe",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "fc-utrecht",
+    "full_name": "FC Utrecht",
+    "city": "Utrecht",
+    "mascot": "Domstedelingen",
+    "abbreviations": [
+      "UTR",
+      "utr"
+    ],
+    "polymarket_names": [
+      "FC Utrecht",
+      "Utrecht",
+      "Domstedelingen"
+    ],
+    "kambi_names": [
+      "FC Utrecht",
+      "Utrecht",
+      "Domstedelingen"
+    ],
+    "polymarket_slug_abbr": "utr",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "sc-heerenveen",
+    "full_name": "SC Heerenveen",
+    "city": "Heerenveen",
+    "mascot": "Superboeren",
+    "abbreviations": [
+      "HVE",
+      "hve"
+    ],
+    "polymarket_names": [
+      "SC Heerenveen",
+      "Heerenveen",
+      "Superboeren"
+    ],
+    "kambi_names": [
+      "SC Heerenveen",
+      "Heerenveen",
+      "Superboeren"
+    ],
+    "polymarket_slug_abbr": "hve",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "fc-groningen",
+    "full_name": "FC Groningen",
+    "city": "Groningen",
+    "mascot": "Trots van het Noorden",
+    "abbreviations": [
+      "GRO",
+      "gro"
+    ],
+    "polymarket_names": [
+      "FC Groningen",
+      "Groningen",
+      "Trots van het Noorden"
+    ],
+    "kambi_names": [
+      "FC Groningen",
+      "Groningen",
+      "Trots van het Noorden"
+    ],
+    "polymarket_slug_abbr": "gro",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "heracles-almelo",
+    "full_name": "Heracles Almelo",
+    "city": "Almelo",
+    "mascot": "Heraclieden",
+    "abbreviations": [
+      "HER",
+      "her"
+    ],
+    "polymarket_names": [
+      "Heracles Almelo",
+      "Heracles",
+      "Heraclieden"
+    ],
+    "kambi_names": [
+      "Heracles Almelo",
+      "Heracles",
+      "Heraclieden"
+    ],
+    "polymarket_slug_abbr": "her",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "fortuna-sittard",
+    "full_name": "Fortuna Sittard",
+    "city": "Sittard",
+    "mascot": "Fortunezen",
+    "abbreviations": [
+      "FOR",
+      "for"
+    ],
+    "polymarket_names": [
+      "Fortuna Sittard",
+      "Fortuna",
+      "Fortunezen"
+    ],
+    "kambi_names": [
+      "Fortuna Sittard",
+      "Fortuna",
+      "Fortunezen"
+    ],
+    "polymarket_slug_abbr": "for",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "sparta-rotterdam",
+    "full_name": "Sparta Rotterdam",
+    "city": "Rotterdam",
+    "mascot": "Kasteelheren",
+    "abbreviations": [
+      "SPR",
+      "spr"
+    ],
+    "polymarket_names": [
+      "Sparta Rotterdam",
+      "Het Kasteel",
+      "Kasteelheren"
+    ],
+    "kambi_names": [
+      "Sparta Rotterdam",
+      "Het Kasteel",
+      "Kasteelheren"
+    ],
+    "polymarket_slug_abbr": "spr",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "nec-nijmegen",
+    "full_name": "NEC Nijmegen",
+    "city": "Nijmegen",
+    "mascot": "Rode Duivels",
+    "abbreviations": [
+      "NEC",
+      "nec"
+    ],
+    "polymarket_names": [
+      "NEC Nijmegen",
+      "NEC",
+      "Nijmegen Eendracht Combinatie"
+    ],
+    "kambi_names": [
+      "NEC Nijmegen",
+      "NEC",
+      "Nijmegen Eendracht Combinatie"
+    ],
+    "polymarket_slug_abbr": "nec",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "almere-city",
+    "full_name": "Almere City FC",
+    "city": "Almere",
+    "mascot": "Almeerders",
+    "abbreviations": [
+      "ALM",
+      "alm"
+    ],
+    "polymarket_names": [
+      "Almere City",
+      "Almere City FC",
+      "Almeerders"
+    ],
+    "kambi_names": [
+      "Almere City",
+      "Almere City FC",
+      "Almeerders"
+    ],
+    "polymarket_slug_abbr": "alm",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "rkc-waalwijk",
+    "full_name": "RKC Waalwijk",
+    "city": "Waalwijk",
+    "mascot": "Langstaartsupporters",
+    "abbreviations": [
+      "RKC",
+      "rkc"
+    ],
+    "polymarket_names": [
+      "RKC Waalwijk",
+      "RKC",
+      "Waalwijk"
+    ],
+    "kambi_names": [
+      "RKC Waalwijk",
+      "RKC",
+      "Waalwijk"
+    ],
+    "polymarket_slug_abbr": "rkc",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "pec-zwolle",
+    "full_name": "PEC Zwolle",
+    "city": "Zwolle",
+    "mascot": "Blauwvingers",
+    "abbreviations": [
+      "PEC",
+      "pec"
+    ],
+    "polymarket_names": [
+      "PEC Zwolle",
+      "PEC",
+      "Zwolle",
+      "Blauwvingers"
+    ],
+    "kambi_names": [
+      "PEC Zwolle",
+      "PEC",
+      "Zwolle",
+      "Blauwvingers"
+    ],
+    "polymarket_slug_abbr": "pec",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "go-ahead-eagles",
+    "full_name": "Go Ahead Eagles",
+    "city": "Deventer",
+    "mascot": "Sprinkhanen",
+    "abbreviations": [
+      "GAE",
+      "gae"
+    ],
+    "polymarket_names": [
+      "Go Ahead Eagles",
+      "Go Ahead",
+      "Deventer",
+      "Sprinkhanen"
+    ],
+    "kambi_names": [
+      "Go Ahead Eagles",
+      "Go Ahead",
+      "Deventer",
+      "Sprinkhanen"
+    ],
+    "polymarket_slug_abbr": "gae",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "nac-breda",
+    "full_name": "NAC Breda",
+    "city": "Breda",
+    "mascot": "Canaries",
+    "abbreviations": [
+      "NAC",
+      "nac"
+    ],
+    "polymarket_names": [
+      "NAC Breda",
+      "NAC"
+    ],
+    "kambi_names": [
+      "NAC Breda",
+      "NAC"
+    ],
+    "polymarket_slug_abbr": "nac",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "willem-ii",
+    "full_name": "Willem II",
+    "city": "Tilburg",
+    "mascot": "Tricolores",
+    "abbreviations": [
+      "WIL",
+      "wil"
+    ],
+    "polymarket_names": [
+      "Willem II",
+      "Willem II Tilburg",
+      "Tilburgers"
+    ],
+    "kambi_names": [
+      "Willem II",
+      "Willem II Tilburg",
+      "Tilburgers"
+    ],
+    "polymarket_slug_abbr": "wil",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "benfica",
+    "full_name": "SL Benfica",
+    "city": "Lisbon",
+    "mascot": "Encarnados",
+    "abbreviations": [
+      "BEN",
+      "ben"
+    ],
+    "polymarket_names": [
+      "Benfica",
+      "SL Benfica",
+      "Sport Lisboa e Benfica",
+      "Glorioso",
+      "Encarnados"
+    ],
+    "kambi_names": [
+      "Benfica",
+      "SL Benfica",
+      "Sport Lisboa e Benfica",
+      "Glorioso",
+      "Encarnados"
+    ],
+    "polymarket_slug_abbr": "ben",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "fc-porto",
+    "full_name": "FC Porto",
+    "city": "Porto",
+    "mascot": "Dragoes",
+    "abbreviations": [
+      "FCP",
+      "fcp"
+    ],
+    "polymarket_names": [
+      "FC Porto",
+      "Porto",
+      "DragÃµes",
+      "Dragons",
+      "Portistas"
+    ],
+    "kambi_names": [
+      "FC Porto",
+      "Porto",
+      "DragÃµes",
+      "Dragons",
+      "Portistas"
+    ],
+    "polymarket_slug_abbr": "por",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "sporting-cp",
+    "full_name": "Sporting CP",
+    "city": "Lisbon",
+    "mascot": "Leoes",
+    "abbreviations": [
+      "SCP",
+      "scp"
+    ],
+    "polymarket_names": [
+      "Sporting CP",
+      "Sporting",
+      "Sporting Clube de Portugal",
+      "Sporting Lisboa",
+      "Sporting Lisbon"
+    ],
+    "kambi_names": [
+      "Sporting CP",
+      "Sporting",
+      "Sporting Clube de Portugal",
+      "Sporting Lisboa",
+      "Sporting Lisbon"
+    ],
+    "polymarket_slug_abbr": "scp",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "sc-braga",
+    "full_name": "SC Braga",
+    "city": "Braga",
+    "mascot": "Arsenalistas",
+    "abbreviations": [
+      "BRA",
+      "bra"
+    ],
+    "polymarket_names": [
+      "SC Braga",
+      "Braga",
+      "Sporting de Braga",
+      "Sporting Braga",
+      "S.C. Braga"
+    ],
+    "kambi_names": [
+      "SC Braga",
+      "Braga",
+      "Sporting de Braga",
+      "Sporting Braga",
+      "S.C. Braga"
+    ],
+    "polymarket_slug_abbr": "bra",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "vitoria-sc",
+    "full_name": "Vitoria SC",
+    "city": "Guimaraes",
+    "mascot": "Conquistadores",
+    "abbreviations": [
+      "VIT",
+      "vit"
+    ],
+    "polymarket_names": [
+      "VitÃ³ria SC",
+      "Vitoria SC",
+      "Vitoria de Guimaraes",
+      "VitÃ³ria de GuimarÃ£es"
+    ],
+    "kambi_names": [
+      "VitÃ³ria SC",
+      "Vitoria SC",
+      "Vitoria de Guimaraes",
+      "VitÃ³ria de GuimarÃ£es"
+    ],
+    "polymarket_slug_abbr": "vit",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "boavista",
+    "full_name": "Boavista FC",
+    "city": "Porto",
+    "mascot": "Axadrezados",
+    "abbreviations": [
+      "BOA",
+      "boa"
+    ],
+    "polymarket_names": [
+      "Boavista",
+      "Boavista FC",
+      "Axadrezados"
+    ],
+    "kambi_names": [
+      "Boavista",
+      "Boavista FC",
+      "Axadrezados"
+    ],
+    "polymarket_slug_abbr": "boa",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "famalicao",
+    "full_name": "FC Famalicao",
+    "city": "Famalicao",
+    "mascot": "Famalicenses",
+    "abbreviations": [
+      "FAM",
+      "fam"
+    ],
+    "polymarket_names": [
+      "FamalicÃ£o",
+      "Famalicao",
+      "FC FamalicÃ£o",
+      "FC Famalicao"
+    ],
+    "kambi_names": [
+      "FamalicÃ£o",
+      "Famalicao",
+      "FC FamalicÃ£o",
+      "FC Famalicao"
+    ],
+    "polymarket_slug_abbr": "fam",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "estoril",
+    "full_name": "GD Estoril Praia",
+    "city": "Estoril",
+    "mascot": "Canarinhos",
+    "abbreviations": [
+      "EST",
+      "est"
+    ],
+    "polymarket_names": [
+      "Estoril",
+      "Estoril Praia",
+      "GD Estoril Praia",
+      "Canarinhos"
+    ],
+    "kambi_names": [
+      "Estoril",
+      "Estoril Praia",
+      "GD Estoril Praia",
+      "Canarinhos"
+    ],
+    "polymarket_slug_abbr": "est",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "arouca",
+    "full_name": "FC Arouca",
+    "city": "Arouca",
+    "mascot": "Lobos",
+    "abbreviations": [
+      "ARO",
+      "aro"
+    ],
+    "polymarket_names": [
+      "Arouca",
+      "FC Arouca",
+      "Lobos"
+    ],
+    "kambi_names": [
+      "Arouca",
+      "FC Arouca",
+      "Lobos"
+    ],
+    "polymarket_slug_abbr": "aro",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "santa-clara",
+    "full_name": "CD Santa Clara",
+    "city": "Ponta Delgada",
+    "mascot": "Azoreanos",
+    "abbreviations": [
+      "STA",
+      "sta"
+    ],
+    "polymarket_names": [
+      "Santa Clara",
+      "CD Santa Clara",
+      "Azoreanos"
+    ],
+    "kambi_names": [
+      "Santa Clara",
+      "CD Santa Clara",
+      "Azoreanos"
+    ],
+    "polymarket_slug_abbr": "sta",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "farense",
+    "full_name": "SC Farense",
+    "city": "Faro",
+    "mascot": "Bicharocos",
+    "abbreviations": [
+      "FAR",
+      "far"
+    ],
+    "polymarket_names": [
+      "Farense",
+      "SC Farense",
+      "Farenses",
+      "Bicharocos"
+    ],
+    "kambi_names": [
+      "Farense",
+      "SC Farense",
+      "Farenses",
+      "Bicharocos"
+    ],
+    "polymarket_slug_abbr": "far",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "moreirense",
+    "full_name": "Moreirense FC",
+    "city": "Moreira de Conegos",
+    "mascot": "Conegos",
+    "abbreviations": [
+      "MOR",
+      "mor"
+    ],
+    "polymarket_names": [
+      "Moreirense",
+      "Moreirense FC",
+      "CÃ³negos",
+      "Conegos"
+    ],
+    "kambi_names": [
+      "Moreirense",
+      "Moreirense FC",
+      "CÃ³negos",
+      "Conegos"
+    ],
+    "polymarket_slug_abbr": "mor",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "casa-pia",
+    "full_name": "Casa Pia AC",
+    "city": "Lisbon",
+    "mascot": "Gansos",
+    "abbreviations": [
+      "CPA",
+      "cpa"
+    ],
+    "polymarket_names": [
+      "Casa Pia",
+      "Casa Pia AC",
+      "Gansos"
+    ],
+    "kambi_names": [
+      "Casa Pia",
+      "Casa Pia AC",
+      "Gansos"
+    ],
+    "polymarket_slug_abbr": "cpa",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "rio-ave",
+    "full_name": "Rio Ave FC",
+    "city": "Vila do Conde",
+    "mascot": "Vilacondenses",
+    "abbreviations": [
+      "RIO",
+      "rio"
+    ],
+    "polymarket_names": [
+      "Rio Ave",
+      "Rio Ave FC",
+      "Vilacondenses"
+    ],
+    "kambi_names": [
+      "Rio Ave",
+      "Rio Ave FC",
+      "Vilacondenses"
+    ],
+    "polymarket_slug_abbr": "rio",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "gil-vicente",
+    "full_name": "Gil Vicente FC",
+    "city": "Barcelos",
+    "mascot": "Galos",
+    "abbreviations": [
+      "GVI",
+      "gvi"
+    ],
+    "polymarket_names": [
+      "Gil Vicente",
+      "Gil Vicente FC",
+      "Galos"
+    ],
+    "kambi_names": [
+      "Gil Vicente",
+      "Gil Vicente FC",
+      "Galos"
+    ],
+    "polymarket_slug_abbr": "gvi",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "nacional",
+    "full_name": "CD Nacional",
+    "city": "Funchal",
+    "mascot": "Alvi-Negros",
+    "abbreviations": [
+      "NAC",
+      "nac"
+    ],
+    "polymarket_names": [
+      "Nacional",
+      "CD Nacional",
+      "Nacional da Madeira",
+      "Nacional Madeira"
+    ],
+    "kambi_names": [
+      "Nacional",
+      "CD Nacional",
+      "Nacional da Madeira",
+      "Nacional Madeira"
+    ],
+    "polymarket_slug_abbr": "nac",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "estrela-amadora",
+    "full_name": "CF Estrela da Amadora",
+    "city": "Amadora",
+    "mascot": "Tricolores",
+    "abbreviations": [
+      "ESC",
+      "esc"
+    ],
+    "polymarket_names": [
+      "Estrela Amadora",
+      "CF Estrela da Amadora",
+      "CF Estrela",
+      "Tricolores"
+    ],
+    "kambi_names": [
+      "Estrela Amadora",
+      "CF Estrela da Amadora",
+      "CF Estrela",
+      "Tricolores"
+    ],
+    "polymarket_slug_abbr": "esc",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "avs",
+    "full_name": "AVS Futebol SAD",
+    "city": "Vila das Aves",
+    "mascot": "Avenses",
+    "abbreviations": [
+      "AVS",
+      "avs"
+    ],
+    "polymarket_names": [
+      "AVS",
+      "AVS Futebol Sad"
+    ],
+    "kambi_names": [
+      "AVS",
+      "AVS Futebol Sad"
+    ],
+    "polymarket_slug_abbr": "avs",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "fc-copenhagen",
+    "full_name": "FC Copenhagen",
+    "city": "Copenhagen",
+    "mascot": "Loverne",
+    "abbreviations": [
+      "FCK",
+      "fck"
+    ],
+    "polymarket_names": [
+      "FC Copenhagen",
+      "FC KÃ¸benhavn",
+      "Copenhagen",
+      "KÃ¸benhavn",
+      "FCK",
+      "FC København",
+      "FC Kobenhavn",
+      "København"
+    ],
+    "kambi_names": [
+      "FC Copenhagen",
+      "FC KÃ¸benhavn",
+      "Copenhagen",
+      "KÃ¸benhavn",
+      "FCK",
+      "FC København",
+      "FC Kobenhavn",
+      "København"
+    ],
+    "polymarket_slug_abbr": "kob",
+    "league": "superliga"
+  },
+  {
+    "canonical": "fc-midtjylland",
+    "full_name": "FC Midtjylland",
+    "city": "Herning",
+    "mascot": "Ulvene",
+    "abbreviations": [
+      "FCM",
+      "fcm"
+    ],
+    "polymarket_names": [
+      "FC Midtjylland",
+      "Midtjylland",
+      "FC Mid",
+      "The Wolves DEN"
+    ],
+    "kambi_names": [
+      "FC Midtjylland",
+      "Midtjylland",
+      "FC Mid",
+      "The Wolves DEN"
+    ],
+    "polymarket_slug_abbr": "mid",
+    "league": "superliga"
+  },
+  {
+    "canonical": "brondby-if",
+    "full_name": "Brondby IF",
+    "city": "Brondby",
+    "mascot": "Blue-Yellows",
+    "abbreviations": [
+      "BIF",
+      "bif"
+    ],
+    "polymarket_names": [
+      "Brondby IF",
+      "BrÃ¸ndby IF",
+      "Brondby",
+      "BrÃ¸ndby"
+    ],
+    "kambi_names": [
+      "Brondby IF",
+      "BrÃ¸ndby IF",
+      "Brondby",
+      "BrÃ¸ndby"
+    ],
+    "polymarket_slug_abbr": "bif",
+    "league": "superliga"
+  },
+  {
+    "canonical": "agf-aarhus",
+    "full_name": "AGF Aarhus",
+    "city": "Aarhus",
+    "mascot": "De Hvide",
+    "abbreviations": [
+      "AGF",
+      "agf"
+    ],
+    "polymarket_names": [
+      "AGF Aarhus",
+      "AGF",
+      "Aarhus GF",
+      "Aarhus"
+    ],
+    "kambi_names": [
+      "AGF Aarhus",
+      "AGF",
+      "Aarhus GF",
+      "Aarhus"
+    ],
+    "polymarket_slug_abbr": "agf",
+    "league": "superliga"
+  },
+  {
+    "canonical": "ob-odense",
+    "full_name": "OB Odense",
+    "city": "Odense",
+    "mascot": "Striberne",
+    "abbreviations": [
+      "OB",
+      "ob"
+    ],
+    "polymarket_names": [
+      "OB Odense",
+      "OB",
+      "Odense BK",
+      "Odense"
+    ],
+    "kambi_names": [
+      "OB Odense",
+      "OB",
+      "Odense BK",
+      "Odense"
+    ],
+    "polymarket_slug_abbr": "ode",
+    "league": "superliga"
+  },
+  {
+    "canonical": "randers-fc",
+    "full_name": "Randers FC",
+    "city": "Randers",
+    "mascot": "Hestene",
+    "abbreviations": [
+      "RAN",
+      "ran"
+    ],
+    "polymarket_names": [
+      "Randers FC",
+      "Randers"
+    ],
+    "kambi_names": [
+      "Randers FC",
+      "Randers"
+    ],
+    "polymarket_slug_abbr": "ran",
+    "league": "superliga"
+  },
+  {
+    "canonical": "silkeborg-if",
+    "full_name": "Silkeborg IF",
+    "city": "Silkeborg",
+    "mascot": "De Rod-Hvide",
+    "abbreviations": [
+      "SIF",
+      "sif"
+    ],
+    "polymarket_names": [
+      "Silkeborg IF",
+      "Silkeborg"
+    ],
+    "kambi_names": [
+      "Silkeborg IF",
+      "Silkeborg"
+    ],
+    "polymarket_slug_abbr": "sif",
+    "league": "superliga"
+  },
+  {
+    "canonical": "viborg-ff",
+    "full_name": "Viborg FF",
+    "city": "Viborg",
+    "mascot": "De Gron-Hvide",
+    "abbreviations": [
+      "VFF",
+      "vff"
+    ],
+    "polymarket_names": [
+      "Viborg FF",
+      "Viborg"
+    ],
+    "kambi_names": [
+      "Viborg FF",
+      "Viborg"
+    ],
+    "polymarket_slug_abbr": "vff",
+    "league": "superliga"
+  },
+  {
+    "canonical": "nordsjaelland",
+    "full_name": "FC Nordsjaelland",
+    "city": "Farum",
+    "mascot": "Vildkatten",
+    "abbreviations": [
+      "FCN",
+      "fcn"
+    ],
+    "polymarket_names": [
+      "Nordsjaelland",
+      "FC NordsjÃ¦lland",
+      "FC Nordsjaelland",
+      "Farum",
+      "FC Nordsjælland",
+      "Nordsjælland"
+    ],
+    "kambi_names": [
+      "Nordsjaelland",
+      "FC NordsjÃ¦lland",
+      "FC Nordsjaelland",
+      "Farum",
+      "FC Nordsjælland",
+      "Nordsjælland"
+    ],
+    "polymarket_slug_abbr": "nor",
+    "league": "superliga"
+  },
+  {
+    "canonical": "vejle-bk",
+    "full_name": "Vejle Boldklub",
+    "city": "Vejle",
+    "mascot": "De Rod-Hvide",
+    "abbreviations": [
+      "VEJ",
+      "vej"
+    ],
+    "polymarket_names": [
+      "Vejle Boldklub",
+      "Vejle BK",
+      "Vejle"
+    ],
+    "kambi_names": [
+      "Vejle Boldklub",
+      "Vejle BK",
+      "Vejle"
+    ],
+    "polymarket_slug_abbr": "vbk",
+    "league": "superliga"
+  },
+  {
+    "canonical": "fc-fredericia",
+    "full_name": "FC Fredericia",
+    "city": "Fredericia",
+    "mascot": "Drengene",
+    "abbreviations": [
+      "FRE",
+      "fre"
+    ],
+    "polymarket_names": [
+      "FC Fredericia",
+      "Fredericia"
+    ],
+    "kambi_names": [
+      "FC Fredericia",
+      "Fredericia"
+    ],
+    "polymarket_slug_abbr": "fcf",
+    "league": "superliga"
+  },
+  {
+    "canonical": "sonderjyske",
+    "full_name": "SonderjyskE",
+    "city": "Haderslev",
+    "mascot": "De Bla",
+    "abbreviations": [
+      "SJE",
+      "sje"
+    ],
+    "polymarket_names": [
+      "SonderjyskE",
+      "SÃ¸nderjyskE",
+      "SÃ¸nderjyske",
+      "SÃ¸nderjyske Fodbold",
+      "Sønderjyske Fodbold",
+      "Sønderjyske",
+      "Sonderjyske"
+    ],
+    "kambi_names": [
+      "SonderjyskE",
+      "SÃ¸nderjyskE",
+      "SÃ¸nderjyske",
+      "Sønderjyske Fodbold",
+      "Sønderjyske",
+      "Sonderjyske"
+    ],
+    "polymarket_slug_abbr": "sjs",
+    "league": "superliga"
+  },
+  {
+    "canonical": "flamengo",
+    "full_name": "CR Flamengo",
+    "city": "Rio de Janeiro",
+    "mascot": "Mengao",
+    "abbreviations": [
+      "FLA",
+      "fla"
+    ],
+    "polymarket_names": [
+      "Flamengo",
+      "CR Flamengo",
+      "Clube de Regatas do Flamengo",
+      "MengÃ£o",
+      "Mengao"
+    ],
+    "kambi_names": [
+      "Flamengo",
+      "CR Flamengo",
+      "Clube de Regatas do Flamengo",
+      "MengÃ£o",
+      "Mengao"
+    ],
+    "polymarket_slug_abbr": "fla",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "palmeiras",
+    "full_name": "SE Palmeiras",
+    "city": "Sao Paulo",
+    "mascot": "Verdao",
+    "abbreviations": [
+      "PAL",
+      "pal"
+    ],
+    "polymarket_names": [
+      "Palmeiras",
+      "SE Palmeiras",
+      "Sociedade Esportiva Palmeiras",
+      "VerdÃ£o",
+      "Verdao"
+    ],
+    "kambi_names": [
+      "Palmeiras",
+      "SE Palmeiras",
+      "Sociedade Esportiva Palmeiras",
+      "VerdÃ£o",
+      "Verdao"
+    ],
+    "polymarket_slug_abbr": "pal",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "fluminense",
+    "full_name": "Fluminense FC",
+    "city": "Rio de Janeiro",
+    "mascot": "Tricolor",
+    "abbreviations": [
+      "FLU",
+      "flu"
+    ],
+    "polymarket_names": [
+      "Fluminense",
+      "Fluminense FC",
+      "Tricolor Carioca"
+    ],
+    "kambi_names": [
+      "Fluminense",
+      "Fluminense FC",
+      "Tricolor Carioca"
+    ],
+    "polymarket_slug_abbr": "flu",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "corinthians",
+    "full_name": "SC Corinthians",
+    "city": "Sao Paulo",
+    "mascot": "Timao",
+    "abbreviations": [
+      "COR",
+      "cor"
+    ],
+    "polymarket_names": [
+      "Corinthians",
+      "SC Corinthians",
+      "Sport Club Corinthians Paulista",
+      "TimÃ£o",
+      "Timao"
+    ],
+    "kambi_names": [
+      "Corinthians",
+      "SC Corinthians",
+      "Sport Club Corinthians Paulista",
+      "TimÃ£o",
+      "Timao"
+    ],
+    "polymarket_slug_abbr": "cor",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "sao-paulo",
+    "full_name": "Sao Paulo FC",
+    "city": "Sao Paulo",
+    "mascot": "Tricolor",
+    "abbreviations": [
+      "SAO",
+      "sao"
+    ],
+    "polymarket_names": [
+      "SÃ£o Paulo FC",
+      "Sao Paulo FC",
+      "SÃ£o Paulo",
+      "Sao Paulo",
+      "SPFC"
+    ],
+    "kambi_names": [
+      "SÃ£o Paulo FC",
+      "Sao Paulo FC",
+      "SÃ£o Paulo",
+      "Sao Paulo",
+      "SPFC"
+    ],
+    "polymarket_slug_abbr": "sao",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "atletico-mineiro",
+    "full_name": "Atletico Mineiro",
+    "city": "Belo Horizonte",
+    "mascot": "Galo",
+    "abbreviations": [
+      "CAM",
+      "cam"
+    ],
+    "polymarket_names": [
+      "Atletico Mineiro",
+      "AtlÃ©tico Mineiro",
+      "AtlÃ©tico MG",
+      "Atletico MG",
+      "Galo",
+      "CA Mineiro"
+    ],
+    "kambi_names": [
+      "Atletico Mineiro",
+      "AtlÃ©tico Mineiro",
+      "AtlÃ©tico MG",
+      "Atletico MG",
+      "Galo",
+      "CA Mineiro"
+    ],
+    "polymarket_slug_abbr": "cam",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "botafogo",
+    "full_name": "Botafogo FR",
+    "city": "Rio de Janeiro",
+    "mascot": "Estrela Solitaria",
+    "abbreviations": [
+      "BOT",
+      "bot"
+    ],
+    "polymarket_names": [
+      "Botafogo",
+      "Botafogo FR",
+      "Botafogo de Futebol e Regatas"
+    ],
+    "kambi_names": [
+      "Botafogo",
+      "Botafogo FR",
+      "Botafogo de Futebol e Regatas"
+    ],
+    "polymarket_slug_abbr": "bot",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "vasco-da-gama",
+    "full_name": "CR Vasco da Gama",
+    "city": "Rio de Janeiro",
+    "mascot": "Gigante",
+    "abbreviations": [
+      "VAS",
+      "vas"
+    ],
+    "polymarket_names": [
+      "Vasco da Gama",
+      "Vasco",
+      "CR Vasco da Gama"
+    ],
+    "kambi_names": [
+      "Vasco da Gama",
+      "Vasco",
+      "CR Vasco da Gama"
+    ],
+    "polymarket_slug_abbr": "vas",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "internacional",
+    "full_name": "SC Internacional",
+    "city": "Porto Alegre",
+    "mascot": "Colorado",
+    "abbreviations": [
+      "INT",
+      "int"
+    ],
+    "polymarket_names": [
+      "Internacional",
+      "SC Internacional",
+      "Sport Club Internacional",
+      "Inter Porto Alegre"
+    ],
+    "kambi_names": [
+      "Internacional",
+      "SC Internacional",
+      "Sport Club Internacional",
+      "Inter Porto Alegre"
+    ],
+    "polymarket_slug_abbr": "int",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "gremio",
+    "full_name": "Gremio FBPA",
+    "city": "Porto Alegre",
+    "mascot": "Imortal Tricolor",
+    "abbreviations": [
+      "GRE",
+      "gre"
+    ],
+    "polymarket_names": [
+      "GrÃªmio",
+      "Gremio",
+      "GrÃªmio FBPA",
+      "Gremio FBPA",
+      "Tricolor GaÃºcho"
+    ],
+    "kambi_names": [
+      "GrÃªmio",
+      "Gremio",
+      "GrÃªmio FBPA",
+      "Gremio FBPA",
+      "Tricolor GaÃºcho"
+    ],
+    "polymarket_slug_abbr": "gre",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "santos-fc",
+    "full_name": "Santos FC",
+    "city": "Santos",
+    "mascot": "Peixe",
+    "abbreviations": [
+      "SAN",
+      "san"
+    ],
+    "polymarket_names": [
+      "Santos FC",
+      "Santos",
+      "Peixe"
+    ],
+    "kambi_names": [
+      "Santos FC",
+      "Santos",
+      "Peixe"
+    ],
+    "polymarket_slug_abbr": "san",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "cruzeiro",
+    "full_name": "Cruzeiro EC",
+    "city": "Belo Horizonte",
+    "mascot": "Raposa",
+    "abbreviations": [
+      "CRU",
+      "cru"
+    ],
+    "polymarket_names": [
+      "Cruzeiro",
+      "Cruzeiro EC",
+      "Cruzeiro Esporte Clube",
+      "Raposa"
+    ],
+    "kambi_names": [
+      "Cruzeiro",
+      "Cruzeiro EC",
+      "Cruzeiro Esporte Clube",
+      "Raposa"
+    ],
+    "polymarket_slug_abbr": "cru",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "bahia",
+    "full_name": "EC Bahia",
+    "city": "Salvador",
+    "mascot": "Tricolor de Aco",
+    "abbreviations": [
+      "BAH",
+      "bah"
+    ],
+    "polymarket_names": [
+      "Bahia",
+      "EC Bahia",
+      "Esporte Clube Bahia",
+      "Bahia FC"
+    ],
+    "kambi_names": [
+      "Bahia",
+      "EC Bahia",
+      "Esporte Clube Bahia",
+      "Bahia FC"
+    ],
+    "polymarket_slug_abbr": "bah",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "fortaleza",
+    "full_name": "Fortaleza EC",
+    "city": "Fortaleza",
+    "mascot": "Leao do Pici",
+    "abbreviations": [
+      "FOR",
+      "for"
+    ],
+    "polymarket_names": [
+      "Fortaleza",
+      "Fortaleza EC",
+      "Esporte Clube Fortaleza",
+      "Fortaleza FC"
+    ],
+    "kambi_names": [
+      "Fortaleza",
+      "Fortaleza EC",
+      "Esporte Clube Fortaleza",
+      "Fortaleza FC"
+    ],
+    "polymarket_slug_abbr": "for",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "athletico-paranaense",
+    "full_name": "Athletico Paranaense",
+    "city": "Curitiba",
+    "mascot": "Furacao",
+    "abbreviations": [
+      "CAP",
+      "cap"
+    ],
+    "polymarket_names": [
+      "Athletico Paranaense",
+      "Athletico PR",
+      "Athletico-PR",
+      "Club Athletico Paranaense",
+      "FuracÃ£o",
+      "CA Paranaense"
+    ],
+    "kambi_names": [
+      "Athletico Paranaense",
+      "Athletico PR",
+      "Athletico-PR",
+      "Club Athletico Paranaense",
+      "FuracÃ£o",
+      "CA Paranaense"
+    ],
+    "polymarket_slug_abbr": "cap",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "bragantino",
+    "full_name": "Red Bull Bragantino",
+    "city": "Braganca Paulista",
+    "mascot": "Massa Bruta",
+    "abbreviations": [
+      "RBB",
+      "rbb"
+    ],
+    "polymarket_names": [
+      "Bragantino",
+      "Red Bull Bragantino",
+      "RB Bragantino",
+      "Massa Bruta"
+    ],
+    "kambi_names": [
+      "Bragantino",
+      "Red Bull Bragantino",
+      "RB Bragantino",
+      "Massa Bruta"
+    ],
+    "polymarket_slug_abbr": "bra",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "juventude",
+    "full_name": "EC Juventude",
+    "city": "Caxias do Sul",
+    "mascot": "Papo",
+    "abbreviations": [
+      "JUV",
+      "juv"
+    ],
+    "polymarket_names": [
+      "Juventude",
+      "EC Juventude",
+      "Papo"
+    ],
+    "kambi_names": [
+      "Juventude",
+      "EC Juventude",
+      "Papo"
+    ],
+    "polymarket_slug_abbr": "juv",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "vitoria-ba",
+    "full_name": "EC Vitoria",
+    "city": "Salvador",
+    "mascot": "Leao",
+    "abbreviations": [
+      "VIT",
+      "vit"
+    ],
+    "polymarket_names": [
+      "Vitoria",
+      "VitÃ³ria",
+      "EC VitÃ³ria",
+      "EC Vitoria"
+    ],
+    "kambi_names": [
+      "Vitoria",
+      "VitÃ³ria",
+      "EC VitÃ³ria",
+      "EC Vitoria"
+    ],
+    "polymarket_slug_abbr": "vit",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "criciuma",
+    "full_name": "Criciuma EC",
+    "city": "Criciuma",
+    "mascot": "Tigre",
+    "abbreviations": [
+      "CRI",
+      "cri"
+    ],
+    "polymarket_names": [
+      "Criciuma",
+      "CriciÃºma",
+      "CriciÃºma EC",
+      "Criciuma EC"
+    ],
+    "kambi_names": [
+      "Criciuma",
+      "CriciÃºma",
+      "CriciÃºma EC",
+      "Criciuma EC"
+    ],
+    "polymarket_slug_abbr": "cri",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "cuiaba",
+    "full_name": "Cuiaba EC",
+    "city": "Cuiaba",
+    "mascot": "Dourado",
+    "abbreviations": [
+      "CUI",
+      "cui"
+    ],
+    "polymarket_names": [
+      "Cuiaba",
+      "CuiabÃ¡",
+      "CuiabÃ¡ EC",
+      "Dourado"
+    ],
+    "kambi_names": [
+      "Cuiaba",
+      "CuiabÃ¡",
+      "CuiabÃ¡ EC",
+      "Dourado"
+    ],
+    "polymarket_slug_abbr": "cui",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "mirassol",
+    "full_name": "Mirassol FC",
+    "city": "Mirassol",
+    "mascot": "Leao",
+    "abbreviations": [
+      "MIR",
+      "mir"
+    ],
+    "polymarket_names": [
+      "Mirassol",
+      "Mirassol FC"
+    ],
+    "kambi_names": [
+      "Mirassol",
+      "Mirassol FC"
+    ],
+    "polymarket_slug_abbr": "mir",
+    "league": "brasileirao"
+  },
+  {
+    "canonical": "al-hilal",
+    "full_name": "Al-Hilal SFC",
+    "city": "Riyadh",
+    "mascot": "The Blue",
+    "abbreviations": [
+      "HIL",
+      "hil"
+    ],
+    "polymarket_names": [
+      "Al-Hilal",
+      "Al Hilal",
+      "Hilal",
+      "Al-Hilal SFC"
+    ],
+    "kambi_names": [
+      "Al-Hilal",
+      "Al Hilal",
+      "Hilal",
+      "Al-Hilal SFC"
+    ],
+    "polymarket_slug_abbr": "hil",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-nassr",
+    "full_name": "Al-Nassr FC",
+    "city": "Riyadh",
+    "mascot": "The Global",
+    "abbreviations": [
+      "NAS",
+      "nas"
+    ],
+    "polymarket_names": [
+      "Al-Nassr",
+      "Al Nassr",
+      "Nassr",
+      "Al-Nassr FC"
+    ],
+    "kambi_names": [
+      "Al-Nassr",
+      "Al Nassr",
+      "Nassr",
+      "Al-Nassr FC"
+    ],
+    "polymarket_slug_abbr": "nas",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-ittihad",
+    "full_name": "Al-Ittihad FC",
+    "city": "Jeddah",
+    "mascot": "The Tigers",
+    "abbreviations": [
+      "ITT",
+      "itt"
+    ],
+    "polymarket_names": [
+      "Al-Ittihad",
+      "Al Ittihad",
+      "Ittihad",
+      "Al Ittihad FC",
+      "Al-Ittihad Jeddah"
+    ],
+    "kambi_names": [
+      "Al-Ittihad",
+      "Al Ittihad",
+      "Ittihad",
+      "Al Ittihad FC",
+      "Al-Ittihad Jeddah"
+    ],
+    "polymarket_slug_abbr": "itt",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-ahli-saudi",
+    "full_name": "Al-Ahli Saudi FC",
+    "city": "Jeddah",
+    "mascot": "The Nobles",
+    "abbreviations": [
+      "AHL",
+      "ahl"
+    ],
+    "polymarket_names": [
+      "Al-Ahli",
+      "Al Ahli",
+      "Ahli",
+      "Al-Ahli Saudi"
+    ],
+    "kambi_names": [
+      "Al-Ahli",
+      "Al Ahli",
+      "Ahli",
+      "Al-Ahli Saudi"
+    ],
+    "polymarket_slug_abbr": "ahl",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-qadsiah",
+    "full_name": "Al-Qadsiah FC",
+    "city": "Al-Khobar",
+    "mascot": "The Yellow",
+    "abbreviations": [
+      "QAD",
+      "qad"
+    ],
+    "polymarket_names": [
+      "Al-Qadsiah",
+      "Al Qadsiah",
+      "Qadsiah FC",
+      "Al Qadsia",
+      "Al Qadisiya"
+    ],
+    "kambi_names": [
+      "Al-Qadsiah",
+      "Al Qadsiah",
+      "Qadsiah FC",
+      "Al Qadsia",
+      "Al Qadisiya"
+    ],
+    "polymarket_slug_abbr": "qad",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-shabab",
+    "full_name": "Al-Shabab FC",
+    "city": "Riyadh",
+    "mascot": "The White",
+    "abbreviations": [
+      "SHB",
+      "shb"
+    ],
+    "polymarket_names": [
+      "Al-Shabab",
+      "Al Shabab",
+      "Shabab FC",
+      "Al-Shabab Saudi"
+    ],
+    "kambi_names": [
+      "Al-Shabab",
+      "Al Shabab",
+      "Shabab FC",
+      "Al-Shabab Saudi"
+    ],
+    "polymarket_slug_abbr": "shb",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-feiha",
+    "full_name": "Al-Feiha FC",
+    "city": "Al Majmaah",
+    "mascot": "The Lions",
+    "abbreviations": [
+      "FEI",
+      "fei"
+    ],
+    "polymarket_names": [
+      "Al-Feiha",
+      "Al Feiha",
+      "Feiha FC"
+    ],
+    "kambi_names": [
+      "Al-Feiha",
+      "Al Feiha",
+      "Feiha FC"
+    ],
+    "polymarket_slug_abbr": "fei",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-taawoun",
+    "full_name": "Al-Taawoun FC",
+    "city": "Buraidah",
+    "mascot": "The Cooperators",
+    "abbreviations": [
+      "TAW",
+      "taw"
+    ],
+    "polymarket_names": [
+      "Al-Taawoun",
+      "Al Taawoun",
+      "Taawoun FC",
+      "Al-Taawon"
+    ],
+    "kambi_names": [
+      "Al-Taawoun",
+      "Al Taawoun",
+      "Taawoun FC",
+      "Al-Taawon"
+    ],
+    "polymarket_slug_abbr": "taw",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-khaleej",
+    "full_name": "Al-Khaleej FC",
+    "city": "Saihat",
+    "mascot": "The Gulf",
+    "abbreviations": [
+      "KHL",
+      "khl"
+    ],
+    "polymarket_names": [
+      "Al-Khaleej",
+      "Al Khaleej",
+      "Khaleej FC"
+    ],
+    "kambi_names": [
+      "Al-Khaleej",
+      "Al Khaleej",
+      "Khaleej FC"
+    ],
+    "polymarket_slug_abbr": "khl",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-raed",
+    "full_name": "Al-Raed FC",
+    "city": "Buraidah",
+    "mascot": "The Leader",
+    "abbreviations": [
+      "RAE",
+      "rae"
+    ],
+    "polymarket_names": [
+      "Al-Raed",
+      "Al Raed",
+      "Raed FC",
+      "Al-Raed FC"
+    ],
+    "kambi_names": [
+      "Al-Raed",
+      "Al Raed",
+      "Raed FC",
+      "Al-Raed FC"
+    ],
+    "polymarket_slug_abbr": "rae",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-fateh",
+    "full_name": "Al-Fateh SC",
+    "city": "Al-Hasa",
+    "mascot": "The Conqueror",
+    "abbreviations": [
+      "FAT",
+      "fat"
+    ],
+    "polymarket_names": [
+      "Al-Fateh",
+      "Al Fateh",
+      "Fateh FC",
+      "Al-Fateh Saudi"
+    ],
+    "kambi_names": [
+      "Al-Fateh",
+      "Al Fateh",
+      "Fateh FC",
+      "Al-Fateh Saudi"
+    ],
+    "polymarket_slug_abbr": "fat",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-wehda",
+    "full_name": "Al-Wehda FC",
+    "city": "Mecca",
+    "mascot": "Unity",
+    "abbreviations": [
+      "WEH",
+      "weh"
+    ],
+    "polymarket_names": [
+      "Al-Wehda",
+      "Al Wehda",
+      "Wehda FC",
+      "Al-Wehda Saudi"
+    ],
+    "kambi_names": [
+      "Al-Wehda",
+      "Al Wehda",
+      "Wehda FC",
+      "Al-Wehda Saudi"
+    ],
+    "polymarket_slug_abbr": "weh",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-hazem",
+    "full_name": "Al-Hazem FC",
+    "city": "Ar Rass",
+    "mascot": "The Resolute",
+    "abbreviations": [
+      "HAZ",
+      "haz"
+    ],
+    "polymarket_names": [
+      "Al-Hazem",
+      "Al Hazem",
+      "Hazem FC"
+    ],
+    "kambi_names": [
+      "Al-Hazem",
+      "Al Hazem",
+      "Hazem FC"
+    ],
+    "polymarket_slug_abbr": "haz",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "abha-club",
+    "full_name": "Abha Club",
+    "city": "Abha",
+    "mascot": "The Green",
+    "abbreviations": [
+      "ABH",
+      "abh"
+    ],
+    "polymarket_names": [
+      "Abha Club",
+      "Abha",
+      "Abha FC"
+    ],
+    "kambi_names": [
+      "Abha Club",
+      "Abha",
+      "Abha FC"
+    ],
+    "polymarket_slug_abbr": "abh",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "al-okhdood",
+    "full_name": "Al-Okhdood FC",
+    "city": "Najran",
+    "mascot": "The Southern",
+    "abbreviations": [
+      "OKH",
+      "okh"
+    ],
+    "polymarket_names": [
+      "Al-Okhdood",
+      "Al Okhdood",
+      "Okhdood FC"
+    ],
+    "kambi_names": [
+      "Al-Okhdood",
+      "Al Okhdood",
+      "Okhdood FC"
+    ],
+    "polymarket_slug_abbr": "okh",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "neom-sc",
+    "full_name": "NEOM SC",
+    "city": "NEOM",
+    "mascot": "NEOM",
+    "abbreviations": [
+      "NEO",
+      "neo"
+    ],
+    "polymarket_names": [
+      "Neom SC",
+      "NEOM",
+      "NEOM SC"
+    ],
+    "kambi_names": [
+      "Neom SC",
+      "NEOM",
+      "NEOM SC"
+    ],
+    "polymarket_slug_abbr": "neo",
+    "league": "saudi-pro-league"
+  },
+  {
+    "canonical": "jeonbuk-hyundai",
+    "full_name": "Jeonbuk Hyundai Motors FC",
+    "city": "Jeonju",
+    "mascot": "Green Warriors",
+    "abbreviations": [
+      "JBK",
+      "jbk"
+    ],
+    "polymarket_names": [
+      "Jeonbuk Hyundai Motors",
+      "Jeonbuk",
+      "Jeonbuk Hyundai",
+      "Jeonbuk Motors"
+    ],
+    "kambi_names": [
+      "Jeonbuk Hyundai Motors",
+      "Jeonbuk",
+      "Jeonbuk Hyundai",
+      "Jeonbuk Motors"
+    ],
+    "polymarket_slug_abbr": "jeo",
+    "league": "k-league"
+  },
+  {
+    "canonical": "ulsan-hyundai",
+    "full_name": "Ulsan HD FC",
+    "city": "Ulsan",
+    "mascot": "Tigers",
+    "abbreviations": [
+      "ULS",
+      "uls"
+    ],
+    "polymarket_names": [
+      "Ulsan Hyundai",
+      "Ulsan",
+      "Ulsan HD",
+      "Ulsan HD FC"
+    ],
+    "kambi_names": [
+      "Ulsan Hyundai",
+      "Ulsan",
+      "Ulsan HD",
+      "Ulsan HD FC"
+    ],
+    "polymarket_slug_abbr": "uls",
+    "league": "k-league"
+  },
+  {
+    "canonical": "fc-seoul",
+    "full_name": "FC Seoul",
+    "city": "Seoul",
+    "mascot": "Tigers",
+    "abbreviations": [
+      "FCS",
+      "fcs"
+    ],
+    "polymarket_names": [
+      "FC Seoul",
+      "Seoul",
+      "Seoul FC"
+    ],
+    "kambi_names": [
+      "FC Seoul",
+      "Seoul",
+      "Seoul FC"
+    ],
+    "polymarket_slug_abbr": "seo",
+    "league": "k-league"
+  },
+  {
+    "canonical": "jeju-united",
+    "full_name": "Jeju United FC",
+    "city": "Jeju",
+    "mascot": "Naranja",
+    "abbreviations": [
+      "JJU",
+      "jju"
+    ],
+    "polymarket_names": [
+      "Jeju United",
+      "Jeju",
+      "Jeju United FC"
+    ],
+    "kambi_names": [
+      "Jeju United",
+      "Jeju",
+      "Jeju United FC"
+    ],
+    "polymarket_slug_abbr": "jej",
+    "league": "k-league"
+  },
+  {
+    "canonical": "suwon-bluewings",
+    "full_name": "Suwon Samsung Bluewings",
+    "city": "Suwon",
+    "mascot": "Bluewings",
+    "abbreviations": [
+      "SWN",
+      "swn"
+    ],
+    "polymarket_names": [
+      "Suwon Samsung Bluewings",
+      "Suwon",
+      "Suwon Samsung",
+      "Bluewings"
+    ],
+    "kambi_names": [
+      "Suwon Samsung Bluewings",
+      "Suwon",
+      "Suwon Samsung",
+      "Bluewings"
+    ],
+    "polymarket_slug_abbr": "swn",
+    "league": "k-league"
+  },
+  {
+    "canonical": "pohang-steelers",
+    "full_name": "Pohang Steelers",
+    "city": "Pohang",
+    "mascot": "Steelers",
+    "abbreviations": [
+      "PHG",
+      "phg"
+    ],
+    "polymarket_names": [
+      "Pohang Steelers",
+      "Pohang",
+      "Steelers",
+      "Pohang Steel"
+    ],
+    "kambi_names": [
+      "Pohang Steelers",
+      "Pohang",
+      "Steelers",
+      "Pohang Steel"
+    ],
+    "polymarket_slug_abbr": "phg",
+    "league": "k-league"
+  },
+  {
+    "canonical": "incheon-united",
+    "full_name": "Incheon United FC",
+    "city": "Incheon",
+    "mascot": "United",
+    "abbreviations": [
+      "ICH",
+      "ich"
+    ],
+    "polymarket_names": [
+      "Incheon United",
+      "Incheon",
+      "Incheon United FC"
+    ],
+    "kambi_names": [
+      "Incheon United",
+      "Incheon",
+      "Incheon United FC"
+    ],
+    "polymarket_slug_abbr": "inc",
+    "league": "k-league"
+  },
+  {
+    "canonical": "daejeon-citizen",
+    "full_name": "Daejeon Hana Citizen FC",
+    "city": "Daejeon",
+    "mascot": "Citizen",
+    "abbreviations": [
+      "DJN",
+      "djn"
+    ],
+    "polymarket_names": [
+      "Daejeon Citizen",
+      "Daejeon",
+      "Daejeon FC",
+      "Daejeon Hana Citizen"
+    ],
+    "kambi_names": [
+      "Daejeon Citizen",
+      "Daejeon",
+      "Daejeon FC",
+      "Daejeon Hana Citizen"
+    ],
+    "polymarket_slug_abbr": "dae",
+    "league": "k-league"
+  },
+  {
+    "canonical": "gwangju-fc",
+    "full_name": "Gwangju FC",
+    "city": "Gwangju",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "GWJ",
+      "gwj"
+    ],
+    "polymarket_names": [
+      "Gwangju FC",
+      "Gwangju"
+    ],
+    "kambi_names": [
+      "Gwangju FC",
+      "Gwangju"
+    ],
+    "polymarket_slug_abbr": "gwa",
+    "league": "k-league"
+  },
+  {
+    "canonical": "daegu-fc",
+    "full_name": "Daegu FC",
+    "city": "Daegu",
+    "mascot": "Sky Blues",
+    "abbreviations": [
+      "DGU",
+      "dgu"
+    ],
+    "polymarket_names": [
+      "Daegu FC",
+      "Daegu"
+    ],
+    "kambi_names": [
+      "Daegu FC",
+      "Daegu"
+    ],
+    "polymarket_slug_abbr": "dgu",
+    "league": "k-league"
+  },
+  {
+    "canonical": "gangwon-fc",
+    "full_name": "Gangwon FC",
+    "city": "Chuncheon",
+    "mascot": "Wolves",
+    "abbreviations": [
+      "GGW",
+      "ggw"
+    ],
+    "polymarket_names": [
+      "Gangwon FC",
+      "Gangwon"
+    ],
+    "kambi_names": [
+      "Gangwon FC",
+      "Gangwon"
+    ],
+    "polymarket_slug_abbr": "ggw",
+    "league": "k-league"
+  },
+  {
+    "canonical": "gimcheon-sangmu",
+    "full_name": "Gimcheon Sangmu FC",
+    "city": "Gimcheon",
+    "mascot": "Military",
+    "abbreviations": [
+      "GCS",
+      "gcs"
+    ],
+    "polymarket_names": [
+      "Gimcheon Sangmu",
+      "Gimcheon Sangmu FC",
+      "Sangmu"
+    ],
+    "kambi_names": [
+      "Gimcheon Sangmu",
+      "Gimcheon Sangmu FC",
+      "Sangmu"
+    ],
+    "polymarket_slug_abbr": "san",
+    "league": "k-league"
+  },
+  {
+    "canonical": "suwon-fc",
+    "full_name": "Suwon FC",
+    "city": "Suwon",
+    "mascot": "City",
+    "abbreviations": [
+      "SFC",
+      "sfc"
+    ],
+    "polymarket_names": [
+      "Suwon FC",
+      "Suwon Football Club"
+    ],
+    "kambi_names": [
+      "Suwon FC",
+      "Suwon Football Club"
+    ],
+    "polymarket_slug_abbr": "swf",
+    "league": "k-league"
+  },
+  {
+    "canonical": "urawa-reds",
+    "full_name": "Urawa Red Diamonds",
+    "city": "Saitama",
+    "mascot": "Reds",
+    "abbreviations": [
+      "URW",
+      "urw"
+    ],
+    "polymarket_names": [
+      "Urawa Red Diamonds",
+      "Urawa Reds",
+      "Urawa"
+    ],
+    "kambi_names": [
+      "Urawa Red Diamonds",
+      "Urawa Reds",
+      "Urawa"
+    ],
+    "polymarket_slug_abbr": "urw",
+    "league": "j-league"
+  },
+  {
+    "canonical": "kashima-antlers",
+    "full_name": "Kashima Antlers",
+    "city": "Kashima",
+    "mascot": "Antlers",
+    "abbreviations": [
+      "KSM",
+      "ksm"
+    ],
+    "polymarket_names": [
+      "Kashima Antlers",
+      "Kashima",
+      "Antlers"
+    ],
+    "kambi_names": [
+      "Kashima Antlers",
+      "Kashima",
+      "Antlers"
+    ],
+    "polymarket_slug_abbr": "ksm",
+    "league": "j-league"
+  },
+  {
+    "canonical": "gamba-osaka",
+    "full_name": "Gamba Osaka",
+    "city": "Osaka",
+    "mascot": "Gamba",
+    "abbreviations": [
+      "GMB",
+      "gmb"
+    ],
+    "polymarket_names": [
+      "Gamba Osaka",
+      "Gamba",
+      "G-Osaka"
+    ],
+    "kambi_names": [
+      "Gamba Osaka",
+      "Gamba",
+      "G-Osaka"
+    ],
+    "polymarket_slug_abbr": "gmb",
+    "league": "j-league"
+  },
+  {
+    "canonical": "cerezo-osaka",
+    "full_name": "Cerezo Osaka",
+    "city": "Osaka",
+    "mascot": "Cerezo",
+    "abbreviations": [
+      "CRZ",
+      "crz"
+    ],
+    "polymarket_names": [
+      "Cerezo Osaka",
+      "Cerezo",
+      "C-Osaka"
+    ],
+    "kambi_names": [
+      "Cerezo Osaka",
+      "Cerezo",
+      "C-Osaka"
+    ],
+    "polymarket_slug_abbr": "crz",
+    "league": "j-league"
+  },
+  {
+    "canonical": "nagoya-grampus",
+    "full_name": "Nagoya Grampus",
+    "city": "Nagoya",
+    "mascot": "Grampus",
+    "abbreviations": [
+      "NGY",
+      "ngy"
+    ],
+    "polymarket_names": [
+      "Nagoya Grampus",
+      "Nagoya",
+      "Grampus"
+    ],
+    "kambi_names": [
+      "Nagoya Grampus",
+      "Nagoya",
+      "Grampus"
+    ],
+    "polymarket_slug_abbr": "ngy",
+    "league": "j-league"
+  },
+  {
+    "canonical": "vissel-kobe",
+    "full_name": "Vissel Kobe",
+    "city": "Kobe",
+    "mascot": "Vissel",
+    "abbreviations": [
+      "VIS",
+      "vis"
+    ],
+    "polymarket_names": [
+      "Vissel Kobe",
+      "Kobe",
+      "Vissel"
+    ],
+    "kambi_names": [
+      "Vissel Kobe",
+      "Kobe",
+      "Vissel"
+    ],
+    "polymarket_slug_abbr": "vis",
+    "league": "j-league"
+  },
+  {
+    "canonical": "kawasaki-frontale",
+    "full_name": "Kawasaki Frontale",
+    "city": "Kawasaki",
+    "mascot": "Frontale",
+    "abbreviations": [
+      "KWS",
+      "kws"
+    ],
+    "polymarket_names": [
+      "Kawasaki Frontale",
+      "Kawasaki",
+      "Frontale"
+    ],
+    "kambi_names": [
+      "Kawasaki Frontale",
+      "Kawasaki",
+      "Frontale"
+    ],
+    "polymarket_slug_abbr": "kws",
+    "league": "j-league"
+  },
+  {
+    "canonical": "yokohama-f-marinos",
+    "full_name": "Yokohama F. Marinos",
+    "city": "Yokohama",
+    "mascot": "Marinos",
+    "abbreviations": [
+      "YFM",
+      "yfm"
+    ],
+    "polymarket_names": [
+      "Yokohama F. Marinos",
+      "Yokohama Marinos",
+      "Marinos",
+      "F. Marinos"
+    ],
+    "kambi_names": [
+      "Yokohama F. Marinos",
+      "Yokohama Marinos",
+      "Marinos",
+      "F. Marinos"
+    ],
+    "polymarket_slug_abbr": "yfm",
+    "league": "j-league"
+  },
+  {
+    "canonical": "fc-tokyo",
+    "full_name": "FC Tokyo",
+    "city": "Tokyo",
+    "mascot": "Gas",
+    "abbreviations": [
+      "FCT",
+      "fct"
+    ],
+    "polymarket_names": [
+      "FC Tokyo",
+      "Tokyo",
+      "Tokyo FC"
+    ],
+    "kambi_names": [
+      "FC Tokyo",
+      "Tokyo",
+      "Tokyo FC"
+    ],
+    "polymarket_slug_abbr": "fct",
+    "league": "j-league"
+  },
+  {
+    "canonical": "sanfrecce-hiroshima",
+    "full_name": "Sanfrecce Hiroshima",
+    "city": "Hiroshima",
+    "mascot": "Sanfrecce",
+    "abbreviations": [
+      "SFH",
+      "sfh"
+    ],
+    "polymarket_names": [
+      "Sanfrecce Hiroshima",
+      "Hiroshima",
+      "Sanfrecce"
+    ],
+    "kambi_names": [
+      "Sanfrecce Hiroshima",
+      "Hiroshima",
+      "Sanfrecce"
+    ],
+    "polymarket_slug_abbr": "sfh",
+    "league": "j-league"
+  },
+  {
+    "canonical": "sagan-tosu",
+    "full_name": "Sagan Tosu",
+    "city": "Tosu",
+    "mascot": "Sagan",
+    "abbreviations": [
+      "SGN",
+      "sgn"
+    ],
+    "polymarket_names": [
+      "Sagan Tosu",
+      "Tosu",
+      "Sagan"
+    ],
+    "kambi_names": [
+      "Sagan Tosu",
+      "Tosu",
+      "Sagan"
+    ],
+    "polymarket_slug_abbr": "sgn",
+    "league": "j-league"
+  },
+  {
+    "canonical": "kashiwa-reysol",
+    "full_name": "Kashiwa Reysol",
+    "city": "Kashiwa",
+    "mascot": "Reysol",
+    "abbreviations": [
+      "KSW",
+      "ksw"
+    ],
+    "polymarket_names": [
+      "Kashiwa Reysol",
+      "Kashiwa",
+      "Reysol"
+    ],
+    "kambi_names": [
+      "Kashiwa Reysol",
+      "Kashiwa",
+      "Reysol"
+    ],
+    "polymarket_slug_abbr": "ksw",
+    "league": "j-league"
+  },
+  {
+    "canonical": "albirex-niigata",
+    "full_name": "Albirex Niigata",
+    "city": "Niigata",
+    "mascot": "Albirex",
+    "abbreviations": [
+      "ALB",
+      "alb"
+    ],
+    "polymarket_names": [
+      "Albirex Niigata",
+      "Niigata",
+      "Albirex"
+    ],
+    "kambi_names": [
+      "Albirex Niigata",
+      "Niigata",
+      "Albirex"
+    ],
+    "polymarket_slug_abbr": "alb",
+    "league": "j-league"
+  },
+  {
+    "canonical": "avispa-fukuoka",
+    "full_name": "Avispa Fukuoka",
+    "city": "Fukuoka",
+    "mascot": "Avispa",
+    "abbreviations": [
+      "FUK",
+      "fuk"
+    ],
+    "polymarket_names": [
+      "Avispa Fukuoka",
+      "Fukuoka",
+      "Avispa"
+    ],
+    "kambi_names": [
+      "Avispa Fukuoka",
+      "Fukuoka",
+      "Avispa"
+    ],
+    "polymarket_slug_abbr": "fuk",
+    "league": "j-league"
+  },
+  {
+    "canonical": "kyoto-sanga",
+    "full_name": "Kyoto Sanga FC",
+    "city": "Kyoto",
+    "mascot": "Sanga",
+    "abbreviations": [
+      "KYT",
+      "kyt"
+    ],
+    "polymarket_names": [
+      "Kyoto Sanga",
+      "Kyoto",
+      "Sanga",
+      "Kyoto Sanga FC"
+    ],
+    "kambi_names": [
+      "Kyoto Sanga",
+      "Kyoto",
+      "Sanga",
+      "Kyoto Sanga FC"
+    ],
+    "polymarket_slug_abbr": "kyt",
+    "league": "j-league"
+  },
+  {
+    "canonical": "tokyo-verdy",
+    "full_name": "Tokyo Verdy",
+    "city": "Tokyo",
+    "mascot": "Verdy",
+    "abbreviations": [
+      "TVD",
+      "tvd"
+    ],
+    "polymarket_names": [
+      "Tokyo Verdy",
+      "Verdy",
+      "Verdy Tokyo"
+    ],
+    "kambi_names": [
+      "Tokyo Verdy",
+      "Verdy",
+      "Verdy Tokyo"
+    ],
+    "polymarket_slug_abbr": "tvd",
+    "league": "j-league"
+  },
+  {
+    "canonical": "jubilo-iwata",
+    "full_name": "Jubilo Iwata",
+    "city": "Iwata",
+    "mascot": "Jubilo",
+    "abbreviations": [
+      "JBL",
+      "jbl"
+    ],
+    "polymarket_names": [
+      "Jubilo Iwata",
+      "Iwata",
+      "Jubilo"
+    ],
+    "kambi_names": [
+      "Jubilo Iwata",
+      "Iwata",
+      "Jubilo"
+    ],
+    "polymarket_slug_abbr": "jbl",
+    "league": "j-league"
+  },
+  {
+    "canonical": "shonan-bellmare",
+    "full_name": "Shonan Bellmare",
+    "city": "Hiratsuka",
+    "mascot": "Bellmare",
+    "abbreviations": [
+      "SHN",
+      "shn"
+    ],
+    "polymarket_names": [
+      "Shonan Bellmare",
+      "Shonan",
+      "Bellmare"
+    ],
+    "kambi_names": [
+      "Shonan Bellmare",
+      "Shonan",
+      "Bellmare"
+    ],
+    "polymarket_slug_abbr": "shn",
+    "league": "j-league"
+  },
+  {
+    "canonical": "consadole-sapporo",
+    "full_name": "Consadole Sapporo",
+    "city": "Sapporo",
+    "mascot": "Consadole",
+    "abbreviations": [
+      "SAP",
+      "sap"
+    ],
+    "polymarket_names": [
+      "Consadole Sapporo",
+      "Sapporo",
+      "Consadole",
+      "Hokkaido Consadole"
+    ],
+    "kambi_names": [
+      "Consadole Sapporo",
+      "Sapporo",
+      "Consadole",
+      "Hokkaido Consadole"
+    ],
+    "polymarket_slug_abbr": "sap",
+    "league": "j-league"
+  },
+  {
+    "canonical": "shimizu-s-pulse",
+    "full_name": "Shimizu S-Pulse",
+    "city": "Shizuoka",
+    "mascot": "S-Pulse",
+    "abbreviations": [
+      "SZM",
+      "szm"
+    ],
+    "polymarket_names": [
+      "Shimizu S-Pulse",
+      "Shimizu",
+      "S-Pulse"
+    ],
+    "kambi_names": [
+      "Shimizu S-Pulse",
+      "Shimizu",
+      "S-Pulse"
+    ],
+    "polymarket_slug_abbr": "szm",
+    "league": "j-league"
+  },
+  {
+    "canonical": "melbourne-city",
+    "full_name": "Melbourne City FC",
+    "city": "Melbourne",
+    "mascot": "City",
+    "abbreviations": [
+      "MCY",
+      "mcy"
+    ],
+    "polymarket_names": [
+      "Melbourne City",
+      "Melbourne City FC",
+      "City Melbourne"
+    ],
+    "kambi_names": [
+      "Melbourne City",
+      "Melbourne City FC",
+      "City Melbourne"
+    ],
+    "polymarket_slug_abbr": "mct",
+    "league": "a-league"
+  },
+  {
+    "canonical": "melbourne-victory",
+    "full_name": "Melbourne Victory FC",
+    "city": "Melbourne",
+    "mascot": "Victory",
+    "abbreviations": [
+      "MVF",
+      "mvf"
+    ],
+    "polymarket_names": [
+      "Melbourne Victory",
+      "Melbourne Victory FC",
+      "Victory"
+    ],
+    "kambi_names": [
+      "Melbourne Victory",
+      "Melbourne Victory FC",
+      "Victory"
+    ],
+    "polymarket_slug_abbr": "vic",
+    "league": "a-league"
+  },
+  {
+    "canonical": "sydney-fc",
+    "full_name": "Sydney FC",
+    "city": "Sydney",
+    "mascot": "Sky Blues",
+    "abbreviations": [
+      "SYD",
+      "syd"
+    ],
+    "polymarket_names": [
+      "Sydney FC",
+      "Sydney"
+    ],
+    "kambi_names": [
+      "Sydney FC",
+      "Sydney"
+    ],
+    "polymarket_slug_abbr": "syd",
+    "league": "a-league"
+  },
+  {
+    "canonical": "western-sydney-wanderers",
+    "full_name": "Western Sydney Wanderers",
+    "city": "Sydney",
+    "mascot": "Wanderers",
+    "abbreviations": [
+      "WSW",
+      "wsw"
+    ],
+    "polymarket_names": [
+      "Western Sydney Wanderers",
+      "Western Sydney",
+      "Wanderers",
+      "WSW"
+    ],
+    "kambi_names": [
+      "Western Sydney Wanderers",
+      "Western Sydney",
+      "Wanderers",
+      "WSW"
+    ],
+    "polymarket_slug_abbr": "wsw",
+    "league": "a-league"
+  },
+  {
+    "canonical": "brisbane-roar",
+    "full_name": "Brisbane Roar FC",
+    "city": "Brisbane",
+    "mascot": "Roar",
+    "abbreviations": [
+      "BRS",
+      "brs"
+    ],
+    "polymarket_names": [
+      "Brisbane Roar",
+      "Brisbane",
+      "Roar",
+      "Brisbane Roar FC"
+    ],
+    "kambi_names": [
+      "Brisbane Roar",
+      "Brisbane",
+      "Roar",
+      "Brisbane Roar FC"
+    ],
+    "polymarket_slug_abbr": "bri",
+    "league": "a-league"
+  },
+  {
+    "canonical": "adelaide-united",
+    "full_name": "Adelaide United FC",
+    "city": "Adelaide",
+    "mascot": "Reds",
+    "abbreviations": [
+      "ADE",
+      "ade"
+    ],
+    "polymarket_names": [
+      "Adelaide United",
+      "Adelaide",
+      "Adelaide United FC"
+    ],
+    "kambi_names": [
+      "Adelaide United",
+      "Adelaide",
+      "Adelaide United FC"
+    ],
+    "polymarket_slug_abbr": "ade",
+    "league": "a-league"
+  },
+  {
+    "canonical": "perth-glory",
+    "full_name": "Perth Glory FC",
+    "city": "Perth",
+    "mascot": "Glory",
+    "abbreviations": [
+      "PGL",
+      "pgl"
+    ],
+    "polymarket_names": [
+      "Perth Glory",
+      "Perth",
+      "Glory",
+      "Perth Glory FC"
+    ],
+    "kambi_names": [
+      "Perth Glory",
+      "Perth",
+      "Glory",
+      "Perth Glory FC"
+    ],
+    "polymarket_slug_abbr": "per",
+    "league": "a-league"
+  },
+  {
+    "canonical": "wellington-phoenix",
+    "full_name": "Wellington Phoenix FC",
+    "city": "Wellington",
+    "mascot": "Nix",
+    "abbreviations": [
+      "WEL",
+      "wel"
+    ],
+    "polymarket_names": [
+      "Wellington Phoenix",
+      "Wellington",
+      "Phoenix",
+      "Wellington Phoenix FC"
+    ],
+    "kambi_names": [
+      "Wellington Phoenix",
+      "Wellington",
+      "Phoenix",
+      "Wellington Phoenix FC"
+    ],
+    "polymarket_slug_abbr": "wel",
+    "league": "a-league"
+  },
+  {
+    "canonical": "central-coast-mariners",
+    "full_name": "Central Coast Mariners FC",
+    "city": "Gosford",
+    "mascot": "Mariners",
+    "abbreviations": [
+      "CCM",
+      "ccm"
+    ],
+    "polymarket_names": [
+      "Central Coast Mariners",
+      "Central Coast",
+      "Mariners"
+    ],
+    "kambi_names": [
+      "Central Coast Mariners",
+      "Central Coast",
+      "Mariners"
+    ],
+    "polymarket_slug_abbr": "ccm",
+    "league": "a-league"
+  },
+  {
+    "canonical": "newcastle-jets",
+    "full_name": "Newcastle Jets FC",
+    "city": "Newcastle",
+    "mascot": "Jets",
+    "abbreviations": [
+      "NCJ",
+      "ncj"
+    ],
+    "polymarket_names": [
+      "Newcastle Jets",
+      "Newcastle Jets FC",
+      "Jets",
+      "Newcastle AUS"
+    ],
+    "kambi_names": [
+      "Newcastle Jets",
+      "Newcastle Jets FC",
+      "Jets",
+      "Newcastle AUS"
+    ],
+    "polymarket_slug_abbr": "new",
+    "league": "a-league"
+  },
+  {
+    "canonical": "macarthur-fc",
+    "full_name": "Macarthur FC",
+    "city": "Campbelltown",
+    "mascot": "Bulls",
+    "abbreviations": [
+      "MAC",
+      "mac"
+    ],
+    "polymarket_names": [
+      "Macarthur FC",
+      "Macarthur",
+      "Bulls Macarthur"
+    ],
+    "kambi_names": [
+      "Macarthur FC",
+      "Macarthur",
+      "Bulls Macarthur"
+    ],
+    "polymarket_slug_abbr": "mac",
+    "league": "a-league"
+  },
+  {
+    "canonical": "western-united",
+    "full_name": "Western United FC",
+    "city": "Melbourne",
+    "mascot": "United",
+    "abbreviations": [
+      "WUF",
+      "wuf"
+    ],
+    "polymarket_names": [
+      "Western United",
+      "Western United FC",
+      "Western Utd"
+    ],
+    "kambi_names": [
+      "Western United",
+      "Western United FC",
+      "Western Utd"
+    ],
+    "polymarket_slug_abbr": "wud",
+    "league": "a-league"
+  },
+  {
+    "canonical": "auckland-fc",
+    "full_name": "Auckland FC",
+    "city": "Auckland",
+    "mascot": "AFC",
+    "abbreviations": [
+      "AKL",
+      "akl"
+    ],
+    "polymarket_names": [
+      "Auckland FC",
+      "Auckland"
+    ],
+    "kambi_names": [
+      "Auckland FC",
+      "Auckland"
+    ],
+    "polymarket_slug_abbr": "auc",
+    "league": "a-league"
+  },
+  {
+    "canonical": "rosenborg",
+    "full_name": "Rosenborg BK",
+    "city": "Trondheim",
+    "mascot": "Kongen",
+    "abbreviations": [
+      "RBK",
+      "rbk"
+    ],
+    "polymarket_names": [
+      "Rosenborg BK",
+      "Rosenborg",
+      "Trondheim Rosenborg"
+    ],
+    "kambi_names": [
+      "Rosenborg BK",
+      "Rosenborg",
+      "Trondheim Rosenborg"
+    ],
+    "polymarket_slug_abbr": "rbk",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "molde-fk",
+    "full_name": "Molde FK",
+    "city": "Molde",
+    "mascot": "Romsdal",
+    "abbreviations": [
+      "MFK",
+      "mfk"
+    ],
+    "polymarket_names": [
+      "Molde FK",
+      "Molde"
+    ],
+    "kambi_names": [
+      "Molde FK",
+      "Molde"
+    ],
+    "polymarket_slug_abbr": "mol",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "brann",
+    "full_name": "SK Brann",
+    "city": "Bergen",
+    "mascot": "Bergenserene",
+    "abbreviations": [
+      "SKB",
+      "skb"
+    ],
+    "polymarket_names": [
+      "Brann",
+      "SK Brann",
+      "Brann Bergen"
+    ],
+    "kambi_names": [
+      "Brann",
+      "SK Brann",
+      "Brann Bergen"
+    ],
+    "polymarket_slug_abbr": "bra",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "viking-fk",
+    "full_name": "Viking FK",
+    "city": "Stavanger",
+    "mascot": "Dark Blues",
+    "abbreviations": [
+      "VIK",
+      "vik"
+    ],
+    "polymarket_names": [
+      "Viking FK",
+      "Viking",
+      "Viking Stavanger"
+    ],
+    "kambi_names": [
+      "Viking FK",
+      "Viking",
+      "Viking Stavanger"
+    ],
+    "polymarket_slug_abbr": "vik",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "bodo-glimt",
+    "full_name": "FK Bodo/Glimt",
+    "city": "Bodo",
+    "mascot": "Glimt",
+    "abbreviations": [
+      "BDG",
+      "bdg"
+    ],
+    "polymarket_names": [
+      "FK Bodo/Glimt",
+      "FK BodÃ¸/Glimt",
+      "Bodo/Glimt",
+      "BodÃ¸/Glimt",
+      "Glimt"
+    ],
+    "kambi_names": [
+      "FK Bodo/Glimt",
+      "FK BodÃ¸/Glimt",
+      "Bodo/Glimt",
+      "BodÃ¸/Glimt",
+      "Glimt"
+    ],
+    "polymarket_slug_abbr": "bog",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "lillestrom",
+    "full_name": "Lillestrom SK",
+    "city": "Lillestrom",
+    "mascot": "Kanarifuglene",
+    "abbreviations": [
+      "LSK",
+      "lsk"
+    ],
+    "polymarket_names": [
+      "Lillestrom SK",
+      "Lillestrom",
+      "LillestrÃ¸m SK",
+      "LillestrÃ¸m"
+    ],
+    "kambi_names": [
+      "Lillestrom SK",
+      "Lillestrom",
+      "LillestrÃ¸m SK",
+      "LillestrÃ¸m"
+    ],
+    "polymarket_slug_abbr": "lil",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "valerenga",
+    "full_name": "Valerenga IF",
+    "city": "Oslo",
+    "mascot": "Bohemene",
+    "abbreviations": [
+      "VIF",
+      "vif"
+    ],
+    "polymarket_names": [
+      "Valerenga",
+      "VÃ¥lerenga",
+      "VÃ¥lerenga IF",
+      "Valerenga IF",
+      "VÃ¥lerenga Fotball"
+    ],
+    "kambi_names": [
+      "Valerenga",
+      "VÃ¥lerenga",
+      "VÃ¥lerenga IF",
+      "Valerenga IF"
+    ],
+    "polymarket_slug_abbr": "vif",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "odd",
+    "full_name": "Odds BK",
+    "city": "Skien",
+    "mascot": "Grenland",
+    "abbreviations": [
+      "ODD",
+      "odd"
+    ],
+    "polymarket_names": [
+      "Odd",
+      "Odds BK",
+      "Odd Grenland"
+    ],
+    "kambi_names": [
+      "Odd",
+      "Odds BK",
+      "Odd Grenland"
+    ],
+    "polymarket_slug_abbr": "odd",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "stromsgodset",
+    "full_name": "Stromsgodset IF",
+    "city": "Drammen",
+    "mascot": "Godansen",
+    "abbreviations": [
+      "SIF",
+      "sif"
+    ],
+    "polymarket_names": [
+      "Stromsgodset",
+      "StrÃ¸msgodset",
+      "StrÃ¸msgodset IF",
+      "Stromsgodset IF"
+    ],
+    "kambi_names": [
+      "Stromsgodset",
+      "StrÃ¸msgodset",
+      "StrÃ¸msgodset IF",
+      "Stromsgodset IF"
+    ],
+    "polymarket_slug_abbr": "sif",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "sarpsborg-08",
+    "full_name": "Sarpsborg 08 FF",
+    "city": "Sarpsborg",
+    "mascot": "Blaa",
+    "abbreviations": [
+      "SAR",
+      "sar"
+    ],
+    "polymarket_names": [
+      "Sarpsborg 08",
+      "Sarpsborg",
+      "Sarpsborg 08 FF"
+    ],
+    "kambi_names": [
+      "Sarpsborg 08",
+      "Sarpsborg",
+      "Sarpsborg 08 FF"
+    ],
+    "polymarket_slug_abbr": "sar",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "haugesund",
+    "full_name": "FK Haugesund",
+    "city": "Haugesund",
+    "mascot": "FKH",
+    "abbreviations": [
+      "FKH",
+      "fkh"
+    ],
+    "polymarket_names": [
+      "FK Haugesund",
+      "Haugesund"
+    ],
+    "kambi_names": [
+      "FK Haugesund",
+      "Haugesund"
+    ],
+    "polymarket_slug_abbr": "hau",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "tromso",
+    "full_name": "Tromso IL",
+    "city": "Tromso",
+    "mascot": "Gansen",
+    "abbreviations": [
+      "TIL",
+      "til"
+    ],
+    "polymarket_names": [
+      "Tromso",
+      "TromsÃ¸",
+      "TromsÃ¸ IL",
+      "Tromso IL"
+    ],
+    "kambi_names": [
+      "Tromso",
+      "TromsÃ¸",
+      "TromsÃ¸ IL",
+      "Tromso IL"
+    ],
+    "polymarket_slug_abbr": "tro",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "kristiansund",
+    "full_name": "Kristiansund BK",
+    "city": "Kristiansund",
+    "mascot": "Sunnmore",
+    "abbreviations": [
+      "KBK",
+      "kbk"
+    ],
+    "polymarket_names": [
+      "Kristiansund BK",
+      "Kristiansund"
+    ],
+    "kambi_names": [
+      "Kristiansund BK",
+      "Kristiansund"
+    ],
+    "polymarket_slug_abbr": "kbk",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "hamkam",
+    "full_name": "Hamarkameratene",
+    "city": "Hamar",
+    "mascot": "HamKam",
+    "abbreviations": [
+      "HMK",
+      "hmk"
+    ],
+    "polymarket_names": [
+      "Hamarkameratene",
+      "HamKam",
+      "Ham-Kam"
+    ],
+    "kambi_names": [
+      "Hamarkameratene",
+      "HamKam",
+      "Ham-Kam"
+    ],
+    "polymarket_slug_abbr": "ham",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "fredrikstad",
+    "full_name": "Fredrikstad FK",
+    "city": "Fredrikstad",
+    "mascot": "Plansen",
+    "abbreviations": [
+      "FFK",
+      "ffk"
+    ],
+    "polymarket_names": [
+      "Fredrikstad FK",
+      "Fredrikstad"
+    ],
+    "kambi_names": [
+      "Fredrikstad FK",
+      "Fredrikstad"
+    ],
+    "polymarket_slug_abbr": "ffk",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "sandefjord",
+    "full_name": "Sandefjord FK",
+    "city": "Sandefjord",
+    "mascot": "Gansen",
+    "abbreviations": [
+      "SFK",
+      "sfk"
+    ],
+    "polymarket_names": [
+      "Sandefjord FK",
+      "Sandefjord"
+    ],
+    "kambi_names": [
+      "Sandefjord FK",
+      "Sandefjord"
+    ],
+    "polymarket_slug_abbr": "sfk",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "ik-start",
+    "full_name": "IK Start",
+    "city": "Kristiansand",
+    "mascot": "Stansen",
+    "abbreviations": [
+      "IKS",
+      "iks"
+    ],
+    "polymarket_names": [
+      "IK Start",
+      "Start",
+      "IK Start Kristiansand"
+    ],
+    "kambi_names": [
+      "IK Start",
+      "Start",
+      "IK Start Kristiansand"
+    ],
+    "polymarket_slug_abbr": "ik",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "aalesund",
+    "full_name": "Aalesunds FK",
+    "city": "Aalesund",
+    "mascot": "Stormen",
+    "abbreviations": [
+      "AFK",
+      "afk"
+    ],
+    "polymarket_names": [
+      "Aalesunds FK",
+      "Aalesund"
+    ],
+    "kambi_names": [
+      "Aalesunds FK",
+      "Aalesund"
+    ],
+    "polymarket_slug_abbr": "aal",
+    "league": "eliteserien"
+  },
+  {
+    "canonical": "fcsb",
+    "full_name": "FCSB",
+    "city": "Bucharest",
+    "mascot": "Ros-albastrii",
+    "abbreviations": [
+      "FSB",
+      "fsb"
+    ],
+    "polymarket_names": [
+      "FCSB",
+      "FC Steaua Bucharest",
+      "Steaua Bucharest",
+      "Steaua"
+    ],
+    "kambi_names": [
+      "FCSB",
+      "FC Steaua Bucharest",
+      "Steaua Bucharest",
+      "Steaua"
+    ],
+    "polymarket_slug_abbr": "fsb",
+    "league": "superliga-ro"
+  },
+  {
+    "canonical": "cfr-cluj",
+    "full_name": "CFR Cluj",
+    "city": "Cluj-Napoca",
+    "mascot": "Feroviarii",
+    "abbreviations": [
+      "CFR",
+      "cfr"
+    ],
+    "polymarket_names": [
+      "CFR Cluj",
+      "CFR 1907 Cluj",
+      "Cluj"
+    ],
+    "kambi_names": [
+      "CFR Cluj",
+      "CFR 1907 Cluj",
+      "Cluj"
+    ],
+    "polymarket_slug_abbr": "cfr",
+    "league": "superliga-ro"
+  },
+  {
+    "canonical": "rapid-bucharest",
+    "full_name": "FC Rapid Bucuresti",
+    "city": "Bucharest",
+    "mascot": "Giulesteni",
+    "abbreviations": [
+      "RPB",
+      "rpb"
+    ],
+    "polymarket_names": [
+      "Rapid Bucharest",
+      "FC Rapid Bucuresti",
+      "Rapid BUC"
+    ],
+    "kambi_names": [
+      "Rapid Bucharest",
+      "FC Rapid Bucuresti",
+      "Rapid BUC"
+    ],
+    "polymarket_slug_abbr": "rpb",
+    "league": "superliga-ro"
+  },
+  {
+    "canonical": "universitatea-craiova",
+    "full_name": "Universitatea Craiova",
+    "city": "Craiova",
+    "mascot": "Olteni",
+    "abbreviations": [
+      "UCR",
+      "ucr"
+    ],
+    "polymarket_names": [
+      "Universitatea Craiova",
+      "U Craiova",
+      "Craiova"
+    ],
+    "kambi_names": [
+      "Universitatea Craiova",
+      "U Craiova",
+      "Craiova"
+    ],
+    "polymarket_slug_abbr": "ucr",
+    "league": "superliga-ro"
+  },
+  {
+    "canonical": "dinamo-bucharest",
+    "full_name": "Dinamo Bucharest",
+    "city": "Bucharest",
+    "mascot": "Cainii Rosii",
+    "abbreviations": [
+      "DIN",
+      "din"
+    ],
+    "polymarket_names": [
+      "Dinamo Bucharest",
+      "Dinamo Bucuresti",
+      "Dinamo"
+    ],
+    "kambi_names": [
+      "Dinamo Bucharest",
+      "Dinamo Bucuresti",
+      "Dinamo"
+    ],
+    "polymarket_slug_abbr": "din",
+    "league": "superliga-ro"
+  },
+  {
+    "canonical": "sepsi-osk",
+    "full_name": "Sepsi OSK",
+    "city": "Sfantu Gheorghe",
+    "mascot": "Szekelyudvarhelyiek",
+    "abbreviations": [
+      "SEP",
+      "sep"
+    ],
+    "polymarket_names": [
+      "Sepsi OSK",
+      "Sepsi"
+    ],
+    "kambi_names": [
+      "Sepsi OSK",
+      "Sepsi"
+    ],
+    "polymarket_slug_abbr": "sep",
+    "league": "superliga-ro"
+  },
+  {
+    "canonical": "universitatea-cluj",
+    "full_name": "Universitatea Cluj",
+    "city": "Cluj-Napoca",
+    "mascot": "Studentii",
+    "abbreviations": [
+      "UCJ",
+      "ucj"
+    ],
+    "polymarket_names": [
+      "Universitatea Cluj",
+      "U Cluj"
+    ],
+    "kambi_names": [
+      "Universitatea Cluj",
+      "U Cluj"
+    ],
+    "polymarket_slug_abbr": "ucj",
+    "league": "superliga-ro"
+  },
+  {
+    "canonical": "otelul-galati",
+    "full_name": "Otelul Galati",
+    "city": "Galati",
+    "mascot": "Metalurgistii",
+    "abbreviations": [
+      "OTL",
+      "otl"
+    ],
+    "polymarket_names": [
+      "Otelul Galati",
+      "Otelul"
+    ],
+    "kambi_names": [
+      "Otelul Galati",
+      "Otelul"
+    ],
+    "polymarket_slug_abbr": "otl",
+    "league": "superliga-ro"
+  },
+  {
+    "canonical": "atletico-nacional",
+    "full_name": "Atletico Nacional",
+    "city": "Medellin",
+    "mascot": "Verdolagas",
+    "abbreviations": [
+      "ANL",
+      "anl"
+    ],
+    "polymarket_names": [
+      "Atletico Nacional",
+      "AtlÃ©tico Nacional",
+      "Nacional COL",
+      "Los Verdolagas"
+    ],
+    "kambi_names": [
+      "Atletico Nacional",
+      "AtlÃ©tico Nacional",
+      "Nacional COL",
+      "Los Verdolagas"
+    ],
+    "polymarket_slug_abbr": "anl",
+    "league": "primera-a"
+  },
+  {
+    "canonical": "millonarios",
+    "full_name": "Millonarios FC",
+    "city": "Bogota",
+    "mascot": "Embajadores",
+    "abbreviations": [
+      "MIL",
+      "mil"
+    ],
+    "polymarket_names": [
+      "Millonarios",
+      "Millonarios FC",
+      "Embajadores",
+      "Millonarios Bogota"
+    ],
+    "kambi_names": [
+      "Millonarios",
+      "Millonarios FC",
+      "Embajadores",
+      "Millonarios Bogota"
+    ],
+    "polymarket_slug_abbr": "mil",
+    "league": "primera-a"
+  },
+  {
+    "canonical": "america-de-cali",
+    "full_name": "America de Cali",
+    "city": "Cali",
+    "mascot": "Diablos Rojos",
+    "abbreviations": [
+      "AME",
+      "ame"
+    ],
+    "polymarket_names": [
+      "America de Cali",
+      "AmÃ©rica de Cali",
+      "Diablos Rojos",
+      "America Cali"
+    ],
+    "kambi_names": [
+      "America de Cali",
+      "AmÃ©rica de Cali",
+      "Diablos Rojos",
+      "America Cali"
+    ],
+    "polymarket_slug_abbr": "ame",
+    "league": "primera-a"
+  },
+  {
+    "canonical": "junior-fc",
+    "full_name": "Junior FC",
+    "city": "Barranquilla",
+    "mascot": "Tiburones",
+    "abbreviations": [
+      "JUN",
+      "jun"
+    ],
+    "polymarket_names": [
+      "Junior FC",
+      "Atletico Junior",
+      "Junior de Barranquilla",
+      "Junior Barranquilla",
+      "Tiburones"
+    ],
+    "kambi_names": [
+      "Junior FC",
+      "Atletico Junior",
+      "Junior de Barranquilla",
+      "Junior Barranquilla",
+      "Tiburones"
+    ],
+    "polymarket_slug_abbr": "jun",
+    "league": "primera-a"
+  },
+  {
+    "canonical": "deportivo-cali",
+    "full_name": "Deportivo Cali",
+    "city": "Cali",
+    "mascot": "Azucareros",
+    "abbreviations": [
+      "DPC",
+      "dpc"
+    ],
+    "polymarket_names": [
+      "Deportivo Cali",
+      "Azucareros"
+    ],
+    "kambi_names": [
+      "Deportivo Cali",
+      "Azucareros"
+    ],
+    "polymarket_slug_abbr": "dpc",
+    "league": "primera-a"
+  },
+  {
+    "canonical": "once-caldas",
+    "full_name": "Once Caldas",
+    "city": "Manizales",
+    "mascot": "Blanco Blanco",
+    "abbreviations": [
+      "OCA",
+      "oca"
+    ],
+    "polymarket_names": [
+      "Once Caldas",
+      "Deportivo Once Caldas",
+      "Blanco Blanco"
+    ],
+    "kambi_names": [
+      "Once Caldas",
+      "Deportivo Once Caldas",
+      "Blanco Blanco"
+    ],
+    "polymarket_slug_abbr": "oca",
+    "league": "primera-a"
+  },
+  {
+    "canonical": "independiente-medellin",
+    "full_name": "Independiente Medellin",
+    "city": "Medellin",
+    "mascot": "Poderoso",
+    "abbreviations": [
+      "DIM",
+      "dim"
+    ],
+    "polymarket_names": [
+      "Independiente Medellin",
+      "Independiente MedellÃ­n",
+      "DIM"
+    ],
+    "kambi_names": [
+      "Independiente Medellin",
+      "Independiente MedellÃ­n",
+      "DIM"
+    ],
+    "polymarket_slug_abbr": "dim",
+    "league": "primera-a"
+  },
+  {
+    "canonical": "deportes-tolima",
+    "full_name": "Deportes Tolima",
+    "city": "Ibague",
+    "mascot": "Pijao",
+    "abbreviations": [
+      "TOL",
+      "tol"
+    ],
+    "polymarket_names": [
+      "Deportes Tolima",
+      "CD Tolima",
+      "Tolima"
+    ],
+    "kambi_names": [
+      "Deportes Tolima",
+      "CD Tolima",
+      "Tolima"
+    ],
+    "polymarket_slug_abbr": "tol",
+    "league": "primera-a"
+  },
+  {
+    "canonical": "colo-colo",
+    "full_name": "Colo-Colo",
+    "city": "Santiago",
+    "mascot": "Cacique",
+    "abbreviations": [
+      "CCO",
+      "cco"
+    ],
+    "polymarket_names": [
+      "Colo-Colo",
+      "Colo Colo",
+      "Cacique"
+    ],
+    "kambi_names": [
+      "Colo-Colo",
+      "Colo Colo",
+      "Cacique"
+    ],
+    "polymarket_slug_abbr": "cco",
+    "league": "primera-cl"
+  },
+  {
+    "canonical": "universidad-de-chile",
+    "full_name": "Universidad de Chile",
+    "city": "Santiago",
+    "mascot": "La U",
+    "abbreviations": [
+      "UCH",
+      "uch"
+    ],
+    "polymarket_names": [
+      "Universidad de Chile",
+      "La U",
+      "La U de Chile"
+    ],
+    "kambi_names": [
+      "Universidad de Chile",
+      "La U",
+      "La U de Chile"
+    ],
+    "polymarket_slug_abbr": "uch",
+    "league": "primera-cl"
+  },
+  {
+    "canonical": "universidad-catolica",
+    "full_name": "Universidad Catolica",
+    "city": "Santiago",
+    "mascot": "Cruzados",
+    "abbreviations": [
+      "UCA",
+      "uca"
+    ],
+    "polymarket_names": [
+      "Universidad Catolica",
+      "Universidad CatÃ³lica",
+      "Cruzados",
+      "UC Chile"
+    ],
+    "kambi_names": [
+      "Universidad Catolica",
+      "Universidad CatÃ³lica",
+      "Cruzados",
+      "UC Chile"
+    ],
+    "polymarket_slug_abbr": "uca",
+    "league": "primera-cl"
+  },
+  {
+    "canonical": "palestino",
+    "full_name": "Club Deportivo Palestino",
+    "city": "Santiago",
+    "mascot": "Arabes",
+    "abbreviations": [
+      "PAL",
+      "pal"
+    ],
+    "polymarket_names": [
+      "Palestino",
+      "Club Deportivo Palestino",
+      "Arabes"
+    ],
+    "kambi_names": [
+      "Palestino",
+      "Club Deportivo Palestino",
+      "Arabes"
+    ],
+    "polymarket_slug_abbr": "pal",
+    "league": "primera-cl"
+  },
+  {
+    "canonical": "huachipato",
+    "full_name": "Club Deportivo Huachipato",
+    "city": "Talcahuano",
+    "mascot": "Acereros",
+    "abbreviations": [
+      "HUA",
+      "hua"
+    ],
+    "polymarket_names": [
+      "Huachipato",
+      "Club Deportivo Huachipato",
+      "Acereros"
+    ],
+    "kambi_names": [
+      "Huachipato",
+      "Club Deportivo Huachipato",
+      "Acereros"
+    ],
+    "polymarket_slug_abbr": "hua",
+    "league": "primera-cl"
+  },
+  {
+    "canonical": "cobresal",
+    "full_name": "Cobresal",
+    "city": "El Salvador",
+    "mascot": "Mineros",
+    "abbreviations": [
+      "COB",
+      "cob"
+    ],
+    "polymarket_names": [
+      "Cobresal",
+      "Club Deportivo Cobresal",
+      "Mineros"
+    ],
+    "kambi_names": [
+      "Cobresal",
+      "Club Deportivo Cobresal",
+      "Mineros"
+    ],
+    "polymarket_slug_abbr": "cob",
+    "league": "primera-cl"
+  },
+  {
+    "canonical": "everton-vina",
+    "full_name": "Everton de Vina del Mar",
+    "city": "Vina del Mar",
+    "mascot": "Ruleteros",
+    "abbreviations": [
+      "EVN",
+      "evn"
+    ],
+    "polymarket_names": [
+      "Everton de Vina del Mar",
+      "Everton de ViÃ±a del Mar",
+      "Everton (Chile)"
+    ],
+    "kambi_names": [
+      "Everton de Vina del Mar",
+      "Everton de ViÃ±a del Mar",
+      "Everton (Chile)"
+    ],
+    "polymarket_slug_abbr": "evn",
+    "league": "primera-cl"
+  },
+  {
+    "canonical": "nublense",
+    "full_name": "Nublense",
+    "city": "Chillan",
+    "mascot": "Diablos Rojos",
+    "abbreviations": [
+      "NUB",
+      "nub"
+    ],
+    "polymarket_names": [
+      "Nublense",
+      "Ã‘ublense"
+    ],
+    "kambi_names": [
+      "Nublense",
+      "Ã‘ublense"
+    ],
+    "polymarket_slug_abbr": "nub",
+    "league": "primera-cl"
+  },
+  {
+    "canonical": "slavia-prague",
+    "full_name": "SK Slavia Prague",
+    "city": "Prague",
+    "mascot": "Sewings",
+    "abbreviations": [
+      "SLA",
+      "sla"
+    ],
+    "polymarket_names": [
+      "Slavia Prague",
+      "SK Slavia Prague",
+      "SK Slavia Praha",
+      "Slavia Praha",
+      "Slavia"
+    ],
+    "kambi_names": [
+      "Slavia Prague",
+      "SK Slavia Prague",
+      "SK Slavia Praha",
+      "Slavia Praha",
+      "Slavia"
+    ],
+    "polymarket_slug_abbr": "sla",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "sparta-prague",
+    "full_name": "AC Sparta Prague",
+    "city": "Prague",
+    "mascot": "Letensti",
+    "abbreviations": [
+      "SPP",
+      "spp"
+    ],
+    "polymarket_names": [
+      "Sparta Prague",
+      "AC Sparta Prague",
+      "AC Sparta Praha",
+      "Sparta Praha",
+      "Sparta"
+    ],
+    "kambi_names": [
+      "Sparta Prague",
+      "AC Sparta Prague",
+      "AC Sparta Praha",
+      "Sparta Praha",
+      "Sparta"
+    ],
+    "polymarket_slug_abbr": "spp",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "viktoria-plzen",
+    "full_name": "FC Viktoria Plzen",
+    "city": "Plzen",
+    "mascot": "Viktorka",
+    "abbreviations": [
+      "VPL",
+      "vpl"
+    ],
+    "polymarket_names": [
+      "Viktoria Plzen",
+      "FC Viktoria PlzeÅˆ",
+      "FC Viktoria Plzen",
+      "Plzen",
+      "PlzeÅˆ",
+      "Pilsen"
+    ],
+    "kambi_names": [
+      "Viktoria Plzen",
+      "FC Viktoria PlzeÅˆ",
+      "FC Viktoria Plzen",
+      "Plzen",
+      "PlzeÅˆ",
+      "Pilsen"
+    ],
+    "polymarket_slug_abbr": "vpl",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "banik-ostrava",
+    "full_name": "FC Banik Ostrava",
+    "city": "Ostrava",
+    "mascot": "Slezane",
+    "abbreviations": [
+      "BOS",
+      "bos"
+    ],
+    "polymarket_names": [
+      "Banik Ostrava",
+      "BanÃ­k Ostrava",
+      "FC Banik Ostrava",
+      "FC BanÃ­k Ostrava"
+    ],
+    "kambi_names": [
+      "Banik Ostrava",
+      "BanÃ­k Ostrava",
+      "FC Banik Ostrava",
+      "FC BanÃ­k Ostrava"
+    ],
+    "polymarket_slug_abbr": "bos",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "bohemians-1905",
+    "full_name": "Bohemians 1905",
+    "city": "Prague",
+    "mascot": "Klokanove",
+    "abbreviations": [
+      "BOH",
+      "boh"
+    ],
+    "polymarket_names": [
+      "Bohemians 1905",
+      "Bohemians Praha"
+    ],
+    "kambi_names": [
+      "Bohemians 1905",
+      "Bohemians Praha"
+    ],
+    "polymarket_slug_abbr": "boh",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "jablonec",
+    "full_name": "FK Jablonec",
+    "city": "Jablonec",
+    "mascot": "Zeleni",
+    "abbreviations": [
+      "JAB",
+      "jab"
+    ],
+    "polymarket_names": [
+      "FK Jablonec",
+      "Jablonec"
+    ],
+    "kambi_names": [
+      "FK Jablonec",
+      "Jablonec"
+    ],
+    "polymarket_slug_abbr": "jab",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "mlada-boleslav",
+    "full_name": "FK Mlada Boleslav",
+    "city": "Mlada Boleslav",
+    "mascot": "Stredocesi",
+    "abbreviations": [
+      "MLB",
+      "mlb"
+    ],
+    "polymarket_names": [
+      "Mlada Boleslav",
+      "MladÃ¡ Boleslav",
+      "FK Mlada Boleslav"
+    ],
+    "kambi_names": [
+      "Mlada Boleslav",
+      "MladÃ¡ Boleslav",
+      "FK Mlada Boleslav"
+    ],
+    "polymarket_slug_abbr": "mlb",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "slovacko",
+    "full_name": "1. FC Slovacko",
+    "city": "Uherske Hradiste",
+    "mascot": "Moravane",
+    "abbreviations": [
+      "SLO",
+      "slo"
+    ],
+    "polymarket_names": [
+      "Slovacko",
+      "SlovÃ¡cko",
+      "1. FC Slovacko"
+    ],
+    "kambi_names": [
+      "Slovacko",
+      "SlovÃ¡cko",
+      "1. FC Slovacko"
+    ],
+    "polymarket_slug_abbr": "slo",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "sigma-olomouc",
+    "full_name": "SK Sigma Olomouc",
+    "city": "Olomouc",
+    "mascot": "Hanacka Slavia",
+    "abbreviations": [
+      "OLO",
+      "olo"
+    ],
+    "polymarket_names": [
+      "Sigma Olomouc",
+      "SK Sigma Olomouc",
+      "Olomouc"
+    ],
+    "kambi_names": [
+      "Sigma Olomouc",
+      "SK Sigma Olomouc",
+      "Olomouc"
+    ],
+    "polymarket_slug_abbr": "olo",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "slovan-liberec",
+    "full_name": "FC Slovan Liberec",
+    "city": "Liberec",
+    "mascot": "Modrobili",
+    "abbreviations": [
+      "SLI",
+      "sli"
+    ],
+    "polymarket_names": [
+      "Slovan Liberec",
+      "FC Slovan Liberec",
+      "Liberec"
+    ],
+    "kambi_names": [
+      "Slovan Liberec",
+      "FC Slovan Liberec",
+      "Liberec"
+    ],
+    "polymarket_slug_abbr": "sli",
+    "league": "fortuna-liga"
+  },
+  {
+    "canonical": "shanghai-shenhua",
+    "full_name": "Shanghai Shenhua",
+    "city": "Shanghai",
+    "mascot": "Shenhua",
+    "abbreviations": [
+      "SHS",
+      "shs"
+    ],
+    "polymarket_names": [
+      "Shanghai Shenhua",
+      "Shanghai",
+      "Shenhua",
+      "Shanghai FC"
+    ],
+    "kambi_names": [
+      "Shanghai Shenhua",
+      "Shanghai",
+      "Shenhua",
+      "Shanghai FC"
+    ],
+    "polymarket_slug_abbr": "shs",
+    "league": "chinese-super-league"
+  },
+  {
+    "canonical": "guangzhou-fc",
+    "full_name": "Guangzhou FC",
+    "city": "Guangzhou",
+    "mascot": "Evergrande",
+    "abbreviations": [
+      "GZH",
+      "gzh"
+    ],
+    "polymarket_names": [
+      "Guangzhou FC",
+      "Guangzhou",
+      "Guangzhou Evergrande"
+    ],
+    "kambi_names": [
+      "Guangzhou FC",
+      "Guangzhou",
+      "Guangzhou Evergrande"
+    ],
+    "polymarket_slug_abbr": "gzh",
+    "league": "chinese-super-league"
+  },
+  {
+    "canonical": "beijing-guoan",
+    "full_name": "Beijing Guoan",
+    "city": "Beijing",
+    "mascot": "Guoan",
+    "abbreviations": [
+      "BJG",
+      "bjg"
+    ],
+    "polymarket_names": [
+      "Beijing Guoan",
+      "Beijing FC",
+      "Guoan"
+    ],
+    "kambi_names": [
+      "Beijing Guoan",
+      "Beijing FC",
+      "Guoan"
+    ],
+    "polymarket_slug_abbr": "bjg",
+    "league": "chinese-super-league"
+  },
+  {
+    "canonical": "shandong-taishan",
+    "full_name": "Shandong Taishan FC",
+    "city": "Jinan",
+    "mascot": "Taishan",
+    "abbreviations": [
+      "SDT",
+      "sdt"
+    ],
+    "polymarket_names": [
+      "Shandong Taishan",
+      "Shandong",
+      "Taishan"
+    ],
+    "kambi_names": [
+      "Shandong Taishan",
+      "Shandong",
+      "Taishan"
+    ],
+    "polymarket_slug_abbr": "sdt",
+    "league": "chinese-super-league"
+  },
+  {
+    "canonical": "chengdu-rongcheng",
+    "full_name": "Chengdu Rongcheng FC",
+    "city": "Chengdu",
+    "mascot": "Rongcheng",
+    "abbreviations": [
+      "CDR",
+      "cdr"
+    ],
+    "polymarket_names": [
+      "Chengdu Rongcheng",
+      "Chengdu"
+    ],
+    "kambi_names": [
+      "Chengdu Rongcheng",
+      "Chengdu"
+    ],
+    "polymarket_slug_abbr": "cdr",
+    "league": "chinese-super-league"
+  },
+  {
+    "canonical": "henan-songshan",
+    "full_name": "Henan Songshan Longmen FC",
+    "city": "Zhengzhou",
+    "mascot": "Longmen",
+    "abbreviations": [
+      "HNS",
+      "hns"
+    ],
+    "polymarket_names": [
+      "Henan Songshan",
+      "Henan",
+      "Songshan Longmen"
+    ],
+    "kambi_names": [
+      "Henan Songshan",
+      "Henan",
+      "Songshan Longmen"
+    ],
+    "polymarket_slug_abbr": "hns",
+    "league": "chinese-super-league"
+  },
+  {
+    "canonical": "wydad-casablanca",
+    "full_name": "Wydad AC",
+    "city": "Casablanca",
+    "mascot": "Rouge",
+    "abbreviations": [
+      "WAC",
+      "wac"
+    ],
+    "polymarket_names": [
+      "Wydad Casablanca",
+      "Wydad AC",
+      "Wydad",
+      "Wydad Athletic Club"
+    ],
+    "kambi_names": [
+      "Wydad Casablanca",
+      "Wydad AC",
+      "Wydad",
+      "Wydad Athletic Club"
+    ],
+    "polymarket_slug_abbr": "wac",
+    "league": "botola-pro"
+  },
+  {
+    "canonical": "raja-casablanca",
+    "full_name": "Raja Club Athletic",
+    "city": "Casablanca",
+    "mascot": "Vert",
+    "abbreviations": [
+      "RCA",
+      "rca"
+    ],
+    "polymarket_names": [
+      "Raja Casablanca",
+      "Raja Club Athletic",
+      "Raja",
+      "Raja CA"
+    ],
+    "kambi_names": [
+      "Raja Casablanca",
+      "Raja Club Athletic",
+      "Raja",
+      "Raja CA"
+    ],
+    "polymarket_slug_abbr": "rca",
+    "league": "botola-pro"
+  },
+  {
+    "canonical": "rs-berkane",
+    "full_name": "RS Berkane",
+    "city": "Berkane",
+    "mascot": "Les Orange",
+    "abbreviations": [
+      "RSB",
+      "rsb"
+    ],
+    "polymarket_names": [
+      "RS Berkane",
+      "Berkane"
+    ],
+    "kambi_names": [
+      "RS Berkane",
+      "Berkane"
+    ],
+    "polymarket_slug_abbr": "rsb",
+    "league": "botola-pro"
+  },
+  {
+    "canonical": "far-rabat",
+    "full_name": "FAR Rabat",
+    "city": "Rabat",
+    "mascot": "Militaires",
+    "abbreviations": [
+      "FAR",
+      "far"
+    ],
+    "polymarket_names": [
+      "FAR Rabat",
+      "AS FAR",
+      "Forces ArmÃ©es Royales"
+    ],
+    "kambi_names": [
+      "FAR Rabat",
+      "AS FAR",
+      "Forces ArmÃ©es Royales"
+    ],
+    "polymarket_slug_abbr": "far",
+    "league": "botola-pro"
+  },
+  {
+    "canonical": "hassania-agadir",
+    "full_name": "Hassania Agadir",
+    "city": "Agadir",
+    "mascot": "HUSA",
+    "abbreviations": [
+      "HUS",
+      "hus"
+    ],
+    "polymarket_names": [
+      "Hassania Agadir",
+      "HUSA"
+    ],
+    "kambi_names": [
+      "Hassania Agadir",
+      "HUSA"
+    ],
+    "polymarket_slug_abbr": "hus",
+    "league": "botola-pro"
+  },
+  {
+    "canonical": "burnley",
+    "full_name": "Burnley",
+    "city": "Burnley",
+    "mascot": "Clarets",
+    "abbreviations": [
+      "BUR"
+    ],
+    "polymarket_names": [
+      "Burnley",
+      "Burnley FC"
+    ],
+    "kambi_names": [
+      "Burnley",
+      "Burnley FC"
+    ],
+    "polymarket_slug_abbr": "bur",
+    "league": "efl-championship"
+  },
+  {
+    "canonical": "leeds-united",
+    "full_name": "Leeds United",
+    "city": "Leeds",
+    "mascot": "Whites",
+    "abbreviations": [
+      "LEE"
+    ],
+    "polymarket_names": [
+      "Leeds United",
+      "Leeds United FC",
+      "Leeds"
+    ],
+    "kambi_names": [
+      "Leeds United",
+      "Leeds",
+      "Leeds United FC"
+    ],
+    "polymarket_slug_abbr": "lee",
+    "league": "efl-championship"
+  },
+  {
+    "canonical": "sunderland",
+    "full_name": "Sunderland",
+    "city": "Sunderland",
+    "mascot": "Black Cats",
+    "abbreviations": [
+      "SUN"
+    ],
+    "polymarket_names": [
+      "Sunderland",
+      "Sunderland AFC"
+    ],
+    "kambi_names": [
+      "Sunderland",
+      "Sunderland AFC"
+    ],
+    "polymarket_slug_abbr": "sun",
+    "league": "efl-championship"
+  },
+  {
+    "canonical": "elche",
+    "full_name": "Elche",
+    "city": "Elche",
+    "mascot": "Franjiverdes",
+    "abbreviations": [
+      "ELC"
+    ],
+    "polymarket_names": [
+      "Elche",
+      "Elche CF"
+    ],
+    "kambi_names": [
+      "Elche",
+      "Elche CF"
+    ],
+    "polymarket_slug_abbr": "elc",
+    "league": "la-liga-2"
+  },
+  {
+    "canonical": "levante",
+    "full_name": "Levante",
+    "city": "Valencia",
+    "mascot": "Granotas",
+    "abbreviations": [
+      "LEV"
+    ],
+    "polymarket_names": [
+      "Levante",
+      "Levante UD"
+    ],
+    "kambi_names": [
+      "Levante",
+      "Levante UD"
+    ],
+    "polymarket_slug_abbr": "lev",
+    "league": "la-liga-2"
+  },
+  {
+    "canonical": "real-oviedo",
+    "full_name": "Real Oviedo",
+    "city": "Oviedo",
+    "mascot": "Carbayones",
+    "abbreviations": [
+      "OVI"
+    ],
+    "polymarket_names": [
+      "Real Oviedo"
+    ],
+    "kambi_names": [
+      "Real Oviedo"
+    ],
+    "polymarket_slug_abbr": "ovi",
+    "league": "la-liga-2"
+  },
+  {
+    "canonical": "deportivo-alaves",
+    "full_name": "Deportivo Alaves",
+    "city": "Vitoria-Gasteiz",
+    "mascot": "Babazorros",
+    "abbreviations": [
+      "ALA"
+    ],
+    "polymarket_names": [
+      "Deportivo Alaves",
+      "Alaves"
+    ],
+    "kambi_names": [
+      "Alaves",
+      "Deportivo Alaves"
+    ],
+    "polymarket_slug_abbr": "ala",
+    "league": "la-liga"
+  },
+  {
+    "canonical": "fc-koln",
+    "full_name": "1. FC Köln",
+    "city": "Cologne",
+    "mascot": "Geißböcke",
+    "abbreviations": [
+      "KOE",
+      "koe"
+    ],
+    "polymarket_names": [
+      "1. FC Köln",
+      "FC Köln",
+      "1. FC Koln",
+      "FC Koln",
+      "Koln",
+      "Köln"
+    ],
+    "kambi_names": [
+      "1. FC Köln",
+      "FC Köln",
+      "1. FC Koln",
+      "FC Koln",
+      "Koln",
+      "Köln"
+    ],
+    "polymarket_slug_abbr": "koe",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "hamburger-sv",
+    "full_name": "Hamburger SV",
+    "city": "Hamburg",
+    "mascot": "Die Rothosen",
+    "abbreviations": [
+      "HSV",
+      "hsv"
+    ],
+    "polymarket_names": [
+      "Hamburger SV",
+      "Hamburg",
+      "HSV",
+      "Hamburg SV"
+    ],
+    "kambi_names": [
+      "Hamburger SV",
+      "Hamburg",
+      "HSV",
+      "Hamburg SV"
+    ],
+    "polymarket_slug_abbr": "hsv",
+    "league": "bundesliga"
+  },
+  {
+    "canonical": "cremonese",
+    "full_name": "US Cremonese",
+    "city": "Cremona",
+    "mascot": "Grigiorossi",
+    "abbreviations": [
+      "CRE",
+      "cre"
+    ],
+    "polymarket_names": [
+      "US Cremonese",
+      "Cremonese"
+    ],
+    "kambi_names": [
+      "US Cremonese",
+      "Cremonese"
+    ],
+    "polymarket_slug_abbr": "cre",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "sassuolo",
+    "full_name": "US Sassuolo Calcio",
+    "city": "Sassuolo",
+    "mascot": "Neroverdi",
+    "abbreviations": [],
+    "polymarket_names": [
+      "US Sassuolo Calcio",
+      "US Sassuolo",
+      "Sassuolo"
+    ],
+    "kambi_names": [
+      "US Sassuolo Calcio",
+      "US Sassuolo",
+      "Sassuolo"
+    ],
+    "polymarket_slug_abbr": "sas1",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "pisa",
+    "full_name": "Pisa SC",
+    "city": "Pisa",
+    "mascot": "Nerazzurri",
+    "abbreviations": [
+      "PIS",
+      "pis"
+    ],
+    "polymarket_names": [
+      "Pisa SC",
+      "AC Pisa",
+      "Pisa"
+    ],
+    "kambi_names": [
+      "Pisa SC",
+      "AC Pisa",
+      "Pisa"
+    ],
+    "polymarket_slug_abbr": "pis",
+    "league": "serie-a"
+  },
+  {
+    "canonical": "club-leon",
+    "full_name": "Club León",
+    "city": "León",
+    "mascot": "Esmeraldas",
+    "abbreviations": [
+      "LEO",
+      "leo"
+    ],
+    "polymarket_names": [
+      "Club León",
+      "Club León FC",
+      "Club Leon",
+      "León",
+      "Leon"
+    ],
+    "kambi_names": [
+      "Club León",
+      "Club León FC",
+      "Club Leon",
+      "León",
+      "Leon"
+    ],
+    "polymarket_slug_abbr": "leo",
+    "league": "liga-mx"
+  },
+  {
+    "canonical": "fatih-karagumruk",
+    "full_name": "Fatih Karagümrük SK",
+    "city": "Istanbul",
+    "mascot": "Karagümrük",
+    "abbreviations": [
+      "FKG",
+      "fkg"
+    ],
+    "polymarket_names": [
+      "Fatih Karagümrük SK",
+      "Fatih Karagumruk",
+      "Karagümrük",
+      "Fatih Karagümrük"
+    ],
+    "kambi_names": [
+      "Fatih Karagümrük SK",
+      "Fatih Karagumruk",
+      "Karagümrük",
+      "Fatih Karagümrük"
+    ],
+    "polymarket_slug_abbr": "fkg",
+    "league": "super-lig"
+  },
+  {
+    "canonical": "excelsior",
+    "full_name": "Excelsior Rotterdam",
+    "city": "Rotterdam",
+    "mascot": "Kralingers",
+    "abbreviations": [
+      "EXC",
+      "exc"
+    ],
+    "polymarket_names": [
+      "Excelsior Rotterdam",
+      "Excelsior",
+      "SBV Excelsior"
+    ],
+    "kambi_names": [
+      "Excelsior Rotterdam",
+      "Excelsior",
+      "SBV Excelsior"
+    ],
+    "polymarket_slug_abbr": "exc",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "fc-volendam",
+    "full_name": "FC Volendam",
+    "city": "Volendam",
+    "mascot": "Palingtrekkers",
+    "abbreviations": [
+      "VOL",
+      "vol"
+    ],
+    "polymarket_names": [
+      "FC Volendam",
+      "Volendam"
+    ],
+    "kambi_names": [
+      "FC Volendam",
+      "Volendam"
+    ],
+    "polymarket_slug_abbr": "vol",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "telstar",
+    "full_name": "SC Telstar",
+    "city": "Velsen",
+    "mascot": "Witte Leeuwen",
+    "abbreviations": [
+      "TEL",
+      "tel"
+    ],
+    "polymarket_names": [
+      "SC Telstar",
+      "Telstar"
+    ],
+    "kambi_names": [
+      "SC Telstar",
+      "Telstar"
+    ],
+    "polymarket_slug_abbr": "tel",
+    "league": "eredivisie"
+  },
+  {
+    "canonical": "tondela",
+    "full_name": "CD Tondela",
+    "city": "Tondela",
+    "mascot": "Auriverdes",
+    "abbreviations": [
+      "TON",
+      "ton"
+    ],
+    "polymarket_names": [
+      "CD de Tondela",
+      "CD Tondela",
+      "Tondela"
+    ],
+    "kambi_names": [
+      "CD de Tondela",
+      "CD Tondela",
+      "Tondela"
+    ],
+    "polymarket_slug_abbr": "ton",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "alverca",
+    "full_name": "FC Alverca",
+    "city": "Alverca do Ribatejo",
+    "mascot": "Alverca",
+    "abbreviations": [
+      "ALV",
+      "alv"
+    ],
+    "polymarket_names": [
+      "Alverca",
+      "FC Alverca"
+    ],
+    "kambi_names": [
+      "Alverca",
+      "FC Alverca"
+    ],
+    "polymarket_slug_abbr": "alv",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "vitoria-guimaraes",
+    "full_name": "Vitória Guimarães",
+    "city": "Guimarães",
+    "mascot": "Vimaranenses",
+    "abbreviations": [
+      "VIT"
+    ],
+    "polymarket_names": [
+      "Vitória Guimarães",
+      "Vitoria Guimaraes",
+      "Vitória SC"
+    ],
+    "kambi_names": [
+      "Vitoria Guimarães",
+      "Vitória Guimarães",
+      "Vitoria Guimaraes"
+    ],
+    "polymarket_slug_abbr": "vit",
+    "league": "primeira-liga"
+  },
+  {
+    "canonical": "brondby",
+    "full_name": "Brøndby IF",
+    "city": "Brøndby",
+    "mascot": "Drengene fra Vestegnen",
+    "abbreviations": [
+      "BIF"
+    ],
+    "polymarket_names": [
+      "Brøndby IF",
+      "Brondby",
+      "Brøndby"
+    ],
+    "kambi_names": [
+      "Brøndby IF",
+      "Brondby IF",
+      "Brøndby"
+    ],
+    "polymarket_slug_abbr": "bro",
+    "league": "superliga"
+  },
+  {
+    "canonical": "clube-do-remo",
+    "full_name": "Clube do Remo",
+    "city": "Belém",
+    "mascot": "Leão Azul",
+    "abbreviations": [
+      "REM"
+    ],
+    "polymarket_names": [
+      "Clube do Remo",
+      "Remo"
+    ],
+    "kambi_names": [
+      "Clube do Remo",
+      "Remo"
+    ],
+    "polymarket_slug_abbr": "rem",
+    "league": "brasileirao"
+  }
+]

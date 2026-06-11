@@ -1,179 +1,237 @@
-#!/bin/bash
-# .project/task — task management via filesystem
-# State: .md = open, .progress.md = in-progress, done/*.md = completed
+#!/usr/bin/env python3
+"""
+.project/task — task management via filesystem
 
-set -euo pipefail
+State: .md = open, .progress.md = in-progress, done/*.md = completed
+"""
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TASKS="$SCRIPT_DIR/tasks"
-DONE="$TASKS/done"
-mkdir -p "$DONE"
+import glob
+import os
+import re
+import shutil
+import sys
 
-# Extract frontmatter value from a task file
-# Usage: fm_value file key
-fm_value() {
-  sed -n '/^---$/,/^---$/p' "$1" 2>/dev/null \
-    | grep "^${2}:" \
-    | head -1 \
-    | sed "s/^${2}:[[:space:]]*//"
-}
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+TASKS = os.path.join(SCRIPT_DIR, "tasks")
+DONE = os.path.join(TASKS, "done")
+os.makedirs(DONE, exist_ok=True)
 
-# Extract title (first # heading after frontmatter)
-task_title() {
-  awk 'BEGIN{fm=0} /^---$/{fm++; next} fm>=2 && /^#/{sub(/^#+[[:space:]]*/, ""); print; exit}' "$1" 2>/dev/null
-}
 
-# Parse depends list: "depends: [FOO-001, FOO-002]" -> space-separated IDs
-parse_depends() {
-  local raw
-  raw=$(fm_value "$1" "depends")
-  [ -z "$raw" ] && return 0
-  echo "$raw" | tr -d '[]' | tr ',' '\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' || true
-}
+def fm_value(filepath, key):
+    """Extract a frontmatter value from a task file."""
+    try:
+        with open(filepath, "r", encoding="utf-8") as f:
+            content = f.read()
+    except OSError:
+        return ""
 
-# Check if all dependencies for a task are satisfied (in done/)
-deps_satisfied() {
-  local file="$1"
-  local dep
-  while IFS= read -r dep; do
-    [ -z "$dep" ] && continue
-    if [ ! -f "$DONE/$dep.md" ]; then
-      return 1
-    fi
-  done < <(parse_depends "$file")
-  return 0
-}
+    # Match content between --- fences
+    m = re.match(r"^---\s*\n(.*?\n)---\s*\n", content, re.DOTALL)
+    if not m:
+        return ""
 
-# Find task file by ID (checks all states)
-find_task() {
-  local id="$1"
-  if [ -f "$TASKS/$id.progress.md" ]; then
-    echo "$TASKS/$id.progress.md"
-  elif [ -f "$TASKS/$id.md" ]; then
-    echo "$TASKS/$id.md"
-  elif [ -f "$DONE/$id.md" ]; then
-    echo "$DONE/$id.md"
-  fi
-}
+    for line in m.group(1).splitlines():
+        if line.startswith(f"{key}:"):
+            return line[len(key) + 1:].strip()
+    return ""
 
-case "${1:-help}" in
-  next)
+
+def task_title(filepath):
+    """Extract the first # heading after frontmatter."""
+    try:
+        with open(filepath, "r", encoding="utf-8") as f:
+            content = f.read()
+    except OSError:
+        return ""
+
+    # Skip frontmatter
+    m = re.match(r"^---\s*\n.*?\n---\s*\n", content, re.DOTALL)
+    body = content[m.end():] if m else content
+
+    for line in body.splitlines():
+        if line.startswith("#"):
+            return re.sub(r"^#+\s*", "", line)
+    return ""
+
+
+def parse_depends(filepath):
+    """Parse depends list: 'depends: [FOO-001, FOO-002]' -> list of IDs."""
+    raw = fm_value(filepath, "depends")
+    if not raw:
+        return []
+    raw = raw.strip("[]")
+    return [d.strip() for d in raw.split(",") if d.strip()]
+
+
+def deps_satisfied(filepath):
+    """Check if all dependencies for a task are completed."""
+    for dep in parse_depends(filepath):
+        if not os.path.isfile(os.path.join(DONE, f"{dep}.md")):
+            return False
+    return True
+
+
+def find_task(task_id):
+    """Find task file by ID (checks all states)."""
+    progress = os.path.join(TASKS, f"{task_id}.progress.md")
+    if os.path.isfile(progress):
+        return progress
+    open_f = os.path.join(TASKS, f"{task_id}.md")
+    if os.path.isfile(open_f):
+        return open_f
+    done_f = os.path.join(DONE, f"{task_id}.md")
+    if os.path.isfile(done_f):
+        return done_f
+    return None
+
+
+def cmd_next():
+    """Return the next task to work on."""
     # Return in-progress tasks first (crash recovery)
-    for f in "$TASKS"/*.progress.md; do
-      [ -f "$f" ] || continue
-      basename "$f" .progress.md
-      exit 0
-    done
+    for f in sorted(glob.glob(os.path.join(TASKS, "*.progress.md"))):
+        task_id = os.path.basename(f).replace(".progress.md", "")
+        print(task_id)
+        return
 
     # Find lowest-priority open task with satisfied dependencies
-    best_id=""
-    best_pri=999999
-    for f in "$TASKS"/*.md; do
-      [ -f "$f" ] || continue
-      [[ "$f" == *.progress.md ]] && continue
+    best_id = None
+    best_pri = 999999
 
-      # Check dependencies
-      deps_satisfied "$f" || continue
+    for f in sorted(glob.glob(os.path.join(TASKS, "*.md"))):
+        if f.endswith(".progress.md"):
+            continue
 
-      # Check priority (default 999 if missing)
-      pri=$(fm_value "$f" "priority")
-      pri=${pri:-999}
+        if not deps_satisfied(f):
+            continue
 
-      if [ "$pri" -lt "$best_pri" ] 2>/dev/null; then
-        best_pri=$pri
-        best_id=$(basename "$f" .md)
-      fi
-    done
+        pri_str = fm_value(f, "priority")
+        try:
+            pri = int(pri_str) if pri_str else 999
+        except ValueError:
+            pri = 999
 
-    if [ -n "$best_id" ]; then echo "$best_id"; fi
-    ;;
+        if pri < best_pri:
+            best_pri = pri
+            best_id = os.path.basename(f).replace(".md", "")
 
-  list)
-    echo "IN PROGRESS"
-    found=0
-    for f in "$TASKS"/*.progress.md; do
-      [ -f "$f" ] || continue
-      id=$(basename "$f" .progress.md)
-      title=$(task_title "$f")
-      echo "  > $id  $title"
-      found=1
-    done
-    if [ $found -eq 0 ]; then echo "  (none)"; fi
+    if best_id:
+        print(best_id)
 
-    echo ""
-    echo "OPEN"
-    found=0
-    for f in "$TASKS"/*.md; do
-      [ -f "$f" ] || continue
-      [[ "$f" == *.progress.md ]] && continue
-      id=$(basename "$f" .md)
-      title=$(task_title "$f")
-      if deps_satisfied "$f"; then
-        echo "  o $id  $title"
-      else
-        deps=$(parse_depends "$f" | tr '\n' ',' | sed 's/,$//')
-        echo "  x $id  $title  [blocked by: $deps]"
-      fi
-      found=1
-    done
-    if [ $found -eq 0 ]; then echo "  (none)"; fi
 
-    echo ""
-    echo "DONE"
-    found=0
-    for f in "$DONE"/*.md; do
-      [ -f "$f" ] || continue
-      id=$(basename "$f" .md)
-      title=$(task_title "$f")
-      echo "  + $id  $title"
-      found=1
-    done
-    if [ $found -eq 0 ]; then echo "  (none)"; fi
-    ;;
+def cmd_list():
+    """List all tasks by status."""
+    print("IN PROGRESS")
+    found = False
+    for f in sorted(glob.glob(os.path.join(TASKS, "*.progress.md"))):
+        task_id = os.path.basename(f).replace(".progress.md", "")
+        title = task_title(f)
+        print(f"  > {task_id}  {title}")
+        found = True
+    if not found:
+        print("  (none)")
 
-  help|"")
-    echo "Usage: .project/task <command>"
-    echo ""
-    echo "  next              Next available task (priority + deps)"
-    echo "  list              All tasks by status"
-    echo "  <id>              View task details"
-    echo "  <id> progress     Mark in-progress"
-    echo "  <id> done         Mark complete (move to done/)"
-    ;;
+    print()
+    print("OPEN")
+    found = False
+    for f in sorted(glob.glob(os.path.join(TASKS, "*.md"))):
+        if f.endswith(".progress.md"):
+            continue
+        task_id = os.path.basename(f).replace(".md", "")
+        title = task_title(f)
+        if deps_satisfied(f):
+            print(f"  o {task_id}  {title}")
+        else:
+            deps = ", ".join(parse_depends(f))
+            print(f"  x {task_id}  {title}  [blocked by: {deps}]")
+        found = True
+    if not found:
+        print("  (none)")
 
-  *)
-    ID="$1"
-    case "${2:-view}" in
-      progress)
-        if [ -f "$TASKS/$ID.md" ]; then
-          mv "$TASKS/$ID.md" "$TASKS/$ID.progress.md"
-          echo "> $ID in progress"
-        else
-          echo "error: $ID not found as open task" >&2
-          exit 1
-        fi
-        ;;
-      done)
-        if [ -f "$TASKS/$ID.progress.md" ]; then
-          mv "$TASKS/$ID.progress.md" "$DONE/$ID.md"
-          echo "+ $ID done"
-        elif [ -f "$TASKS/$ID.md" ]; then
-          mv "$TASKS/$ID.md" "$DONE/$ID.md"
-          echo "+ $ID done"
-        else
-          echo "error: $ID not found" >&2
-          exit 1
-        fi
-        ;;
-      view|*)
-        file=$(find_task "$ID")
-        if [ -n "$file" ]; then
-          cat "$file"
-        else
-          echo "error: $ID not found" >&2
-          exit 1
-        fi
-        ;;
-    esac
-    ;;
-esac
+    print()
+    print("DONE")
+    found = False
+    for f in sorted(glob.glob(os.path.join(DONE, "*.md"))):
+        task_id = os.path.basename(f).replace(".md", "")
+        title = task_title(f)
+        print(f"  + {task_id}  {title}")
+        found = True
+    if not found:
+        print("  (none)")
+
+
+def cmd_progress(task_id):
+    """Mark a task as in-progress."""
+    src = os.path.join(TASKS, f"{task_id}.md")
+    dst = os.path.join(TASKS, f"{task_id}.progress.md")
+    if os.path.isfile(src):
+        shutil.move(src, dst)
+        print(f"> {task_id} in progress")
+    else:
+        print(f"error: {task_id} not found as open task", file=sys.stderr)
+        sys.exit(1)
+
+
+def cmd_done(task_id):
+    """Mark a task as complete."""
+    progress = os.path.join(TASKS, f"{task_id}.progress.md")
+    open_f = os.path.join(TASKS, f"{task_id}.md")
+
+    if os.path.isfile(progress):
+        shutil.move(progress, os.path.join(DONE, f"{task_id}.md"))
+        print(f"+ {task_id} done")
+    elif os.path.isfile(open_f):
+        shutil.move(open_f, os.path.join(DONE, f"{task_id}.md"))
+        print(f"+ {task_id} done")
+    else:
+        print(f"error: {task_id} not found", file=sys.stderr)
+        sys.exit(1)
+
+
+def cmd_view(task_id):
+    """View a task's contents."""
+    filepath = find_task(task_id)
+    if filepath:
+        with open(filepath, "r", encoding="utf-8") as f:
+            print(f.read())
+    else:
+        print(f"error: {task_id} not found", file=sys.stderr)
+        sys.exit(1)
+
+
+def cmd_help():
+    print("Usage: python .project/task <command>")
+    print()
+    print("  next              Next available task (priority + deps)")
+    print("  list              All tasks by status")
+    print("  <id>              View task details")
+    print("  <id> progress     Mark in-progress")
+    print("  <id> done         Mark complete (move to done/)")
+
+
+def main():
+    args = sys.argv[1:]
+
+    if not args or args[0] == "help":
+        cmd_help()
+        return
+
+    command = args[0]
+
+    if command == "next":
+        cmd_next()
+    elif command == "list":
+        cmd_list()
+    else:
+        task_id = command
+        action = args[1] if len(args) > 1 else "view"
+
+        if action == "progress":
+            cmd_progress(task_id)
+        elif action == "done":
+            cmd_done(task_id)
+        else:
+            cmd_view(task_id)
+
+
+if __name__ == "__main__":
+    main()

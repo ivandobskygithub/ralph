@@ -1,0 +1,63 @@
+{
+  "event": {
+    "id": 1019000001,
+    "name": "LAL Lakers @ BOS Celtics",
+    "homeName": "BOS Celtics",
+    "awayName": "LAL Lakers",
+    "start": "2026-02-22T23:30:00Z",
+    "path": [
+      {"id": 1000, "termKey": "basketball"},
+      {"id": 1001, "termKey": "nba"}
+    ],
+    "state": "NOT_STARTED"
+  },
+  "betOffers": [
+    {
+      "id": 2001,
+      "criterion": {
+        "id": 3001,
+        "englishLabel": "Point Spread - Inc. OT"
+      },
+      "outcomes": [
+        {
+          "id": 4001,
+          "label": "BOS Celtics",
+          "odds": 1910,
+          "line": -4500,
+          "type": "OT_HOME"
+        },
+        {
+          "id": 4002,
+          "label": "LAL Lakers",
+          "odds": 1910,
+          "line": 4500,
+          "type": "OT_AWAY"
+        }
+      ]
+    },
+    {
+      "id": 2002,
+      "criterion": {
+        "id": 3002,
+        "englishLabel": "Total Points - Inc. OT"
+      },
+      "outcomes": [
+        {
+          "id": 4003,
+          "label": "Over 220.5",
+          "odds": 1910,
+          "line": 220500,
+          "type": "OT_OVER"
+        },
+        {
+          "id": 4004,
+          "label": "Under 220.5",
+          "odds": 1910,
+          "line": 220500,
+          "type": "OT_UNDER"
+        }
+      ]
+    }
+  ],
+  "liveData": null
+}

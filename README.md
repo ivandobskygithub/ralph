@@ -2,7 +2,7 @@
 
 Autonomous agent loop for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Decomposes a spec into tasks, executes them one per iteration with crash recovery and handoff context.
 
-Inspired by [snarktank/ralph](https://github.com/snarktank/ralph), rebuilt from scratch with filesystem-based state, bash task management, and agent-controlled exit signals.
+Inspired by [snarktank/ralph](https://github.com/snarktank/ralph), rebuilt from scratch with filesystem-based state, Python task management, and agent-controlled exit signals.
 
 ## What's in the box
 
@@ -10,7 +10,7 @@ Inspired by [snarktank/ralph](https://github.com/snarktank/ralph), rebuilt from 
 .project/
   PROMPT.md          # Agent instructions (the system prompt for each iteration)
   SPEC.md            # Your project spec (replace with your own)
-  task               # Bash task runner — manages task state via the filesystem
+  task               # Python task runner — manages task state via the filesystem
   loop               # Python loop runner — calls `claude --print` in a loop
   tasks/             # Task files live here (one .md per task)
     FS-001.md        # Example tasks from a sample "filestats" spec
@@ -68,11 +68,11 @@ Logs go to `.project/logs/` (raw JSONL + human-readable summaries per iteration)
 You don't have to use the loop. The task runner works standalone:
 
 ```bash
-.project/task next            # Next available task (priority + deps)
-.project/task list            # All tasks by status
-.project/task FS-001          # View task details
-.project/task FS-001 progress # Mark in-progress
-.project/task FS-001 done     # Mark complete (moves to tasks/done/)
+python .project/task next            # Next available task (priority + deps)
+python .project/task list            # All tasks by status
+python .project/task FS-001          # View task details
+python .project/task FS-001 progress # Mark in-progress
+python .project/task FS-001 done     # Mark complete (moves to tasks/done/)
 ```
 
 ## Task file format

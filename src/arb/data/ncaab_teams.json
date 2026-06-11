@@ -1,0 +1,5323 @@
+[
+  {
+    "canonical": "boston-college",
+    "full_name": "Boston College Eagles",
+    "city": "Chestnut Hill",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "BC"
+    ],
+    "polymarket_names": [
+      "Boston College Eagles"
+    ],
+    "kambi_names": [
+      "Boston College"
+    ]
+  },
+  {
+    "canonical": "cal",
+    "full_name": "California Golden Bears",
+    "city": "Berkeley",
+    "mascot": "Golden Bears",
+    "abbreviations": [
+      "CAL"
+    ],
+    "polymarket_names": [
+      "California Golden Bears"
+    ],
+    "kambi_names": [
+      "California"
+    ]
+  },
+  {
+    "canonical": "clemson",
+    "full_name": "Clemson Tigers",
+    "city": "Clemson",
+    "mascot": "Tigers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Clemson Tigers"
+    ],
+    "kambi_names": [
+      "Clemson"
+    ]
+  },
+  {
+    "canonical": "duke",
+    "full_name": "Duke Blue Devils",
+    "city": "Durham",
+    "mascot": "Blue Devils",
+    "abbreviations": [
+      "DUKE"
+    ],
+    "polymarket_names": [
+      "Duke Blue Devils"
+    ],
+    "kambi_names": [
+      "Duke"
+    ]
+  },
+  {
+    "canonical": "florida-state",
+    "full_name": "Florida State Seminoles",
+    "city": "Tallahassee",
+    "mascot": "Seminoles",
+    "abbreviations": [
+      "FSU"
+    ],
+    "polymarket_names": [
+      "Florida State Seminoles"
+    ],
+    "kambi_names": [
+      "Florida State"
+    ]
+  },
+  {
+    "canonical": "georgia-tech",
+    "full_name": "Georgia Tech Yellow Jackets",
+    "city": "Atlanta",
+    "mascot": "Yellow Jackets",
+    "abbreviations": [
+      "GT"
+    ],
+    "polymarket_names": [
+      "Georgia Tech Yellow Jackets"
+    ],
+    "kambi_names": [
+      "Georgia Tech"
+    ]
+  },
+  {
+    "canonical": "louisville",
+    "full_name": "Louisville Cardinals",
+    "city": "Louisville",
+    "mascot": "Cardinals",
+    "abbreviations": [
+      "LOU"
+    ],
+    "polymarket_names": [
+      "Louisville Cardinals"
+    ],
+    "kambi_names": [
+      "Louisville"
+    ]
+  },
+  {
+    "canonical": "miami-fl",
+    "full_name": "Miami (FL) Hurricanes",
+    "city": "Coral Gables",
+    "mascot": "Hurricanes",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Miami (FL) Hurricanes"
+    ],
+    "kambi_names": [
+      "Miami (FL)",
+      "Miami Hurricanes"
+    ]
+  },
+  {
+    "canonical": "nc-state",
+    "full_name": "NC State Wolfpack",
+    "city": "Raleigh",
+    "mascot": "Wolfpack",
+    "abbreviations": [
+      "NCST"
+    ],
+    "polymarket_names": [
+      "NC State Wolfpack",
+      "North Carolina State Wolfpack"
+    ],
+    "kambi_names": [
+      "NC State",
+      "North Carolina State"
+    ]
+  },
+  {
+    "canonical": "north-carolina",
+    "full_name": "North Carolina Tar Heels",
+    "city": "Chapel Hill",
+    "mascot": "Tar Heels",
+    "abbreviations": [
+      "UNC"
+    ],
+    "polymarket_names": [
+      "North Carolina Tar Heels"
+    ],
+    "kambi_names": [
+      "North Carolina",
+      "UNC"
+    ]
+  },
+  {
+    "canonical": "notre-dame",
+    "full_name": "Notre Dame Fighting Irish",
+    "city": "South Bend",
+    "mascot": "Fighting Irish",
+    "abbreviations": [
+      "ND"
+    ],
+    "polymarket_names": [
+      "Notre Dame Fighting Irish"
+    ],
+    "kambi_names": [
+      "Notre Dame"
+    ]
+  },
+  {
+    "canonical": "pittsburgh",
+    "full_name": "Pittsburgh Panthers",
+    "city": "Pittsburgh",
+    "mascot": "Panthers",
+    "abbreviations": [
+      "PITT"
+    ],
+    "polymarket_names": [
+      "Pittsburgh Panthers"
+    ],
+    "kambi_names": [
+      "Pittsburgh",
+      "Pitt"
+    ]
+  },
+  {
+    "canonical": "smu",
+    "full_name": "SMU Mustangs",
+    "city": "Dallas",
+    "mascot": "Mustangs",
+    "abbreviations": [
+      "SMU"
+    ],
+    "polymarket_names": [
+      "SMU Mustangs"
+    ],
+    "kambi_names": [
+      "SMU"
+    ]
+  },
+  {
+    "canonical": "stanford",
+    "full_name": "Stanford Cardinal",
+    "city": "Stanford",
+    "mascot": "Cardinal",
+    "abbreviations": [
+      "STAN"
+    ],
+    "polymarket_names": [
+      "Stanford Cardinal"
+    ],
+    "kambi_names": [
+      "Stanford"
+    ]
+  },
+  {
+    "canonical": "syracuse",
+    "full_name": "Syracuse Orange",
+    "city": "Syracuse",
+    "mascot": "Orange",
+    "abbreviations": [
+      "SYR",
+      "CUSE"
+    ],
+    "polymarket_names": [
+      "Syracuse Orange"
+    ],
+    "kambi_names": [
+      "Syracuse"
+    ]
+  },
+  {
+    "canonical": "virginia",
+    "full_name": "Virginia Cavaliers",
+    "city": "Charlottesville",
+    "mascot": "Cavaliers",
+    "abbreviations": [
+      "UVA"
+    ],
+    "polymarket_names": [
+      "Virginia Cavaliers"
+    ],
+    "kambi_names": [
+      "Virginia",
+      "UVA"
+    ]
+  },
+  {
+    "canonical": "virginia-tech",
+    "full_name": "Virginia Tech Hokies",
+    "city": "Blacksburg",
+    "mascot": "Hokies",
+    "abbreviations": [
+      "VT"
+    ],
+    "polymarket_names": [
+      "Virginia Tech Hokies"
+    ],
+    "kambi_names": [
+      "Virginia Tech"
+    ]
+  },
+  {
+    "canonical": "wake-forest",
+    "full_name": "Wake Forest Demon Deacons",
+    "city": "Winston-Salem",
+    "mascot": "Demon Deacons",
+    "abbreviations": [
+      "WAKE",
+      "WF"
+    ],
+    "polymarket_names": [
+      "Wake Forest Demon Deacons"
+    ],
+    "kambi_names": [
+      "Wake Forest"
+    ]
+  },
+  {
+    "canonical": "arizona",
+    "full_name": "Arizona Wildcats",
+    "city": "Tucson",
+    "mascot": "Wildcats",
+    "abbreviations": [
+      "ARIZ"
+    ],
+    "polymarket_names": [
+      "Arizona Wildcats"
+    ],
+    "kambi_names": [
+      "Arizona"
+    ]
+  },
+  {
+    "canonical": "arizona-state",
+    "full_name": "Arizona State Sun Devils",
+    "city": "Tempe",
+    "mascot": "Sun Devils",
+    "abbreviations": [
+      "ASU"
+    ],
+    "polymarket_names": [
+      "Arizona State Sun Devils"
+    ],
+    "kambi_names": [
+      "Arizona State",
+      "Arizona St"
+    ]
+  },
+  {
+    "canonical": "baylor",
+    "full_name": "Baylor Bears",
+    "city": "Waco",
+    "mascot": "Bears",
+    "abbreviations": [
+      "BAY"
+    ],
+    "polymarket_names": [
+      "Baylor Bears"
+    ],
+    "kambi_names": [
+      "Baylor"
+    ]
+  },
+  {
+    "canonical": "byu",
+    "full_name": "BYU Cougars",
+    "city": "Provo",
+    "mascot": "Cougars",
+    "abbreviations": [
+      "BYU"
+    ],
+    "polymarket_names": [
+      "BYU Cougars"
+    ],
+    "kambi_names": [
+      "BYU"
+    ]
+  },
+  {
+    "canonical": "cincinnati",
+    "full_name": "Cincinnati Bearcats",
+    "city": "Cincinnati",
+    "mascot": "Bearcats",
+    "abbreviations": [
+      "CIN",
+      "CINCY"
+    ],
+    "polymarket_names": [
+      "Cincinnati Bearcats"
+    ],
+    "kambi_names": [
+      "Cincinnati"
+    ]
+  },
+  {
+    "canonical": "colorado",
+    "full_name": "Colorado Buffaloes",
+    "city": "Boulder",
+    "mascot": "Buffaloes",
+    "abbreviations": [
+      "COLO",
+      "CU"
+    ],
+    "polymarket_names": [
+      "Colorado Buffaloes"
+    ],
+    "kambi_names": [
+      "Colorado"
+    ]
+  },
+  {
+    "canonical": "houston",
+    "full_name": "Houston Cougars",
+    "city": "Houston",
+    "mascot": "Cougars",
+    "abbreviations": [
+      "HOU"
+    ],
+    "polymarket_names": [
+      "Houston Cougars"
+    ],
+    "kambi_names": [
+      "Houston Cougars"
+    ]
+  },
+  {
+    "canonical": "iowa-state",
+    "full_name": "Iowa State Cyclones",
+    "city": "Ames",
+    "mascot": "Cyclones",
+    "abbreviations": [
+      "ISU"
+    ],
+    "polymarket_names": [
+      "Iowa State Cyclones"
+    ],
+    "kambi_names": [
+      "Iowa State",
+      "Iowa St"
+    ]
+  },
+  {
+    "canonical": "kansas",
+    "full_name": "Kansas Jayhawks",
+    "city": "Lawrence",
+    "mascot": "Jayhawks",
+    "abbreviations": [
+      "KU",
+      "KAN"
+    ],
+    "polymarket_names": [
+      "Kansas Jayhawks"
+    ],
+    "kambi_names": [
+      "Kansas"
+    ]
+  },
+  {
+    "canonical": "kansas-state",
+    "full_name": "Kansas State Wildcats",
+    "city": "Manhattan",
+    "mascot": "Wildcats",
+    "abbreviations": [
+      "KSU",
+      "KSTATE"
+    ],
+    "polymarket_names": [
+      "Kansas State Wildcats"
+    ],
+    "kambi_names": [
+      "Kansas State",
+      "Kansas St"
+    ]
+  },
+  {
+    "canonical": "oklahoma-state",
+    "full_name": "Oklahoma State Cowboys",
+    "city": "Stillwater",
+    "mascot": "Cowboys",
+    "abbreviations": [
+      "OKST"
+    ],
+    "polymarket_names": [
+      "Oklahoma State Cowboys"
+    ],
+    "kambi_names": [
+      "Oklahoma State",
+      "Oklahoma St"
+    ]
+  },
+  {
+    "canonical": "tcu",
+    "full_name": "TCU Horned Frogs",
+    "city": "Fort Worth",
+    "mascot": "Horned Frogs",
+    "abbreviations": [
+      "TCU"
+    ],
+    "polymarket_names": [
+      "TCU Horned Frogs"
+    ],
+    "kambi_names": [
+      "TCU"
+    ]
+  },
+  {
+    "canonical": "texas-tech",
+    "full_name": "Texas Tech Red Raiders",
+    "city": "Lubbock",
+    "mascot": "Red Raiders",
+    "abbreviations": [
+      "TTU"
+    ],
+    "polymarket_names": [
+      "Texas Tech Red Raiders"
+    ],
+    "kambi_names": [
+      "Texas Tech"
+    ]
+  },
+  {
+    "canonical": "ucf",
+    "full_name": "UCF Knights",
+    "city": "Orlando",
+    "mascot": "Knights",
+    "abbreviations": [
+      "UCF"
+    ],
+    "polymarket_names": [
+      "UCF Knights"
+    ],
+    "kambi_names": [
+      "UCF"
+    ]
+  },
+  {
+    "canonical": "utah",
+    "full_name": "Utah Utes",
+    "city": "Salt Lake City",
+    "mascot": "Utes",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Utah Utes"
+    ],
+    "kambi_names": [
+      "Utah Utes"
+    ]
+  },
+  {
+    "canonical": "west-virginia",
+    "full_name": "West Virginia Mountaineers",
+    "city": "Morgantown",
+    "mascot": "Mountaineers",
+    "abbreviations": [
+      "WVU"
+    ],
+    "polymarket_names": [
+      "West Virginia Mountaineers"
+    ],
+    "kambi_names": [
+      "West Virginia"
+    ]
+  },
+  {
+    "canonical": "illinois",
+    "full_name": "Illinois Fighting Illini",
+    "city": "Champaign",
+    "mascot": "Fighting Illini",
+    "abbreviations": [
+      "ILL"
+    ],
+    "polymarket_names": [
+      "Illinois Fighting Illini"
+    ],
+    "kambi_names": [
+      "Illinois"
+    ]
+  },
+  {
+    "canonical": "indiana",
+    "full_name": "Indiana Hoosiers",
+    "city": "Bloomington",
+    "mascot": "Hoosiers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Indiana Hoosiers"
+    ],
+    "kambi_names": [
+      "Indiana Hoosiers"
+    ]
+  },
+  {
+    "canonical": "iowa",
+    "full_name": "Iowa Hawkeyes",
+    "city": "Iowa City",
+    "mascot": "Hawkeyes",
+    "abbreviations": [
+      "IOWA"
+    ],
+    "polymarket_names": [
+      "Iowa Hawkeyes"
+    ],
+    "kambi_names": [
+      "Iowa"
+    ]
+  },
+  {
+    "canonical": "maryland",
+    "full_name": "Maryland Terrapins",
+    "city": "College Park",
+    "mascot": "Terrapins",
+    "abbreviations": [
+      "MD",
+      "UMD"
+    ],
+    "polymarket_names": [
+      "Maryland Terrapins"
+    ],
+    "kambi_names": [
+      "Maryland"
+    ]
+  },
+  {
+    "canonical": "michigan",
+    "full_name": "Michigan Wolverines",
+    "city": "Ann Arbor",
+    "mascot": "Wolverines",
+    "abbreviations": [
+      "MICH"
+    ],
+    "polymarket_names": [
+      "Michigan Wolverines"
+    ],
+    "kambi_names": [
+      "Michigan"
+    ]
+  },
+  {
+    "canonical": "michigan-state",
+    "full_name": "Michigan State Spartans",
+    "city": "East Lansing",
+    "mascot": "Spartans",
+    "abbreviations": [
+      "MSU"
+    ],
+    "polymarket_names": [
+      "Michigan State Spartans"
+    ],
+    "kambi_names": [
+      "Michigan State",
+      "Michigan St"
+    ]
+  },
+  {
+    "canonical": "minnesota",
+    "full_name": "Minnesota Golden Gophers",
+    "city": "Minneapolis",
+    "mascot": "Golden Gophers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Minnesota Golden Gophers"
+    ],
+    "kambi_names": [
+      "Minnesota Golden Gophers"
+    ]
+  },
+  {
+    "canonical": "nebraska",
+    "full_name": "Nebraska Cornhuskers",
+    "city": "Lincoln",
+    "mascot": "Cornhuskers",
+    "abbreviations": [
+      "NEB"
+    ],
+    "polymarket_names": [
+      "Nebraska Cornhuskers"
+    ],
+    "kambi_names": [
+      "Nebraska"
+    ]
+  },
+  {
+    "canonical": "northwestern",
+    "full_name": "Northwestern Wildcats",
+    "city": "Evanston",
+    "mascot": "Wildcats",
+    "abbreviations": [
+      "NW"
+    ],
+    "polymarket_names": [
+      "Northwestern Wildcats"
+    ],
+    "kambi_names": [
+      "Northwestern"
+    ]
+  },
+  {
+    "canonical": "ohio-state",
+    "full_name": "Ohio State Buckeyes",
+    "city": "Columbus",
+    "mascot": "Buckeyes",
+    "abbreviations": [
+      "OSU"
+    ],
+    "polymarket_names": [
+      "Ohio State Buckeyes"
+    ],
+    "kambi_names": [
+      "Ohio State",
+      "Ohio St"
+    ]
+  },
+  {
+    "canonical": "oregon",
+    "full_name": "Oregon Ducks",
+    "city": "Eugene",
+    "mascot": "Ducks",
+    "abbreviations": [
+      "ORE"
+    ],
+    "polymarket_names": [
+      "Oregon Ducks"
+    ],
+    "kambi_names": [
+      "Oregon"
+    ]
+  },
+  {
+    "canonical": "penn-state",
+    "full_name": "Penn State Nittany Lions",
+    "city": "University Park",
+    "mascot": "Nittany Lions",
+    "abbreviations": [
+      "PSU"
+    ],
+    "polymarket_names": [
+      "Penn State Nittany Lions"
+    ],
+    "kambi_names": [
+      "Penn State",
+      "Penn St"
+    ]
+  },
+  {
+    "canonical": "purdue",
+    "full_name": "Purdue Boilermakers",
+    "city": "West Lafayette",
+    "mascot": "Boilermakers",
+    "abbreviations": [
+      "PUR"
+    ],
+    "polymarket_names": [
+      "Purdue Boilermakers"
+    ],
+    "kambi_names": [
+      "Purdue"
+    ]
+  },
+  {
+    "canonical": "rutgers",
+    "full_name": "Rutgers Scarlet Knights",
+    "city": "Piscataway",
+    "mascot": "Scarlet Knights",
+    "abbreviations": [
+      "RUT"
+    ],
+    "polymarket_names": [
+      "Rutgers Scarlet Knights"
+    ],
+    "kambi_names": [
+      "Rutgers"
+    ]
+  },
+  {
+    "canonical": "ucla",
+    "full_name": "UCLA Bruins",
+    "city": "Los Angeles",
+    "mascot": "Bruins",
+    "abbreviations": [
+      "UCLA"
+    ],
+    "polymarket_names": [
+      "UCLA Bruins"
+    ],
+    "kambi_names": [
+      "UCLA"
+    ]
+  },
+  {
+    "canonical": "usc",
+    "full_name": "USC Trojans",
+    "city": "Los Angeles",
+    "mascot": "Trojans",
+    "abbreviations": [
+      "USC"
+    ],
+    "polymarket_names": [
+      "USC Trojans"
+    ],
+    "kambi_names": [
+      "USC"
+    ]
+  },
+  {
+    "canonical": "washington",
+    "full_name": "Washington Huskies",
+    "city": "Seattle",
+    "mascot": "Huskies",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Washington Huskies"
+    ],
+    "kambi_names": [
+      "Washington Huskies"
+    ]
+  },
+  {
+    "canonical": "wisconsin",
+    "full_name": "Wisconsin Badgers",
+    "city": "Madison",
+    "mascot": "Badgers",
+    "abbreviations": [
+      "WIS",
+      "WISC"
+    ],
+    "polymarket_names": [
+      "Wisconsin Badgers"
+    ],
+    "kambi_names": [
+      "Wisconsin"
+    ]
+  },
+  {
+    "canonical": "alabama",
+    "full_name": "Alabama Crimson Tide",
+    "city": "Tuscaloosa",
+    "mascot": "Crimson Tide",
+    "abbreviations": [
+      "BAMA"
+    ],
+    "polymarket_names": [
+      "Alabama Crimson Tide"
+    ],
+    "kambi_names": [
+      "Alabama"
+    ]
+  },
+  {
+    "canonical": "arkansas",
+    "full_name": "Arkansas Razorbacks",
+    "city": "Fayetteville",
+    "mascot": "Razorbacks",
+    "abbreviations": [
+      "ARK"
+    ],
+    "polymarket_names": [
+      "Arkansas Razorbacks"
+    ],
+    "kambi_names": [
+      "Arkansas"
+    ]
+  },
+  {
+    "canonical": "auburn",
+    "full_name": "Auburn Tigers",
+    "city": "Auburn",
+    "mascot": "Tigers",
+    "abbreviations": [
+      "AUB"
+    ],
+    "polymarket_names": [
+      "Auburn Tigers"
+    ],
+    "kambi_names": [
+      "Auburn"
+    ]
+  },
+  {
+    "canonical": "florida",
+    "full_name": "Florida Gators",
+    "city": "Gainesville",
+    "mascot": "Gators",
+    "abbreviations": [
+      "FLA",
+      "UF"
+    ],
+    "polymarket_names": [
+      "Florida Gators"
+    ],
+    "kambi_names": [
+      "Florida"
+    ]
+  },
+  {
+    "canonical": "georgia",
+    "full_name": "Georgia Bulldogs",
+    "city": "Athens",
+    "mascot": "Bulldogs",
+    "abbreviations": [
+      "UGA"
+    ],
+    "polymarket_names": [
+      "Georgia Bulldogs"
+    ],
+    "kambi_names": [
+      "Georgia"
+    ]
+  },
+  {
+    "canonical": "kentucky",
+    "full_name": "Kentucky Wildcats",
+    "city": "Lexington",
+    "mascot": "Wildcats",
+    "abbreviations": [
+      "UK",
+      "KY"
+    ],
+    "polymarket_names": [
+      "Kentucky Wildcats"
+    ],
+    "kambi_names": [
+      "Kentucky"
+    ]
+  },
+  {
+    "canonical": "lsu",
+    "full_name": "LSU Tigers",
+    "city": "Baton Rouge",
+    "mascot": "Tigers",
+    "abbreviations": [
+      "LSU"
+    ],
+    "polymarket_names": [
+      "LSU Tigers"
+    ],
+    "kambi_names": [
+      "LSU"
+    ]
+  },
+  {
+    "canonical": "mississippi-state",
+    "full_name": "Mississippi State Bulldogs",
+    "city": "Starkville",
+    "mascot": "Bulldogs",
+    "abbreviations": [
+      "MSST"
+    ],
+    "polymarket_names": [
+      "Mississippi State Bulldogs"
+    ],
+    "kambi_names": [
+      "Mississippi State",
+      "Mississippi St"
+    ]
+  },
+  {
+    "canonical": "missouri",
+    "full_name": "Missouri Tigers",
+    "city": "Columbia",
+    "mascot": "Tigers",
+    "abbreviations": [
+      "MIZ",
+      "MIZZ"
+    ],
+    "polymarket_names": [
+      "Missouri Tigers"
+    ],
+    "kambi_names": [
+      "Missouri"
+    ]
+  },
+  {
+    "canonical": "ole-miss",
+    "full_name": "Ole Miss Rebels",
+    "city": "Oxford",
+    "mascot": "Rebels",
+    "abbreviations": [
+      "MISS"
+    ],
+    "polymarket_names": [
+      "Ole Miss Rebels"
+    ],
+    "kambi_names": [
+      "Ole Miss"
+    ]
+  },
+  {
+    "canonical": "oklahoma",
+    "full_name": "Oklahoma Sooners",
+    "city": "Norman",
+    "mascot": "Sooners",
+    "abbreviations": [
+      "OU"
+    ],
+    "polymarket_names": [
+      "Oklahoma Sooners"
+    ],
+    "kambi_names": [
+      "Oklahoma"
+    ]
+  },
+  {
+    "canonical": "south-carolina",
+    "full_name": "South Carolina Gamecocks",
+    "city": "Columbia",
+    "mascot": "Gamecocks",
+    "abbreviations": [
+      "SC"
+    ],
+    "polymarket_names": [
+      "South Carolina Gamecocks"
+    ],
+    "kambi_names": [
+      "South Carolina"
+    ]
+  },
+  {
+    "canonical": "tennessee",
+    "full_name": "Tennessee Volunteers",
+    "city": "Knoxville",
+    "mascot": "Volunteers",
+    "abbreviations": [
+      "TENN"
+    ],
+    "polymarket_names": [
+      "Tennessee Volunteers"
+    ],
+    "kambi_names": [
+      "Tennessee"
+    ]
+  },
+  {
+    "canonical": "texas",
+    "full_name": "Texas Longhorns",
+    "city": "Austin",
+    "mascot": "Longhorns",
+    "abbreviations": [
+      "TEX"
+    ],
+    "polymarket_names": [
+      "Texas Longhorns"
+    ],
+    "kambi_names": [
+      "Texas"
+    ]
+  },
+  {
+    "canonical": "texas-am",
+    "full_name": "Texas A&M Aggies",
+    "city": "College Station",
+    "mascot": "Aggies",
+    "abbreviations": [
+      "TAMU"
+    ],
+    "polymarket_names": [
+      "Texas A&M Aggies"
+    ],
+    "kambi_names": [
+      "Texas A&M"
+    ]
+  },
+  {
+    "canonical": "vanderbilt",
+    "full_name": "Vanderbilt Commodores",
+    "city": "Nashville",
+    "mascot": "Commodores",
+    "abbreviations": [
+      "VAN",
+      "VANDY"
+    ],
+    "polymarket_names": [
+      "Vanderbilt Commodores"
+    ],
+    "kambi_names": [
+      "Vanderbilt"
+    ]
+  },
+  {
+    "canonical": "butler",
+    "full_name": "Butler Bulldogs",
+    "city": "Indianapolis",
+    "mascot": "Bulldogs",
+    "abbreviations": [
+      "BUT"
+    ],
+    "polymarket_names": [
+      "Butler Bulldogs"
+    ],
+    "kambi_names": [
+      "Butler"
+    ]
+  },
+  {
+    "canonical": "connecticut",
+    "full_name": "Connecticut Huskies",
+    "city": "Storrs",
+    "mascot": "Huskies",
+    "abbreviations": [
+      "CONN",
+      "UCONN"
+    ],
+    "polymarket_names": [
+      "Connecticut Huskies"
+    ],
+    "kambi_names": [
+      "Connecticut",
+      "UConn"
+    ]
+  },
+  {
+    "canonical": "creighton",
+    "full_name": "Creighton Bluejays",
+    "city": "Omaha",
+    "mascot": "Bluejays",
+    "abbreviations": [
+      "CREI"
+    ],
+    "polymarket_names": [
+      "Creighton Bluejays"
+    ],
+    "kambi_names": [
+      "Creighton"
+    ]
+  },
+  {
+    "canonical": "depaul",
+    "full_name": "DePaul Blue Demons",
+    "city": "Chicago",
+    "mascot": "Blue Demons",
+    "abbreviations": [],
+    "polymarket_names": [
+      "DePaul Blue Demons"
+    ],
+    "kambi_names": [
+      "DePaul"
+    ]
+  },
+  {
+    "canonical": "georgetown",
+    "full_name": "Georgetown Hoyas",
+    "city": "Washington",
+    "mascot": "Hoyas",
+    "abbreviations": [
+      "GTWN"
+    ],
+    "polymarket_names": [
+      "Georgetown Hoyas"
+    ],
+    "kambi_names": [
+      "Georgetown"
+    ]
+  },
+  {
+    "canonical": "marquette",
+    "full_name": "Marquette Golden Eagles",
+    "city": "Milwaukee",
+    "mascot": "Golden Eagles",
+    "abbreviations": [
+      "MARQ"
+    ],
+    "polymarket_names": [
+      "Marquette Golden Eagles"
+    ],
+    "kambi_names": [
+      "Marquette"
+    ]
+  },
+  {
+    "canonical": "providence",
+    "full_name": "Providence Friars",
+    "city": "Providence",
+    "mascot": "Friars",
+    "abbreviations": [
+      "PROV"
+    ],
+    "polymarket_names": [
+      "Providence Friars"
+    ],
+    "kambi_names": [
+      "Providence"
+    ]
+  },
+  {
+    "canonical": "seton-hall",
+    "full_name": "Seton Hall Pirates",
+    "city": "South Orange",
+    "mascot": "Pirates",
+    "abbreviations": [
+      "SH"
+    ],
+    "polymarket_names": [
+      "Seton Hall Pirates"
+    ],
+    "kambi_names": [
+      "Seton Hall"
+    ]
+  },
+  {
+    "canonical": "st-johns",
+    "full_name": "St. John's Red Storm",
+    "city": "Queens",
+    "mascot": "Red Storm",
+    "abbreviations": [
+      "SJU"
+    ],
+    "polymarket_names": [
+      "St. John's Red Storm"
+    ],
+    "kambi_names": [
+      "St. John's",
+      "St John's"
+    ]
+  },
+  {
+    "canonical": "villanova",
+    "full_name": "Villanova Wildcats",
+    "city": "Villanova",
+    "mascot": "Wildcats",
+    "abbreviations": [
+      "NOVA"
+    ],
+    "polymarket_names": [
+      "Villanova Wildcats"
+    ],
+    "kambi_names": [
+      "Villanova"
+    ]
+  },
+  {
+    "canonical": "xavier",
+    "full_name": "Xavier Musketeers",
+    "city": "Cincinnati",
+    "mascot": "Musketeers",
+    "abbreviations": [
+      "XAV"
+    ],
+    "polymarket_names": [
+      "Xavier Musketeers"
+    ],
+    "kambi_names": [
+      "Xavier"
+    ]
+  },
+  {
+    "canonical": "charlotte",
+    "full_name": "Charlotte 49ers",
+    "city": "Charlotte",
+    "mascot": "49ers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Charlotte 49ers"
+    ],
+    "kambi_names": [
+      "Charlotte 49ers"
+    ]
+  },
+  {
+    "canonical": "east-carolina",
+    "full_name": "East Carolina Pirates",
+    "city": "Greenville",
+    "mascot": "Pirates",
+    "abbreviations": [
+      "ECU"
+    ],
+    "polymarket_names": [
+      "East Carolina Pirates"
+    ],
+    "kambi_names": [
+      "East Carolina"
+    ]
+  },
+  {
+    "canonical": "fau",
+    "full_name": "FAU Owls",
+    "city": "Boca Raton",
+    "mascot": "Owls",
+    "abbreviations": [
+      "FAU"
+    ],
+    "polymarket_names": [
+      "FAU Owls",
+      "Florida Atlantic Owls"
+    ],
+    "kambi_names": [
+      "Florida Atlantic"
+    ]
+  },
+  {
+    "canonical": "memphis",
+    "full_name": "Memphis Tigers",
+    "city": "Memphis",
+    "mascot": "Tigers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Memphis Tigers"
+    ],
+    "kambi_names": [
+      "Memphis Tigers"
+    ]
+  },
+  {
+    "canonical": "north-texas",
+    "full_name": "North Texas Mean Green",
+    "city": "Denton",
+    "mascot": "Mean Green",
+    "abbreviations": [
+      "UNT"
+    ],
+    "polymarket_names": [
+      "North Texas Mean Green"
+    ],
+    "kambi_names": [
+      "North Texas"
+    ]
+  },
+  {
+    "canonical": "rice",
+    "full_name": "Rice Owls",
+    "city": "Houston",
+    "mascot": "Owls",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Rice Owls"
+    ],
+    "kambi_names": [
+      "Rice"
+    ]
+  },
+  {
+    "canonical": "south-florida",
+    "full_name": "South Florida Bulls",
+    "city": "Tampa",
+    "mascot": "Bulls",
+    "abbreviations": [
+      "USF"
+    ],
+    "polymarket_names": [
+      "South Florida Bulls"
+    ],
+    "kambi_names": [
+      "South Florida"
+    ]
+  },
+  {
+    "canonical": "temple",
+    "full_name": "Temple Owls",
+    "city": "Philadelphia",
+    "mascot": "Owls",
+    "abbreviations": [
+      "TEM"
+    ],
+    "polymarket_names": [
+      "Temple Owls"
+    ],
+    "kambi_names": [
+      "Temple"
+    ]
+  },
+  {
+    "canonical": "tulane",
+    "full_name": "Tulane Green Wave",
+    "city": "New Orleans",
+    "mascot": "Green Wave",
+    "abbreviations": [
+      "TUL"
+    ],
+    "polymarket_names": [
+      "Tulane Green Wave"
+    ],
+    "kambi_names": [
+      "Tulane"
+    ]
+  },
+  {
+    "canonical": "tulsa",
+    "full_name": "Tulsa Golden Hurricane",
+    "city": "Tulsa",
+    "mascot": "Golden Hurricane",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Tulsa Golden Hurricane"
+    ],
+    "kambi_names": [
+      "Tulsa"
+    ]
+  },
+  {
+    "canonical": "uab",
+    "full_name": "UAB Blazers",
+    "city": "Birmingham",
+    "mascot": "Blazers",
+    "abbreviations": [
+      "UAB"
+    ],
+    "polymarket_names": [
+      "UAB Blazers"
+    ],
+    "kambi_names": [
+      "UAB"
+    ]
+  },
+  {
+    "canonical": "utsa",
+    "full_name": "UTSA Roadrunners",
+    "city": "San Antonio",
+    "mascot": "Roadrunners",
+    "abbreviations": [
+      "UTSA"
+    ],
+    "polymarket_names": [
+      "UTSA Roadrunners"
+    ],
+    "kambi_names": [
+      "UTSA"
+    ]
+  },
+  {
+    "canonical": "wichita-state",
+    "full_name": "Wichita State Shockers",
+    "city": "Wichita",
+    "mascot": "Shockers",
+    "abbreviations": [
+      "WICH"
+    ],
+    "polymarket_names": [
+      "Wichita State Shockers"
+    ],
+    "kambi_names": [
+      "Wichita State",
+      "Wichita St"
+    ]
+  },
+  {
+    "canonical": "air-force",
+    "full_name": "Air Force Falcons",
+    "city": "Colorado Springs",
+    "mascot": "Falcons",
+    "abbreviations": [
+      "AF"
+    ],
+    "polymarket_names": [
+      "Air Force Falcons"
+    ],
+    "kambi_names": [
+      "Air Force"
+    ]
+  },
+  {
+    "canonical": "boise-state",
+    "full_name": "Boise State Broncos",
+    "city": "Boise",
+    "mascot": "Broncos",
+    "abbreviations": [
+      "BSU"
+    ],
+    "polymarket_names": [
+      "Boise State Broncos"
+    ],
+    "kambi_names": [
+      "Boise State",
+      "Boise St"
+    ]
+  },
+  {
+    "canonical": "colorado-state",
+    "full_name": "Colorado State Rams",
+    "city": "Fort Collins",
+    "mascot": "Rams",
+    "abbreviations": [
+      "CSU"
+    ],
+    "polymarket_names": [
+      "Colorado State Rams"
+    ],
+    "kambi_names": [
+      "Colorado State",
+      "Colorado St"
+    ]
+  },
+  {
+    "canonical": "fresno-state",
+    "full_name": "Fresno State Bulldogs",
+    "city": "Fresno",
+    "mascot": "Bulldogs",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Fresno State Bulldogs"
+    ],
+    "kambi_names": [
+      "Fresno State",
+      "Fresno St"
+    ]
+  },
+  {
+    "canonical": "nevada",
+    "full_name": "Nevada Wolf Pack",
+    "city": "Reno",
+    "mascot": "Wolf Pack",
+    "abbreviations": [
+      "NEV"
+    ],
+    "polymarket_names": [
+      "Nevada Wolf Pack"
+    ],
+    "kambi_names": [
+      "Nevada"
+    ]
+  },
+  {
+    "canonical": "new-mexico",
+    "full_name": "New Mexico Lobos",
+    "city": "Albuquerque",
+    "mascot": "Lobos",
+    "abbreviations": [
+      "UNM"
+    ],
+    "polymarket_names": [
+      "New Mexico Lobos"
+    ],
+    "kambi_names": [
+      "New Mexico"
+    ]
+  },
+  {
+    "canonical": "san-diego-state",
+    "full_name": "San Diego State Aztecs",
+    "city": "San Diego",
+    "mascot": "Aztecs",
+    "abbreviations": [
+      "SDSU"
+    ],
+    "polymarket_names": [
+      "San Diego State Aztecs"
+    ],
+    "kambi_names": [
+      "San Diego State",
+      "San Diego St"
+    ]
+  },
+  {
+    "canonical": "san-jose-state",
+    "full_name": "San Jose State Spartans",
+    "city": "San Jose",
+    "mascot": "Spartans",
+    "abbreviations": [
+      "SJSU"
+    ],
+    "polymarket_names": [
+      "San Jose State Spartans"
+    ],
+    "kambi_names": [
+      "San Jose State",
+      "San Jose St",
+      "San Jos\u00c3\u00a9 State"
+    ]
+  },
+  {
+    "canonical": "unlv",
+    "full_name": "UNLV Rebels",
+    "city": "Las Vegas",
+    "mascot": "Rebels",
+    "abbreviations": [
+      "UNLV"
+    ],
+    "polymarket_names": [
+      "UNLV Rebels",
+      "UNLV Runnin' Rebels"
+    ],
+    "kambi_names": [
+      "UNLV",
+      "UNLV Runnin' Rebels"
+    ]
+  },
+  {
+    "canonical": "utah-state",
+    "full_name": "Utah State Aggies",
+    "city": "Logan",
+    "mascot": "Aggies",
+    "abbreviations": [
+      "USU"
+    ],
+    "polymarket_names": [
+      "Utah State Aggies"
+    ],
+    "kambi_names": [
+      "Utah State",
+      "Utah St"
+    ]
+  },
+  {
+    "canonical": "wyoming",
+    "full_name": "Wyoming Cowboys",
+    "city": "Laramie",
+    "mascot": "Cowboys",
+    "abbreviations": [
+      "WYO"
+    ],
+    "polymarket_names": [
+      "Wyoming Cowboys"
+    ],
+    "kambi_names": [
+      "Wyoming"
+    ]
+  },
+  {
+    "canonical": "gonzaga",
+    "full_name": "Gonzaga Bulldogs",
+    "city": "Spokane",
+    "mascot": "Bulldogs",
+    "abbreviations": [
+      "GONZ",
+      "ZAGA"
+    ],
+    "polymarket_names": [
+      "Gonzaga Bulldogs"
+    ],
+    "kambi_names": [
+      "Gonzaga"
+    ]
+  },
+  {
+    "canonical": "saint-marys",
+    "full_name": "Saint Mary's Gaels",
+    "city": "Moraga",
+    "mascot": "Gaels",
+    "abbreviations": [
+      "SMC"
+    ],
+    "polymarket_names": [
+      "Saint Mary's Gaels"
+    ],
+    "kambi_names": [
+      "Saint Mary's",
+      "St. Mary's"
+    ]
+  },
+  {
+    "canonical": "san-francisco",
+    "full_name": "San Francisco Dons",
+    "city": "San Francisco",
+    "mascot": "Dons",
+    "abbreviations": [
+      "USF"
+    ],
+    "polymarket_names": [
+      "San Francisco Dons"
+    ],
+    "kambi_names": [
+      "San Francisco"
+    ]
+  },
+  {
+    "canonical": "santa-clara",
+    "full_name": "Santa Clara Broncos",
+    "city": "Santa Clara",
+    "mascot": "Broncos",
+    "abbreviations": [
+      "SCU"
+    ],
+    "polymarket_names": [
+      "Santa Clara Broncos"
+    ],
+    "kambi_names": [
+      "Santa Clara"
+    ]
+  },
+  {
+    "canonical": "lmu",
+    "full_name": "Loyola Marymount Lions",
+    "city": "Los Angeles",
+    "mascot": "Lions",
+    "abbreviations": [
+      "LMU"
+    ],
+    "polymarket_names": [
+      "Loyola Marymount Lions"
+    ],
+    "kambi_names": [
+      "Loyola Marymount"
+    ]
+  },
+  {
+    "canonical": "pepperdine",
+    "full_name": "Pepperdine Waves",
+    "city": "Malibu",
+    "mascot": "Waves",
+    "abbreviations": [
+      "PEPP"
+    ],
+    "polymarket_names": [
+      "Pepperdine Waves"
+    ],
+    "kambi_names": [
+      "Pepperdine"
+    ]
+  },
+  {
+    "canonical": "pacific",
+    "full_name": "Pacific Tigers",
+    "city": "Stockton",
+    "mascot": "Tigers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Pacific Tigers"
+    ],
+    "kambi_names": [
+      "Pacific"
+    ]
+  },
+  {
+    "canonical": "portland",
+    "full_name": "Portland Pilots",
+    "city": "Portland",
+    "mascot": "Pilots",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Portland Pilots"
+    ],
+    "kambi_names": [
+      "Portland"
+    ]
+  },
+  {
+    "canonical": "dayton",
+    "full_name": "Dayton Flyers",
+    "city": "Dayton",
+    "mascot": "Flyers",
+    "abbreviations": [
+      "DAY"
+    ],
+    "polymarket_names": [
+      "Dayton Flyers"
+    ],
+    "kambi_names": [
+      "Dayton"
+    ]
+  },
+  {
+    "canonical": "davidson",
+    "full_name": "Davidson Wildcats",
+    "city": "Davidson",
+    "mascot": "Wildcats",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Davidson Wildcats"
+    ],
+    "kambi_names": [
+      "Davidson"
+    ]
+  },
+  {
+    "canonical": "duquesne",
+    "full_name": "Duquesne Dukes",
+    "city": "Pittsburgh",
+    "mascot": "Dukes",
+    "abbreviations": [
+      "DUQ"
+    ],
+    "polymarket_names": [
+      "Duquesne Dukes"
+    ],
+    "kambi_names": [
+      "Duquesne"
+    ]
+  },
+  {
+    "canonical": "fordham",
+    "full_name": "Fordham Rams",
+    "city": "Bronx",
+    "mascot": "Rams",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Fordham Rams"
+    ],
+    "kambi_names": [
+      "Fordham"
+    ]
+  },
+  {
+    "canonical": "george-mason",
+    "full_name": "George Mason Patriots",
+    "city": "Fairfax",
+    "mascot": "Patriots",
+    "abbreviations": [
+      "GMU"
+    ],
+    "polymarket_names": [
+      "George Mason Patriots"
+    ],
+    "kambi_names": [
+      "George Mason"
+    ]
+  },
+  {
+    "canonical": "george-washington",
+    "full_name": "George Washington Revolutionaries",
+    "city": "Washington",
+    "mascot": "Revolutionaries",
+    "abbreviations": [
+      "GW"
+    ],
+    "polymarket_names": [
+      "George Washington Revolutionaries"
+    ],
+    "kambi_names": [
+      "George Washington"
+    ]
+  },
+  {
+    "canonical": "la-salle",
+    "full_name": "La Salle Explorers",
+    "city": "Philadelphia",
+    "mascot": "Explorers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "La Salle Explorers"
+    ],
+    "kambi_names": [
+      "La Salle"
+    ]
+  },
+  {
+    "canonical": "loyola-chicago",
+    "full_name": "Loyola Chicago Ramblers",
+    "city": "Chicago",
+    "mascot": "Ramblers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Loyola Chicago Ramblers"
+    ],
+    "kambi_names": [
+      "Loyola Chicago",
+      "Loyola-Chicago"
+    ]
+  },
+  {
+    "canonical": "rhode-island",
+    "full_name": "Rhode Island Rams",
+    "city": "Kingston",
+    "mascot": "Rams",
+    "abbreviations": [
+      "URI"
+    ],
+    "polymarket_names": [
+      "Rhode Island Rams"
+    ],
+    "kambi_names": [
+      "Rhode Island"
+    ]
+  },
+  {
+    "canonical": "richmond",
+    "full_name": "Richmond Spiders",
+    "city": "Richmond",
+    "mascot": "Spiders",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Richmond Spiders"
+    ],
+    "kambi_names": [
+      "Richmond"
+    ]
+  },
+  {
+    "canonical": "saint-josephs",
+    "full_name": "Saint Joseph's Hawks",
+    "city": "Philadelphia",
+    "mascot": "Hawks",
+    "abbreviations": [
+      "SJU"
+    ],
+    "polymarket_names": [
+      "Saint Joseph's Hawks"
+    ],
+    "kambi_names": [
+      "Saint Joseph's",
+      "St. Joseph's"
+    ]
+  },
+  {
+    "canonical": "saint-louis",
+    "full_name": "Saint Louis Billikens",
+    "city": "St. Louis",
+    "mascot": "Billikens",
+    "abbreviations": [
+      "SLU"
+    ],
+    "polymarket_names": [
+      "Saint Louis Billikens"
+    ],
+    "kambi_names": [
+      "Saint Louis",
+      "St. Louis"
+    ]
+  },
+  {
+    "canonical": "umass",
+    "full_name": "UMass Minutemen",
+    "city": "Amherst",
+    "mascot": "Minutemen",
+    "abbreviations": [
+      "UMASS"
+    ],
+    "polymarket_names": [
+      "UMass Minutemen",
+      "Massachusetts Minutemen"
+    ],
+    "kambi_names": [
+      "UMass",
+      "Massachusetts"
+    ]
+  },
+  {
+    "canonical": "vcu",
+    "full_name": "VCU Rams",
+    "city": "Richmond",
+    "mascot": "Rams",
+    "abbreviations": [
+      "VCU"
+    ],
+    "polymarket_names": [
+      "VCU Rams"
+    ],
+    "kambi_names": [
+      "VCU"
+    ]
+  },
+  {
+    "canonical": "belmont",
+    "full_name": "Belmont Bruins",
+    "city": "Nashville",
+    "mascot": "Bruins",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Belmont Bruins"
+    ],
+    "kambi_names": [
+      "Belmont"
+    ]
+  },
+  {
+    "canonical": "bradley",
+    "full_name": "Bradley Braves",
+    "city": "Peoria",
+    "mascot": "Braves",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Bradley Braves"
+    ],
+    "kambi_names": [
+      "Bradley"
+    ]
+  },
+  {
+    "canonical": "drake",
+    "full_name": "Drake Bulldogs",
+    "city": "Des Moines",
+    "mascot": "Bulldogs",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Drake Bulldogs"
+    ],
+    "kambi_names": [
+      "Drake"
+    ]
+  },
+  {
+    "canonical": "evansville",
+    "full_name": "Evansville Purple Aces",
+    "city": "Evansville",
+    "mascot": "Purple Aces",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Evansville Purple Aces",
+      "Evansville Aces"
+    ],
+    "kambi_names": [
+      "Evansville"
+    ]
+  },
+  {
+    "canonical": "illinois-state",
+    "full_name": "Illinois State Redbirds",
+    "city": "Normal",
+    "mascot": "Redbirds",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Illinois State Redbirds"
+    ],
+    "kambi_names": [
+      "Illinois State",
+      "Illinois St"
+    ]
+  },
+  {
+    "canonical": "indiana-state",
+    "full_name": "Indiana State Sycamores",
+    "city": "Terre Haute",
+    "mascot": "Sycamores",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Indiana State Sycamores"
+    ],
+    "kambi_names": [
+      "Indiana State",
+      "Indiana St"
+    ]
+  },
+  {
+    "canonical": "missouri-state",
+    "full_name": "Missouri State Bears",
+    "city": "Springfield",
+    "mascot": "Bears",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Missouri State Bears"
+    ],
+    "kambi_names": [
+      "Missouri State",
+      "Missouri St"
+    ]
+  },
+  {
+    "canonical": "murray-state",
+    "full_name": "Murray State Racers",
+    "city": "Murray",
+    "mascot": "Racers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Murray State Racers"
+    ],
+    "kambi_names": [
+      "Murray State",
+      "Murray St"
+    ]
+  },
+  {
+    "canonical": "northern-iowa",
+    "full_name": "Northern Iowa Panthers",
+    "city": "Cedar Falls",
+    "mascot": "Panthers",
+    "abbreviations": [
+      "UNI"
+    ],
+    "polymarket_names": [
+      "Northern Iowa Panthers"
+    ],
+    "kambi_names": [
+      "Northern Iowa"
+    ]
+  },
+  {
+    "canonical": "southern-illinois",
+    "full_name": "Southern Illinois Salukis",
+    "city": "Carbondale",
+    "mascot": "Salukis",
+    "abbreviations": [
+      "SIU"
+    ],
+    "polymarket_names": [
+      "Southern Illinois Salukis"
+    ],
+    "kambi_names": [
+      "Southern Illinois"
+    ]
+  },
+  {
+    "canonical": "uic",
+    "full_name": "UIC Flames",
+    "city": "Chicago",
+    "mascot": "Flames",
+    "abbreviations": [
+      "UIC"
+    ],
+    "polymarket_names": [
+      "UIC Flames"
+    ],
+    "kambi_names": [
+      "UIC"
+    ]
+  },
+  {
+    "canonical": "valparaiso",
+    "full_name": "Valparaiso Beacons",
+    "city": "Valparaiso",
+    "mascot": "Beacons",
+    "abbreviations": [
+      "VALPO"
+    ],
+    "polymarket_names": [
+      "Valparaiso Beacons"
+    ],
+    "kambi_names": [
+      "Valparaiso"
+    ]
+  },
+  {
+    "canonical": "brown",
+    "full_name": "Brown Bears",
+    "city": "Providence",
+    "mascot": "Bears",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Brown Bears"
+    ],
+    "kambi_names": [
+      "Brown"
+    ]
+  },
+  {
+    "canonical": "columbia",
+    "full_name": "Columbia Lions",
+    "city": "New York",
+    "mascot": "Lions",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Columbia Lions"
+    ],
+    "kambi_names": [
+      "Columbia"
+    ]
+  },
+  {
+    "canonical": "cornell",
+    "full_name": "Cornell Big Red",
+    "city": "Ithaca",
+    "mascot": "Big Red",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Cornell Big Red"
+    ],
+    "kambi_names": [
+      "Cornell"
+    ]
+  },
+  {
+    "canonical": "dartmouth",
+    "full_name": "Dartmouth Big Green",
+    "city": "Hanover",
+    "mascot": "Big Green",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Dartmouth Big Green"
+    ],
+    "kambi_names": [
+      "Dartmouth"
+    ]
+  },
+  {
+    "canonical": "harvard",
+    "full_name": "Harvard Crimson",
+    "city": "Cambridge",
+    "mascot": "Crimson",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Harvard Crimson"
+    ],
+    "kambi_names": [
+      "Harvard"
+    ]
+  },
+  {
+    "canonical": "penn",
+    "full_name": "Penn Quakers",
+    "city": "Philadelphia",
+    "mascot": "Quakers",
+    "abbreviations": [
+      "PENN"
+    ],
+    "polymarket_names": [
+      "Penn Quakers"
+    ],
+    "kambi_names": [
+      "Penn"
+    ]
+  },
+  {
+    "canonical": "princeton",
+    "full_name": "Princeton Tigers",
+    "city": "Princeton",
+    "mascot": "Tigers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Princeton Tigers"
+    ],
+    "kambi_names": [
+      "Princeton"
+    ]
+  },
+  {
+    "canonical": "yale",
+    "full_name": "Yale Bulldogs",
+    "city": "New Haven",
+    "mascot": "Bulldogs",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Yale Bulldogs"
+    ],
+    "kambi_names": [
+      "Yale"
+    ]
+  },
+  {
+    "canonical": "charleston",
+    "full_name": "Charleston Cougars",
+    "city": "Charleston",
+    "mascot": "Cougars",
+    "abbreviations": [
+      "COFC"
+    ],
+    "polymarket_names": [
+      "Charleston Cougars"
+    ],
+    "kambi_names": [
+      "Charleston"
+    ]
+  },
+  {
+    "canonical": "delaware",
+    "full_name": "Delaware Fightin' Blue Hens",
+    "city": "Newark",
+    "mascot": "Fightin' Blue Hens",
+    "abbreviations": [
+      "DEL"
+    ],
+    "polymarket_names": [
+      "Delaware Fightin' Blue Hens"
+    ],
+    "kambi_names": [
+      "Delaware"
+    ]
+  },
+  {
+    "canonical": "drexel",
+    "full_name": "Drexel Dragons",
+    "city": "Philadelphia",
+    "mascot": "Dragons",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Drexel Dragons"
+    ],
+    "kambi_names": [
+      "Drexel"
+    ]
+  },
+  {
+    "canonical": "elon",
+    "full_name": "Elon Phoenix",
+    "city": "Elon",
+    "mascot": "Phoenix",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Elon Phoenix"
+    ],
+    "kambi_names": [
+      "Elon"
+    ]
+  },
+  {
+    "canonical": "hampton",
+    "full_name": "Hampton Pirates",
+    "city": "Hampton",
+    "mascot": "Pirates",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Hampton Pirates"
+    ],
+    "kambi_names": [
+      "Hampton"
+    ]
+  },
+  {
+    "canonical": "hofstra",
+    "full_name": "Hofstra Pride",
+    "city": "Hempstead",
+    "mascot": "Pride",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Hofstra Pride"
+    ],
+    "kambi_names": [
+      "Hofstra"
+    ]
+  },
+  {
+    "canonical": "monmouth",
+    "full_name": "Monmouth Hawks",
+    "city": "West Long Branch",
+    "mascot": "Hawks",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Monmouth Hawks"
+    ],
+    "kambi_names": [
+      "Monmouth"
+    ]
+  },
+  {
+    "canonical": "northeastern",
+    "full_name": "Northeastern Huskies",
+    "city": "Boston",
+    "mascot": "Huskies",
+    "abbreviations": [
+      "NEU"
+    ],
+    "polymarket_names": [
+      "Northeastern Huskies"
+    ],
+    "kambi_names": [
+      "Northeastern"
+    ]
+  },
+  {
+    "canonical": "stony-brook",
+    "full_name": "Stony Brook Seawolves",
+    "city": "Stony Brook",
+    "mascot": "Seawolves",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Stony Brook Seawolves"
+    ],
+    "kambi_names": [
+      "Stony Brook"
+    ]
+  },
+  {
+    "canonical": "towson",
+    "full_name": "Towson Tigers",
+    "city": "Towson",
+    "mascot": "Tigers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Towson Tigers"
+    ],
+    "kambi_names": [
+      "Towson"
+    ]
+  },
+  {
+    "canonical": "william-mary",
+    "full_name": "William & Mary Tribe",
+    "city": "Williamsburg",
+    "mascot": "Tribe",
+    "abbreviations": [
+      "W&M"
+    ],
+    "polymarket_names": [
+      "William & Mary Tribe"
+    ],
+    "kambi_names": [
+      "William & Mary"
+    ]
+  },
+  {
+    "canonical": "uncw",
+    "full_name": "UNC Wilmington Seahawks",
+    "city": "Wilmington",
+    "mascot": "Seahawks",
+    "abbreviations": [
+      "UNCW"
+    ],
+    "polymarket_names": [
+      "UNC Wilmington Seahawks",
+      "UNCW Seahawks"
+    ],
+    "kambi_names": [
+      "UNC Wilmington"
+    ]
+  },
+  {
+    "canonical": "appalachian-state",
+    "full_name": "Appalachian State Mountaineers",
+    "city": "Boone",
+    "mascot": "Mountaineers",
+    "abbreviations": [
+      "APP"
+    ],
+    "polymarket_names": [
+      "Appalachian State Mountaineers"
+    ],
+    "kambi_names": [
+      "Appalachian State",
+      "Appalachian St",
+      "App State"
+    ]
+  },
+  {
+    "canonical": "arkansas-state",
+    "full_name": "Arkansas State Red Wolves",
+    "city": "Jonesboro",
+    "mascot": "Red Wolves",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Arkansas State Red Wolves"
+    ],
+    "kambi_names": [
+      "Arkansas State",
+      "Arkansas St"
+    ]
+  },
+  {
+    "canonical": "coastal-carolina",
+    "full_name": "Coastal Carolina Chanticleers",
+    "city": "Conway",
+    "mascot": "Chanticleers",
+    "abbreviations": [
+      "CCU"
+    ],
+    "polymarket_names": [
+      "Coastal Carolina Chanticleers"
+    ],
+    "kambi_names": [
+      "Coastal Carolina"
+    ]
+  },
+  {
+    "canonical": "georgia-southern",
+    "full_name": "Georgia Southern Eagles",
+    "city": "Statesboro",
+    "mascot": "Eagles",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Georgia Southern Eagles"
+    ],
+    "kambi_names": [
+      "Georgia Southern"
+    ]
+  },
+  {
+    "canonical": "georgia-state",
+    "full_name": "Georgia State Panthers",
+    "city": "Atlanta",
+    "mascot": "Panthers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Georgia State Panthers"
+    ],
+    "kambi_names": [
+      "Georgia State",
+      "Georgia St"
+    ]
+  },
+  {
+    "canonical": "james-madison",
+    "full_name": "James Madison Dukes",
+    "city": "Harrisonburg",
+    "mascot": "Dukes",
+    "abbreviations": [
+      "JMU"
+    ],
+    "polymarket_names": [
+      "James Madison Dukes"
+    ],
+    "kambi_names": [
+      "James Madison"
+    ]
+  },
+  {
+    "canonical": "louisiana",
+    "full_name": "Louisiana Ragin' Cajuns",
+    "city": "Lafayette",
+    "mascot": "Ragin' Cajuns",
+    "abbreviations": [
+      "ULL"
+    ],
+    "polymarket_names": [
+      "Louisiana Ragin' Cajuns",
+      "Louisiana-Lafayette Ragin' Cajuns"
+    ],
+    "kambi_names": [
+      "Louisiana",
+      "Louisiana-Lafayette"
+    ]
+  },
+  {
+    "canonical": "marshall",
+    "full_name": "Marshall Thundering Herd",
+    "city": "Huntington",
+    "mascot": "Thundering Herd",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Marshall Thundering Herd"
+    ],
+    "kambi_names": [
+      "Marshall"
+    ]
+  },
+  {
+    "canonical": "old-dominion",
+    "full_name": "Old Dominion Monarchs",
+    "city": "Norfolk",
+    "mascot": "Monarchs",
+    "abbreviations": [
+      "ODU"
+    ],
+    "polymarket_names": [
+      "Old Dominion Monarchs"
+    ],
+    "kambi_names": [
+      "Old Dominion"
+    ]
+  },
+  {
+    "canonical": "southern-miss",
+    "full_name": "Southern Miss Golden Eagles",
+    "city": "Hattiesburg",
+    "mascot": "Golden Eagles",
+    "abbreviations": [
+      "USM"
+    ],
+    "polymarket_names": [
+      "Southern Miss Golden Eagles"
+    ],
+    "kambi_names": [
+      "Southern Miss"
+    ]
+  },
+  {
+    "canonical": "texas-state",
+    "full_name": "Texas State Bobcats",
+    "city": "San Marcos",
+    "mascot": "Bobcats",
+    "abbreviations": [
+      "TXST"
+    ],
+    "polymarket_names": [
+      "Texas State Bobcats"
+    ],
+    "kambi_names": [
+      "Texas State",
+      "Texas St"
+    ]
+  },
+  {
+    "canonical": "troy",
+    "full_name": "Troy Trojans",
+    "city": "Troy",
+    "mascot": "Trojans",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Troy Trojans"
+    ],
+    "kambi_names": [
+      "Troy"
+    ]
+  },
+  {
+    "canonical": "fiu",
+    "full_name": "FIU Panthers",
+    "city": "Miami",
+    "mascot": "Panthers",
+    "abbreviations": [
+      "FIU"
+    ],
+    "polymarket_names": [
+      "FIU Panthers",
+      "Florida International Golden Panthers",
+      "Florida International Panthers"
+    ],
+    "kambi_names": [
+      "FIU",
+      "Florida International"
+    ]
+  },
+  {
+    "canonical": "kennesaw-state",
+    "full_name": "Kennesaw State Owls",
+    "city": "Kennesaw",
+    "mascot": "Owls",
+    "abbreviations": [
+      "KSU"
+    ],
+    "polymarket_names": [
+      "Kennesaw State Owls"
+    ],
+    "kambi_names": [
+      "Kennesaw State",
+      "Kennesaw St"
+    ]
+  },
+  {
+    "canonical": "liberty",
+    "full_name": "Liberty Flames",
+    "city": "Lynchburg",
+    "mascot": "Flames",
+    "abbreviations": [
+      "LIB"
+    ],
+    "polymarket_names": [
+      "Liberty Flames"
+    ],
+    "kambi_names": [
+      "Liberty"
+    ]
+  },
+  {
+    "canonical": "louisiana-tech",
+    "full_name": "Louisiana Tech Bulldogs",
+    "city": "Ruston",
+    "mascot": "Bulldogs",
+    "abbreviations": [
+      "LT"
+    ],
+    "polymarket_names": [
+      "Louisiana Tech Bulldogs"
+    ],
+    "kambi_names": [
+      "Louisiana Tech"
+    ]
+  },
+  {
+    "canonical": "middle-tennessee",
+    "full_name": "Middle Tennessee Blue Raiders",
+    "city": "Murfreesboro",
+    "mascot": "Blue Raiders",
+    "abbreviations": [
+      "MTSU"
+    ],
+    "polymarket_names": [
+      "Middle Tennessee Blue Raiders"
+    ],
+    "kambi_names": [
+      "Middle Tennessee"
+    ]
+  },
+  {
+    "canonical": "new-mexico-state",
+    "full_name": "New Mexico State Aggies",
+    "city": "Las Cruces",
+    "mascot": "Aggies",
+    "abbreviations": [
+      "NMSU"
+    ],
+    "polymarket_names": [
+      "New Mexico State Aggies"
+    ],
+    "kambi_names": [
+      "New Mexico State",
+      "New Mexico St"
+    ]
+  },
+  {
+    "canonical": "sam-houston",
+    "full_name": "Sam Houston Bearkats",
+    "city": "Huntsville",
+    "mascot": "Bearkats",
+    "abbreviations": [
+      "SHSU"
+    ],
+    "polymarket_names": [
+      "Sam Houston Bearkats"
+    ],
+    "kambi_names": [
+      "Sam Houston",
+      "Sam Houston State"
+    ]
+  },
+  {
+    "canonical": "western-kentucky",
+    "full_name": "Western Kentucky Hilltoppers",
+    "city": "Bowling Green",
+    "mascot": "Hilltoppers",
+    "abbreviations": [
+      "WKU"
+    ],
+    "polymarket_names": [
+      "Western Kentucky Hilltoppers"
+    ],
+    "kambi_names": [
+      "Western Kentucky"
+    ]
+  },
+  {
+    "canonical": "jacksonville-state",
+    "full_name": "Jacksonville State Gamecocks",
+    "city": "Jacksonville",
+    "mascot": "Gamecocks",
+    "abbreviations": [
+      "JSU"
+    ],
+    "polymarket_names": [
+      "Jacksonville State Gamecocks"
+    ],
+    "kambi_names": [
+      "Jacksonville State",
+      "Jacksonville St"
+    ]
+  },
+  {
+    "canonical": "akron",
+    "full_name": "Akron Zips",
+    "city": "Akron",
+    "mascot": "Zips",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Akron Zips"
+    ],
+    "kambi_names": [
+      "Akron"
+    ]
+  },
+  {
+    "canonical": "ball-state",
+    "full_name": "Ball State Cardinals",
+    "city": "Muncie",
+    "mascot": "Cardinals",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Ball State Cardinals"
+    ],
+    "kambi_names": [
+      "Ball State",
+      "Ball St"
+    ]
+  },
+  {
+    "canonical": "bowling-green",
+    "full_name": "Bowling Green Falcons",
+    "city": "Bowling Green",
+    "mascot": "Falcons",
+    "abbreviations": [
+      "BGSU"
+    ],
+    "polymarket_names": [
+      "Bowling Green Falcons"
+    ],
+    "kambi_names": [
+      "Bowling Green"
+    ]
+  },
+  {
+    "canonical": "buffalo",
+    "full_name": "Buffalo Bulls",
+    "city": "Buffalo",
+    "mascot": "Bulls",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Buffalo Bulls"
+    ],
+    "kambi_names": [
+      "Buffalo"
+    ]
+  },
+  {
+    "canonical": "central-michigan",
+    "full_name": "Central Michigan Chippewas",
+    "city": "Mount Pleasant",
+    "mascot": "Chippewas",
+    "abbreviations": [
+      "CMU"
+    ],
+    "polymarket_names": [
+      "Central Michigan Chippewas"
+    ],
+    "kambi_names": [
+      "Central Michigan"
+    ]
+  },
+  {
+    "canonical": "eastern-michigan",
+    "full_name": "Eastern Michigan Eagles",
+    "city": "Ypsilanti",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "EMU"
+    ],
+    "polymarket_names": [
+      "Eastern Michigan Eagles"
+    ],
+    "kambi_names": [
+      "Eastern Michigan"
+    ]
+  },
+  {
+    "canonical": "kent-state",
+    "full_name": "Kent State Golden Flashes",
+    "city": "Kent",
+    "mascot": "Golden Flashes",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Kent State Golden Flashes"
+    ],
+    "kambi_names": [
+      "Kent State",
+      "Kent St"
+    ]
+  },
+  {
+    "canonical": "miami-oh",
+    "full_name": "Miami (OH) RedHawks",
+    "city": "Oxford",
+    "mascot": "RedHawks",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Miami (OH) RedHawks"
+    ],
+    "kambi_names": [
+      "Miami (OH)",
+      "Miami Ohio",
+      "Miami RedHawks"
+    ]
+  },
+  {
+    "canonical": "northern-illinois",
+    "full_name": "Northern Illinois Huskies",
+    "city": "DeKalb",
+    "mascot": "Huskies",
+    "abbreviations": [
+      "NIU"
+    ],
+    "polymarket_names": [
+      "Northern Illinois Huskies"
+    ],
+    "kambi_names": [
+      "Northern Illinois"
+    ]
+  },
+  {
+    "canonical": "ohio",
+    "full_name": "Ohio Bobcats",
+    "city": "Athens",
+    "mascot": "Bobcats",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Ohio Bobcats"
+    ],
+    "kambi_names": [
+      "Ohio"
+    ]
+  },
+  {
+    "canonical": "toledo",
+    "full_name": "Toledo Rockets",
+    "city": "Toledo",
+    "mascot": "Rockets",
+    "abbreviations": [
+      "TOL"
+    ],
+    "polymarket_names": [
+      "Toledo Rockets"
+    ],
+    "kambi_names": [
+      "Toledo"
+    ]
+  },
+  {
+    "canonical": "western-michigan",
+    "full_name": "Western Michigan Broncos",
+    "city": "Kalamazoo",
+    "mascot": "Broncos",
+    "abbreviations": [
+      "WMU"
+    ],
+    "polymarket_names": [
+      "Western Michigan Broncos"
+    ],
+    "kambi_names": [
+      "Western Michigan"
+    ]
+  },
+  {
+    "canonical": "chattanooga",
+    "full_name": "Chattanooga Mocs",
+    "city": "Chattanooga",
+    "mascot": "Mocs",
+    "abbreviations": [
+      "UTC"
+    ],
+    "polymarket_names": [
+      "Chattanooga Mocs"
+    ],
+    "kambi_names": [
+      "Chattanooga"
+    ]
+  },
+  {
+    "canonical": "etsu",
+    "full_name": "ETSU Buccaneers",
+    "city": "Johnson City",
+    "mascot": "Buccaneers",
+    "abbreviations": [
+      "ETSU"
+    ],
+    "polymarket_names": [
+      "ETSU Buccaneers"
+    ],
+    "kambi_names": [
+      "ETSU"
+    ]
+  },
+  {
+    "canonical": "furman",
+    "full_name": "Furman Paladins",
+    "city": "Greenville",
+    "mascot": "Paladins",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Furman Paladins"
+    ],
+    "kambi_names": [
+      "Furman"
+    ]
+  },
+  {
+    "canonical": "mercer",
+    "full_name": "Mercer Bears",
+    "city": "Macon",
+    "mascot": "Bears",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Mercer Bears"
+    ],
+    "kambi_names": [
+      "Mercer"
+    ]
+  },
+  {
+    "canonical": "samford",
+    "full_name": "Samford Bulldogs",
+    "city": "Birmingham",
+    "mascot": "Bulldogs",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Samford Bulldogs"
+    ],
+    "kambi_names": [
+      "Samford"
+    ]
+  },
+  {
+    "canonical": "uncg",
+    "full_name": "UNC Greensboro Spartans",
+    "city": "Greensboro",
+    "mascot": "Spartans",
+    "abbreviations": [
+      "UNCG"
+    ],
+    "polymarket_names": [
+      "UNC Greensboro Spartans",
+      "UNCG Spartans"
+    ],
+    "kambi_names": [
+      "UNC Greensboro",
+      "UNCG"
+    ]
+  },
+  {
+    "canonical": "wofford",
+    "full_name": "Wofford Terriers",
+    "city": "Spartanburg",
+    "mascot": "Terriers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Wofford Terriers"
+    ],
+    "kambi_names": [
+      "Wofford"
+    ]
+  },
+  {
+    "canonical": "western-carolina",
+    "full_name": "Western Carolina Catamounts",
+    "city": "Cullowhee",
+    "mascot": "Catamounts",
+    "abbreviations": [
+      "WCU"
+    ],
+    "polymarket_names": [
+      "Western Carolina Catamounts"
+    ],
+    "kambi_names": [
+      "Western Carolina"
+    ]
+  },
+  {
+    "canonical": "the-citadel",
+    "full_name": "The Citadel Bulldogs",
+    "city": "Charleston",
+    "mascot": "Bulldogs",
+    "abbreviations": [],
+    "polymarket_names": [
+      "The Citadel Bulldogs"
+    ],
+    "kambi_names": [
+      "The Citadel"
+    ]
+  },
+  {
+    "canonical": "vmi",
+    "full_name": "VMI Keydets",
+    "city": "Lexington",
+    "mascot": "Keydets",
+    "abbreviations": [
+      "VMI"
+    ],
+    "polymarket_names": [
+      "VMI Keydets"
+    ],
+    "kambi_names": [
+      "VMI"
+    ]
+  },
+  {
+    "canonical": "cleveland-state",
+    "full_name": "Cleveland State Vikings",
+    "city": "Cleveland",
+    "mascot": "Vikings",
+    "abbreviations": [
+      "CSU"
+    ],
+    "polymarket_names": [
+      "Cleveland State Vikings"
+    ],
+    "kambi_names": [
+      "Cleveland State",
+      "Cleveland St"
+    ]
+  },
+  {
+    "canonical": "detroit-mercy",
+    "full_name": "Detroit Mercy Titans",
+    "city": "Detroit",
+    "mascot": "Titans",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Detroit Mercy Titans",
+      "Detroit Titans"
+    ],
+    "kambi_names": [
+      "Detroit Mercy",
+      "Detroit",
+      "Detroit Titans"
+    ]
+  },
+  {
+    "canonical": "green-bay",
+    "full_name": "Green Bay Phoenix",
+    "city": "Green Bay",
+    "mascot": "Phoenix",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Green Bay Phoenix"
+    ],
+    "kambi_names": [
+      "Green Bay"
+    ]
+  },
+  {
+    "canonical": "iupui",
+    "full_name": "IUPUI Jaguars",
+    "city": "Indianapolis",
+    "mascot": "Jaguars",
+    "abbreviations": [
+      "IUPUI"
+    ],
+    "polymarket_names": [
+      "IUPUI Jaguars"
+    ],
+    "kambi_names": [
+      "IUPUI"
+    ]
+  },
+  {
+    "canonical": "milwaukee",
+    "full_name": "Milwaukee Panthers",
+    "city": "Milwaukee",
+    "mascot": "Panthers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Milwaukee Panthers"
+    ],
+    "kambi_names": [
+      "Milwaukee Panthers"
+    ]
+  },
+  {
+    "canonical": "northern-kentucky",
+    "full_name": "Northern Kentucky Norse",
+    "city": "Highland Heights",
+    "mascot": "Norse",
+    "abbreviations": [
+      "NKU"
+    ],
+    "polymarket_names": [
+      "Northern Kentucky Norse"
+    ],
+    "kambi_names": [
+      "Northern Kentucky"
+    ]
+  },
+  {
+    "canonical": "oakland",
+    "full_name": "Oakland Golden Grizzlies",
+    "city": "Rochester",
+    "mascot": "Golden Grizzlies",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Oakland Golden Grizzlies"
+    ],
+    "kambi_names": [
+      "Oakland"
+    ]
+  },
+  {
+    "canonical": "wright-state",
+    "full_name": "Wright State Raiders",
+    "city": "Dayton",
+    "mascot": "Raiders",
+    "abbreviations": [
+      "WSU"
+    ],
+    "polymarket_names": [
+      "Wright State Raiders"
+    ],
+    "kambi_names": [
+      "Wright State",
+      "Wright St"
+    ]
+  },
+  {
+    "canonical": "youngstown-state",
+    "full_name": "Youngstown State Penguins",
+    "city": "Youngstown",
+    "mascot": "Penguins",
+    "abbreviations": [
+      "YSU"
+    ],
+    "polymarket_names": [
+      "Youngstown State Penguins"
+    ],
+    "kambi_names": [
+      "Youngstown State",
+      "Youngstown St"
+    ]
+  },
+  {
+    "canonical": "lipscomb",
+    "full_name": "Lipscomb Bisons",
+    "city": "Nashville",
+    "mascot": "Bisons",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Lipscomb Bisons"
+    ],
+    "kambi_names": [
+      "Lipscomb"
+    ]
+  },
+  {
+    "canonical": "stetson",
+    "full_name": "Stetson Hatters",
+    "city": "DeLand",
+    "mascot": "Hatters",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Stetson Hatters"
+    ],
+    "kambi_names": [
+      "Stetson"
+    ]
+  },
+  {
+    "canonical": "jacksonville",
+    "full_name": "Jacksonville Dolphins",
+    "city": "Jacksonville",
+    "mascot": "Dolphins",
+    "abbreviations": [
+      "JU"
+    ],
+    "polymarket_names": [
+      "Jacksonville Dolphins"
+    ],
+    "kambi_names": [
+      "Jacksonville"
+    ]
+  },
+  {
+    "canonical": "north-alabama",
+    "full_name": "North Alabama Lions",
+    "city": "Florence",
+    "mascot": "Lions",
+    "abbreviations": [
+      "UNA"
+    ],
+    "polymarket_names": [
+      "North Alabama Lions"
+    ],
+    "kambi_names": [
+      "North Alabama"
+    ]
+  },
+  {
+    "canonical": "central-arkansas",
+    "full_name": "Central Arkansas Bears",
+    "city": "Conway",
+    "mascot": "Bears",
+    "abbreviations": [
+      "UCA"
+    ],
+    "polymarket_names": [
+      "Central Arkansas Bears"
+    ],
+    "kambi_names": [
+      "Central Arkansas"
+    ]
+  },
+  {
+    "canonical": "eastern-kentucky",
+    "full_name": "Eastern Kentucky Colonels",
+    "city": "Richmond",
+    "mascot": "Colonels",
+    "abbreviations": [
+      "EKU"
+    ],
+    "polymarket_names": [
+      "Eastern Kentucky Colonels"
+    ],
+    "kambi_names": [
+      "Eastern Kentucky"
+    ]
+  },
+  {
+    "canonical": "queens",
+    "full_name": "Queens Royals",
+    "city": "Charlotte",
+    "mascot": "Royals",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Queens Royals",
+      "Queens (NC) Royals"
+    ],
+    "kambi_names": [
+      "Queens",
+      "Queens (NC) Royals",
+      "Queens University Royals",
+      "Queens Royals",
+      "Queens University"
+    ]
+  },
+  {
+    "canonical": "austin-peay",
+    "full_name": "Austin Peay Governors",
+    "city": "Clarksville",
+    "mascot": "Governors",
+    "abbreviations": [
+      "APSU"
+    ],
+    "polymarket_names": [
+      "Austin Peay Governors"
+    ],
+    "kambi_names": [
+      "Austin Peay"
+    ]
+  },
+  {
+    "canonical": "north-florida",
+    "full_name": "North Florida Ospreys",
+    "city": "Jacksonville",
+    "mascot": "Ospreys",
+    "abbreviations": [
+      "UNF"
+    ],
+    "polymarket_names": [
+      "North Florida Ospreys"
+    ],
+    "kambi_names": [
+      "North Florida"
+    ]
+  },
+  {
+    "canonical": "bellarmine",
+    "full_name": "Bellarmine Knights",
+    "city": "Louisville",
+    "mascot": "Knights",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Bellarmine Knights"
+    ],
+    "kambi_names": [
+      "Bellarmine"
+    ]
+  },
+  {
+    "canonical": "howard",
+    "full_name": "Howard Bison",
+    "city": "Washington",
+    "mascot": "Bison",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Howard Bison"
+    ],
+    "kambi_names": [
+      "Howard"
+    ]
+  },
+  {
+    "canonical": "norfolk-state",
+    "full_name": "Norfolk State Spartans",
+    "city": "Norfolk",
+    "mascot": "Spartans",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Norfolk State Spartans"
+    ],
+    "kambi_names": [
+      "Norfolk State",
+      "Norfolk St"
+    ]
+  },
+  {
+    "canonical": "texas-southern",
+    "full_name": "Texas Southern Tigers",
+    "city": "Houston",
+    "mascot": "Tigers",
+    "abbreviations": [
+      "TXSO"
+    ],
+    "polymarket_names": [
+      "Texas Southern Tigers"
+    ],
+    "kambi_names": [
+      "Texas Southern"
+    ]
+  },
+  {
+    "canonical": "grambling",
+    "full_name": "Grambling State Tigers",
+    "city": "Grambling",
+    "mascot": "Tigers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Grambling State Tigers"
+    ],
+    "kambi_names": [
+      "Grambling State",
+      "Grambling",
+      "Grambling St"
+    ]
+  },
+  {
+    "canonical": "jackson-state",
+    "full_name": "Jackson State Tigers",
+    "city": "Jackson",
+    "mascot": "Tigers",
+    "abbreviations": [
+      "JKST"
+    ],
+    "polymarket_names": [
+      "Jackson State Tigers"
+    ],
+    "kambi_names": [
+      "Jackson State",
+      "Jackson St"
+    ]
+  },
+  {
+    "canonical": "southern",
+    "full_name": "Southern Jaguars",
+    "city": "Baton Rouge",
+    "mascot": "Jaguars",
+    "abbreviations": [
+      "SOU"
+    ],
+    "polymarket_names": [
+      "Southern Jaguars"
+    ],
+    "kambi_names": [
+      "Southern University",
+      "Southern U"
+    ]
+  },
+  {
+    "canonical": "montana",
+    "full_name": "Montana Grizzlies",
+    "city": "Missoula",
+    "mascot": "Grizzlies",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Montana Grizzlies"
+    ],
+    "kambi_names": [
+      "Montana"
+    ]
+  },
+  {
+    "canonical": "montana-state",
+    "full_name": "Montana State Bobcats",
+    "city": "Bozeman",
+    "mascot": "Bobcats",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Montana State Bobcats"
+    ],
+    "kambi_names": [
+      "Montana State",
+      "Montana St"
+    ]
+  },
+  {
+    "canonical": "weber-state",
+    "full_name": "Weber State Wildcats",
+    "city": "Ogden",
+    "mascot": "Wildcats",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Weber State Wildcats"
+    ],
+    "kambi_names": [
+      "Weber State",
+      "Weber St"
+    ]
+  },
+  {
+    "canonical": "eastern-washington",
+    "full_name": "Eastern Washington Eagles",
+    "city": "Cheney",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "EWU"
+    ],
+    "polymarket_names": [
+      "Eastern Washington Eagles"
+    ],
+    "kambi_names": [
+      "Eastern Washington"
+    ]
+  },
+  {
+    "canonical": "portland-state",
+    "full_name": "Portland State Vikings",
+    "city": "Portland",
+    "mascot": "Vikings",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Portland State Vikings"
+    ],
+    "kambi_names": [
+      "Portland State",
+      "Portland St"
+    ]
+  },
+  {
+    "canonical": "sacramento-state",
+    "full_name": "Sacramento State Hornets",
+    "city": "Sacramento",
+    "mascot": "Hornets",
+    "abbreviations": [
+      "CSUS"
+    ],
+    "polymarket_names": [
+      "Sacramento State Hornets"
+    ],
+    "kambi_names": [
+      "Sacramento State",
+      "Sacramento St"
+    ]
+  },
+  {
+    "canonical": "northern-arizona",
+    "full_name": "Northern Arizona Lumberjacks",
+    "city": "Flagstaff",
+    "mascot": "Lumberjacks",
+    "abbreviations": [
+      "NAU"
+    ],
+    "polymarket_names": [
+      "Northern Arizona Lumberjacks"
+    ],
+    "kambi_names": [
+      "Northern Arizona"
+    ]
+  },
+  {
+    "canonical": "idaho-state",
+    "full_name": "Idaho State Bengals",
+    "city": "Pocatello",
+    "mascot": "Bengals",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Idaho State Bengals"
+    ],
+    "kambi_names": [
+      "Idaho State",
+      "Idaho St"
+    ]
+  },
+  {
+    "canonical": "idaho",
+    "full_name": "Idaho Vandals",
+    "city": "Moscow",
+    "mascot": "Vandals",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Idaho Vandals"
+    ],
+    "kambi_names": [
+      "Idaho"
+    ]
+  },
+  {
+    "canonical": "oral-roberts",
+    "full_name": "Oral Roberts Golden Eagles",
+    "city": "Tulsa",
+    "mascot": "Golden Eagles",
+    "abbreviations": [
+      "ORU"
+    ],
+    "polymarket_names": [
+      "Oral Roberts Golden Eagles"
+    ],
+    "kambi_names": [
+      "Oral Roberts"
+    ]
+  },
+  {
+    "canonical": "south-dakota-state",
+    "full_name": "South Dakota State Jackrabbits",
+    "city": "Brookings",
+    "mascot": "Jackrabbits",
+    "abbreviations": [
+      "SDSU"
+    ],
+    "polymarket_names": [
+      "South Dakota State Jackrabbits"
+    ],
+    "kambi_names": [
+      "South Dakota State",
+      "South Dakota St"
+    ]
+  },
+  {
+    "canonical": "south-dakota",
+    "full_name": "South Dakota Coyotes",
+    "city": "Vermillion",
+    "mascot": "Coyotes",
+    "abbreviations": [
+      "USD"
+    ],
+    "polymarket_names": [
+      "South Dakota Coyotes"
+    ],
+    "kambi_names": [
+      "South Dakota"
+    ]
+  },
+  {
+    "canonical": "north-dakota-state",
+    "full_name": "North Dakota State Bison",
+    "city": "Fargo",
+    "mascot": "Bison",
+    "abbreviations": [
+      "NDSU"
+    ],
+    "polymarket_names": [
+      "North Dakota State Bison"
+    ],
+    "kambi_names": [
+      "North Dakota State",
+      "North Dakota St"
+    ]
+  },
+  {
+    "canonical": "north-dakota",
+    "full_name": "North Dakota Fighting Hawks",
+    "city": "Grand Forks",
+    "mascot": "Fighting Hawks",
+    "abbreviations": [
+      "UND"
+    ],
+    "polymarket_names": [
+      "North Dakota Fighting Hawks"
+    ],
+    "kambi_names": [
+      "North Dakota"
+    ]
+  },
+  {
+    "canonical": "denver",
+    "full_name": "Denver Pioneers",
+    "city": "Denver",
+    "mascot": "Pioneers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Denver Pioneers"
+    ],
+    "kambi_names": [
+      "Denver Pioneers"
+    ]
+  },
+  {
+    "canonical": "colgate",
+    "full_name": "Colgate Raiders",
+    "city": "Hamilton",
+    "mascot": "Raiders",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Colgate Raiders"
+    ],
+    "kambi_names": [
+      "Colgate"
+    ]
+  },
+  {
+    "canonical": "bucknell",
+    "full_name": "Bucknell Bison",
+    "city": "Lewisburg",
+    "mascot": "Bison",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Bucknell Bison"
+    ],
+    "kambi_names": [
+      "Bucknell"
+    ]
+  },
+  {
+    "canonical": "lehigh",
+    "full_name": "Lehigh Mountain Hawks",
+    "city": "Bethlehem",
+    "mascot": "Mountain Hawks",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Lehigh Mountain Hawks"
+    ],
+    "kambi_names": [
+      "Lehigh"
+    ]
+  },
+  {
+    "canonical": "lafayette",
+    "full_name": "Lafayette Leopards",
+    "city": "Easton",
+    "mascot": "Leopards",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Lafayette Leopards"
+    ],
+    "kambi_names": [
+      "Lafayette"
+    ]
+  },
+  {
+    "canonical": "navy",
+    "full_name": "Navy Midshipmen",
+    "city": "Annapolis",
+    "mascot": "Midshipmen",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Navy Midshipmen"
+    ],
+    "kambi_names": [
+      "Navy"
+    ]
+  },
+  {
+    "canonical": "army",
+    "full_name": "Army Black Knights",
+    "city": "West Point",
+    "mascot": "Black Knights",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Army Black Knights"
+    ],
+    "kambi_names": [
+      "Army"
+    ]
+  },
+  {
+    "canonical": "holy-cross",
+    "full_name": "Holy Cross Crusaders",
+    "city": "Worcester",
+    "mascot": "Crusaders",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Holy Cross Crusaders"
+    ],
+    "kambi_names": [
+      "Holy Cross"
+    ]
+  },
+  {
+    "canonical": "american",
+    "full_name": "American Eagles",
+    "city": "Washington",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "AU"
+    ],
+    "polymarket_names": [
+      "American Eagles"
+    ],
+    "kambi_names": [
+      "American"
+    ]
+  },
+  {
+    "canonical": "boston-university",
+    "full_name": "Boston University Terriers",
+    "city": "Boston",
+    "mascot": "Terriers",
+    "abbreviations": [
+      "BU"
+    ],
+    "polymarket_names": [
+      "Boston University Terriers",
+      "Boston Terriers"
+    ],
+    "kambi_names": [
+      "Boston University"
+    ]
+  },
+  {
+    "canonical": "saint-peters",
+    "full_name": "Saint Peter's Peacocks",
+    "city": "Jersey City",
+    "mascot": "Peacocks",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Saint Peter's Peacocks"
+    ],
+    "kambi_names": [
+      "Saint Peter's",
+      "St. Peter's"
+    ]
+  },
+  {
+    "canonical": "fairleigh-dickinson",
+    "full_name": "Fairleigh Dickinson Knights",
+    "city": "Teaneck",
+    "mascot": "Knights",
+    "abbreviations": [
+      "FDU"
+    ],
+    "polymarket_names": [
+      "Fairleigh Dickinson Knights"
+    ],
+    "kambi_names": [
+      "Fairleigh Dickinson"
+    ]
+  },
+  {
+    "canonical": "wagner",
+    "full_name": "Wagner Seahawks",
+    "city": "Staten Island",
+    "mascot": "Seahawks",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Wagner Seahawks"
+    ],
+    "kambi_names": [
+      "Wagner"
+    ]
+  },
+  {
+    "canonical": "long-island",
+    "full_name": "LIU Sharks",
+    "city": "Brooklyn",
+    "mascot": "Sharks",
+    "abbreviations": [
+      "LIU"
+    ],
+    "polymarket_names": [
+      "LIU Sharks"
+    ],
+    "kambi_names": [
+      "LIU",
+      "Long Island University"
+    ]
+  },
+  {
+    "canonical": "sacred-heart",
+    "full_name": "Sacred Heart Pioneers",
+    "city": "Fairfield",
+    "mascot": "Pioneers",
+    "abbreviations": [
+      "SHU"
+    ],
+    "polymarket_names": [
+      "Sacred Heart Pioneers"
+    ],
+    "kambi_names": [
+      "Sacred Heart"
+    ]
+  },
+  {
+    "canonical": "merrimack",
+    "full_name": "Merrimack Warriors",
+    "city": "North Andover",
+    "mascot": "Warriors",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Merrimack Warriors"
+    ],
+    "kambi_names": [
+      "Merrimack"
+    ]
+  },
+  {
+    "canonical": "morehead-state",
+    "full_name": "Morehead State Eagles",
+    "city": "Morehead",
+    "mascot": "Eagles",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Morehead State Eagles"
+    ],
+    "kambi_names": [
+      "Morehead State",
+      "Morehead St"
+    ]
+  },
+  {
+    "canonical": "tennessee-state",
+    "full_name": "Tennessee State Tigers",
+    "city": "Nashville",
+    "mascot": "Tigers",
+    "abbreviations": [
+      "TSU"
+    ],
+    "polymarket_names": [
+      "Tennessee State Tigers"
+    ],
+    "kambi_names": [
+      "Tennessee State",
+      "Tennessee St"
+    ]
+  },
+  {
+    "canonical": "tennessee-tech",
+    "full_name": "Tennessee Tech Golden Eagles",
+    "city": "Cookeville",
+    "mascot": "Golden Eagles",
+    "abbreviations": [
+      "TTU"
+    ],
+    "polymarket_names": [
+      "Tennessee Tech Golden Eagles"
+    ],
+    "kambi_names": [
+      "Tennessee Tech"
+    ]
+  },
+  {
+    "canonical": "ut-martin",
+    "full_name": "UT Martin Skyhawks",
+    "city": "Martin",
+    "mascot": "Skyhawks",
+    "abbreviations": [
+      "UTM"
+    ],
+    "polymarket_names": [
+      "UT Martin Skyhawks"
+    ],
+    "kambi_names": [
+      "UT Martin"
+    ]
+  },
+  {
+    "canonical": "siu-edwardsville",
+    "full_name": "SIU Edwardsville Cougars",
+    "city": "Edwardsville",
+    "mascot": "Cougars",
+    "abbreviations": [
+      "SIUE"
+    ],
+    "polymarket_names": [
+      "SIU Edwardsville Cougars",
+      "SIUE Cougars"
+    ],
+    "kambi_names": [
+      "SIU Edwardsville",
+      "SIUE"
+    ]
+  },
+  {
+    "canonical": "lindenwood",
+    "full_name": "Lindenwood Lions",
+    "city": "St. Charles",
+    "mascot": "Lions",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Lindenwood Lions"
+    ],
+    "kambi_names": [
+      "Lindenwood"
+    ]
+  },
+  {
+    "canonical": "little-rock",
+    "full_name": "Little Rock Trojans",
+    "city": "Little Rock",
+    "mascot": "Trojans",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Little Rock Trojans"
+    ],
+    "kambi_names": [
+      "Little Rock"
+    ]
+  },
+  {
+    "canonical": "grand-canyon",
+    "full_name": "Grand Canyon Antelopes",
+    "city": "Phoenix",
+    "mascot": "Antelopes",
+    "abbreviations": [
+      "GCU"
+    ],
+    "polymarket_names": [
+      "Grand Canyon Antelopes"
+    ],
+    "kambi_names": [
+      "Grand Canyon"
+    ]
+  },
+  {
+    "canonical": "seattle",
+    "full_name": "Seattle Redhawks",
+    "city": "Seattle",
+    "mascot": "Redhawks",
+    "abbreviations": [
+      "SU"
+    ],
+    "polymarket_names": [
+      "Seattle Redhawks"
+    ],
+    "kambi_names": [
+      "Seattle"
+    ]
+  },
+  {
+    "canonical": "abilene-christian",
+    "full_name": "Abilene Christian Wildcats",
+    "city": "Abilene",
+    "mascot": "Wildcats",
+    "abbreviations": [
+      "ACU"
+    ],
+    "polymarket_names": [
+      "Abilene Christian Wildcats"
+    ],
+    "kambi_names": [
+      "Abilene Christian"
+    ]
+  },
+  {
+    "canonical": "stephen-f-austin",
+    "full_name": "Stephen F. Austin Lumberjacks",
+    "city": "Nacogdoches",
+    "mascot": "Lumberjacks",
+    "abbreviations": [
+      "SFA"
+    ],
+    "polymarket_names": [
+      "Stephen F. Austin Lumberjacks"
+    ],
+    "kambi_names": [
+      "Stephen F. Austin"
+    ]
+  },
+  {
+    "canonical": "tarleton",
+    "full_name": "Tarleton State Texans",
+    "city": "Stephenville",
+    "mascot": "Texans",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Tarleton State Texans"
+    ],
+    "kambi_names": [
+      "Tarleton State",
+      "Tarleton St",
+      "Tarleton"
+    ]
+  },
+  {
+    "canonical": "utah-valley",
+    "full_name": "Utah Valley Wolverines",
+    "city": "Orem",
+    "mascot": "Wolverines",
+    "abbreviations": [
+      "UVU"
+    ],
+    "polymarket_names": [
+      "Utah Valley Wolverines"
+    ],
+    "kambi_names": [
+      "Utah Valley"
+    ]
+  },
+  {
+    "canonical": "southern-utah",
+    "full_name": "Southern Utah Thunderbirds",
+    "city": "Cedar City",
+    "mascot": "Thunderbirds",
+    "abbreviations": [
+      "SUU"
+    ],
+    "polymarket_names": [
+      "Southern Utah Thunderbirds"
+    ],
+    "kambi_names": [
+      "Southern Utah"
+    ]
+  },
+  {
+    "canonical": "mcneese",
+    "full_name": "McNeese Cowboys",
+    "city": "Lake Charles",
+    "mascot": "Cowboys",
+    "abbreviations": [],
+    "polymarket_names": [
+      "McNeese Cowboys",
+      "McNeese State Cowboys"
+    ],
+    "kambi_names": [
+      "McNeese State",
+      "McNeese",
+      "McNeese State Cowboys",
+      "McNeese Cowboys"
+    ]
+  },
+  {
+    "canonical": "nicholls",
+    "full_name": "Nicholls Colonels",
+    "city": "Thibodaux",
+    "mascot": "Colonels",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Nicholls Colonels"
+    ],
+    "kambi_names": [
+      "Nicholls State",
+      "Nicholls"
+    ]
+  },
+  {
+    "canonical": "northwestern-state",
+    "full_name": "Northwestern State Demons",
+    "city": "Natchitoches",
+    "mascot": "Demons",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Northwestern State Demons"
+    ],
+    "kambi_names": [
+      "Northwestern State",
+      "Northwestern St"
+    ]
+  },
+  {
+    "canonical": "lamar",
+    "full_name": "Lamar Cardinals",
+    "city": "Beaumont",
+    "mascot": "Cardinals",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Lamar Cardinals"
+    ],
+    "kambi_names": [
+      "Lamar"
+    ]
+  },
+  {
+    "canonical": "incarnate-word",
+    "full_name": "Incarnate Word Cardinals",
+    "city": "San Antonio",
+    "mascot": "Cardinals",
+    "abbreviations": [
+      "UIW"
+    ],
+    "polymarket_names": [
+      "Incarnate Word Cardinals"
+    ],
+    "kambi_names": [
+      "Incarnate Word"
+    ]
+  },
+  {
+    "canonical": "houston-christian",
+    "full_name": "Houston Christian Huskies",
+    "city": "Houston",
+    "mascot": "Huskies",
+    "abbreviations": [
+      "HCU"
+    ],
+    "polymarket_names": [
+      "Houston Christian Huskies"
+    ],
+    "kambi_names": [
+      "Houston Christian"
+    ]
+  },
+  {
+    "canonical": "new-orleans",
+    "full_name": "New Orleans Privateers",
+    "city": "New Orleans",
+    "mascot": "Privateers",
+    "abbreviations": [
+      "UNO"
+    ],
+    "polymarket_names": [
+      "New Orleans Privateers"
+    ],
+    "kambi_names": [
+      "New Orleans"
+    ]
+  },
+  {
+    "canonical": "texas-am-cc",
+    "full_name": "Texas A&M-Corpus Christi Islanders",
+    "city": "Corpus Christi",
+    "mascot": "Islanders",
+    "abbreviations": [
+      "AMCC"
+    ],
+    "polymarket_names": [
+      "Texas A&M-Corpus Christi Islanders"
+    ],
+    "kambi_names": [
+      "Texas A&M-Corpus Christi",
+      "Texas A&M-CC"
+    ]
+  },
+  {
+    "canonical": "uc-irvine",
+    "full_name": "UC Irvine Anteaters",
+    "city": "Irvine",
+    "mascot": "Anteaters",
+    "abbreviations": [
+      "UCI"
+    ],
+    "polymarket_names": [
+      "UC Irvine Anteaters"
+    ],
+    "kambi_names": [
+      "UC Irvine"
+    ]
+  },
+  {
+    "canonical": "uc-santa-barbara",
+    "full_name": "UC Santa Barbara Gauchos",
+    "city": "Santa Barbara",
+    "mascot": "Gauchos",
+    "abbreviations": [
+      "UCSB"
+    ],
+    "polymarket_names": [
+      "UC Santa Barbara Gauchos"
+    ],
+    "kambi_names": [
+      "UC Santa Barbara"
+    ]
+  },
+  {
+    "canonical": "uc-davis",
+    "full_name": "UC Davis Aggies",
+    "city": "Davis",
+    "mascot": "Aggies",
+    "abbreviations": [
+      "UCD"
+    ],
+    "polymarket_names": [
+      "UC Davis Aggies"
+    ],
+    "kambi_names": [
+      "UC Davis"
+    ]
+  },
+  {
+    "canonical": "uc-riverside",
+    "full_name": "UC Riverside Highlanders",
+    "city": "Riverside",
+    "mascot": "Highlanders",
+    "abbreviations": [
+      "UCR"
+    ],
+    "polymarket_names": [
+      "UC Riverside Highlanders"
+    ],
+    "kambi_names": [
+      "UC Riverside"
+    ]
+  },
+  {
+    "canonical": "uc-san-diego",
+    "full_name": "UC San Diego Tritons",
+    "city": "San Diego",
+    "mascot": "Tritons",
+    "abbreviations": [
+      "UCSD"
+    ],
+    "polymarket_names": [
+      "UC San Diego Tritons",
+      "California-San Diego Tritons"
+    ],
+    "kambi_names": [
+      "UC San Diego"
+    ]
+  },
+  {
+    "canonical": "cal-state-fullerton",
+    "full_name": "Cal State Fullerton Titans",
+    "city": "Fullerton",
+    "mascot": "Titans",
+    "abbreviations": [
+      "CSUF"
+    ],
+    "polymarket_names": [
+      "Cal State Fullerton Titans"
+    ],
+    "kambi_names": [
+      "Cal State Fullerton"
+    ]
+  },
+  {
+    "canonical": "cal-state-northridge",
+    "full_name": "Cal State Northridge Matadors",
+    "city": "Northridge",
+    "mascot": "Matadors",
+    "abbreviations": [
+      "CSUN"
+    ],
+    "polymarket_names": [
+      "Cal State Northridge Matadors",
+      "CSUN Matadors"
+    ],
+    "kambi_names": [
+      "Cal State Northridge",
+      "CSUN"
+    ]
+  },
+  {
+    "canonical": "long-beach-state",
+    "full_name": "Long Beach State Beach",
+    "city": "Long Beach",
+    "mascot": "Beach",
+    "abbreviations": [
+      "LBSU"
+    ],
+    "polymarket_names": [
+      "Long Beach State Beach"
+    ],
+    "kambi_names": [
+      "Long Beach State",
+      "Long Beach St"
+    ]
+  },
+  {
+    "canonical": "cal-poly",
+    "full_name": "Cal Poly Mustangs",
+    "city": "San Luis Obispo",
+    "mascot": "Mustangs",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Cal Poly Mustangs"
+    ],
+    "kambi_names": [
+      "Cal Poly"
+    ]
+  },
+  {
+    "canonical": "hawaii",
+    "full_name": "Hawaii Rainbow Warriors",
+    "city": "Honolulu",
+    "mascot": "Rainbow Warriors",
+    "abbreviations": [
+      "HAW"
+    ],
+    "polymarket_names": [
+      "Hawaii Rainbow Warriors"
+    ],
+    "kambi_names": [
+      "Hawaii",
+      "Hawai'i"
+    ]
+  },
+  {
+    "canonical": "umass-lowell",
+    "full_name": "UMass Lowell River Hawks",
+    "city": "Lowell",
+    "mascot": "River Hawks",
+    "abbreviations": [
+      "UML"
+    ],
+    "polymarket_names": [
+      "UMass Lowell River Hawks",
+      "Massachusetts-Lowell River Hawks"
+    ],
+    "kambi_names": [
+      "UMass Lowell",
+      "Massachusetts Lowell",
+      "Massachusetts-Lowell"
+    ]
+  },
+  {
+    "canonical": "umbc",
+    "full_name": "UMBC Retrievers",
+    "city": "Baltimore",
+    "mascot": "Retrievers",
+    "abbreviations": [
+      "UMBC"
+    ],
+    "polymarket_names": [
+      "UMBC Retrievers"
+    ],
+    "kambi_names": [
+      "UMBC"
+    ]
+  },
+  {
+    "canonical": "njit",
+    "full_name": "NJIT Highlanders",
+    "city": "Newark",
+    "mascot": "Highlanders",
+    "abbreviations": [
+      "NJIT"
+    ],
+    "polymarket_names": [
+      "NJIT Highlanders"
+    ],
+    "kambi_names": [
+      "NJIT"
+    ]
+  },
+  {
+    "canonical": "bryant",
+    "full_name": "Bryant Bulldogs",
+    "city": "Smithfield",
+    "mascot": "Bulldogs",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Bryant Bulldogs"
+    ],
+    "kambi_names": [
+      "Bryant"
+    ]
+  },
+  {
+    "canonical": "new-hampshire",
+    "full_name": "New Hampshire Wildcats",
+    "city": "Durham",
+    "mascot": "Wildcats",
+    "abbreviations": [
+      "UNH"
+    ],
+    "polymarket_names": [
+      "New Hampshire Wildcats"
+    ],
+    "kambi_names": [
+      "New Hampshire"
+    ]
+  },
+  {
+    "canonical": "albany",
+    "full_name": "Albany Great Danes",
+    "city": "Albany",
+    "mascot": "Great Danes",
+    "abbreviations": [
+      "ALB"
+    ],
+    "polymarket_names": [
+      "Albany Great Danes"
+    ],
+    "kambi_names": [
+      "Albany"
+    ]
+  },
+  {
+    "canonical": "vermont",
+    "full_name": "Vermont Catamounts",
+    "city": "Burlington",
+    "mascot": "Catamounts",
+    "abbreviations": [
+      "UVM"
+    ],
+    "polymarket_names": [
+      "Vermont Catamounts"
+    ],
+    "kambi_names": [
+      "Vermont"
+    ]
+  },
+  {
+    "canonical": "maine",
+    "full_name": "Maine Black Bears",
+    "city": "Orono",
+    "mascot": "Black Bears",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Maine Black Bears"
+    ],
+    "kambi_names": [
+      "Maine"
+    ]
+  },
+  {
+    "canonical": "binghamton",
+    "full_name": "Binghamton Bearcats",
+    "city": "Binghamton",
+    "mascot": "Bearcats",
+    "abbreviations": [
+      "BING"
+    ],
+    "polymarket_names": [
+      "Binghamton Bearcats"
+    ],
+    "kambi_names": [
+      "Binghamton"
+    ]
+  },
+  {
+    "canonical": "campbell",
+    "full_name": "Campbell Fighting Camels",
+    "city": "Buies Creek",
+    "mascot": "Fighting Camels",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Campbell Fighting Camels"
+    ],
+    "kambi_names": [
+      "Campbell"
+    ]
+  },
+  {
+    "canonical": "nc-at",
+    "full_name": "North Carolina A&T Aggies",
+    "city": "Greensboro",
+    "mascot": "Aggies",
+    "abbreviations": [
+      "NCAT"
+    ],
+    "polymarket_names": [
+      "North Carolina A&T Aggies",
+      "NC A&T Aggies"
+    ],
+    "kambi_names": [
+      "North Carolina A&T",
+      "NC A&T"
+    ]
+  },
+  {
+    "canonical": "winthrop",
+    "full_name": "Winthrop Eagles",
+    "city": "Rock Hill",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "WIN"
+    ],
+    "polymarket_names": [
+      "Winthrop Eagles"
+    ],
+    "kambi_names": [
+      "Winthrop"
+    ]
+  },
+  {
+    "canonical": "radford",
+    "full_name": "Radford Highlanders",
+    "city": "Radford",
+    "mascot": "Highlanders",
+    "abbreviations": [
+      "RAD"
+    ],
+    "polymarket_names": [
+      "Radford Highlanders"
+    ],
+    "kambi_names": [
+      "Radford"
+    ]
+  },
+  {
+    "canonical": "high-point",
+    "full_name": "High Point Panthers",
+    "city": "High Point",
+    "mascot": "Panthers",
+    "abbreviations": [
+      "HPU"
+    ],
+    "polymarket_names": [
+      "High Point Panthers"
+    ],
+    "kambi_names": [
+      "High Point"
+    ]
+  },
+  {
+    "canonical": "longwood",
+    "full_name": "Longwood Lancers",
+    "city": "Farmville",
+    "mascot": "Lancers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Longwood Lancers"
+    ],
+    "kambi_names": [
+      "Longwood"
+    ]
+  },
+  {
+    "canonical": "presbyterian",
+    "full_name": "Presbyterian Blue Hose",
+    "city": "Clinton",
+    "mascot": "Blue Hose",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Presbyterian Blue Hose"
+    ],
+    "kambi_names": [
+      "Presbyterian"
+    ]
+  },
+  {
+    "canonical": "gardner-webb",
+    "full_name": "Gardner-Webb Runnin' Bulldogs",
+    "city": "Boiling Springs",
+    "mascot": "Runnin' Bulldogs",
+    "abbreviations": [
+      "GWU"
+    ],
+    "polymarket_names": [
+      "Gardner-Webb Runnin' Bulldogs",
+      "Gardner-Webb Bulldogs"
+    ],
+    "kambi_names": [
+      "Gardner-Webb"
+    ]
+  },
+  {
+    "canonical": "charleston-southern",
+    "full_name": "Charleston Southern Buccaneers",
+    "city": "North Charleston",
+    "mascot": "Buccaneers",
+    "abbreviations": [
+      "CSU"
+    ],
+    "polymarket_names": [
+      "Charleston Southern Buccaneers"
+    ],
+    "kambi_names": [
+      "Charleston Southern"
+    ]
+  },
+  {
+    "canonical": "unc-asheville",
+    "full_name": "UNC Asheville Bulldogs",
+    "city": "Asheville",
+    "mascot": "Bulldogs",
+    "abbreviations": [
+      "UNCA"
+    ],
+    "polymarket_names": [
+      "UNC Asheville Bulldogs"
+    ],
+    "kambi_names": [
+      "UNC Asheville"
+    ]
+  },
+  {
+    "canonical": "iona",
+    "full_name": "Iona Gaels",
+    "city": "New Rochelle",
+    "mascot": "Gaels",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Iona Gaels"
+    ],
+    "kambi_names": [
+      "Iona"
+    ]
+  },
+  {
+    "canonical": "marist",
+    "full_name": "Marist Red Foxes",
+    "city": "Poughkeepsie",
+    "mascot": "Red Foxes",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Marist Red Foxes"
+    ],
+    "kambi_names": [
+      "Marist"
+    ]
+  },
+  {
+    "canonical": "rider",
+    "full_name": "Rider Broncs",
+    "city": "Lawrenceville",
+    "mascot": "Broncs",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Rider Broncs"
+    ],
+    "kambi_names": [
+      "Rider"
+    ]
+  },
+  {
+    "canonical": "manhattan",
+    "full_name": "Manhattan Jaspers",
+    "city": "Riverdale",
+    "mascot": "Jaspers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Manhattan Jaspers"
+    ],
+    "kambi_names": [
+      "Manhattan"
+    ]
+  },
+  {
+    "canonical": "siena",
+    "full_name": "Siena Saints",
+    "city": "Loudonville",
+    "mascot": "Saints",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Siena Saints"
+    ],
+    "kambi_names": [
+      "Siena"
+    ]
+  },
+  {
+    "canonical": "canisius",
+    "full_name": "Canisius Golden Griffins",
+    "city": "Buffalo",
+    "mascot": "Golden Griffins",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Canisius Golden Griffins"
+    ],
+    "kambi_names": [
+      "Canisius"
+    ]
+  },
+  {
+    "canonical": "fairfield",
+    "full_name": "Fairfield Stags",
+    "city": "Fairfield",
+    "mascot": "Stags",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Fairfield Stags"
+    ],
+    "kambi_names": [
+      "Fairfield"
+    ]
+  },
+  {
+    "canonical": "niagara",
+    "full_name": "Niagara Purple Eagles",
+    "city": "Lewiston",
+    "mascot": "Purple Eagles",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Niagara Purple Eagles"
+    ],
+    "kambi_names": [
+      "Niagara"
+    ]
+  },
+  {
+    "canonical": "quinnipiac",
+    "full_name": "Quinnipiac Bobcats",
+    "city": "Hamden",
+    "mascot": "Bobcats",
+    "abbreviations": [
+      "QU"
+    ],
+    "polymarket_names": [
+      "Quinnipiac Bobcats"
+    ],
+    "kambi_names": [
+      "Quinnipiac"
+    ]
+  },
+  {
+    "canonical": "loyola-md",
+    "full_name": "Loyola Maryland Greyhounds",
+    "city": "Baltimore",
+    "mascot": "Greyhounds",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Loyola Maryland Greyhounds"
+    ],
+    "kambi_names": [
+      "Loyola Maryland"
+    ]
+  },
+  {
+    "canonical": "robert-morris",
+    "full_name": "Robert Morris Colonials",
+    "city": "Moon Township",
+    "mascot": "Colonials",
+    "abbreviations": [
+      "RMU"
+    ],
+    "polymarket_names": [
+      "Robert Morris Colonials"
+    ],
+    "kambi_names": [
+      "Robert Morris"
+    ]
+  },
+  {
+    "canonical": "purdue-fort-wayne",
+    "full_name": "Purdue Fort Wayne Mastodons",
+    "city": "Fort Wayne",
+    "mascot": "Mastodons",
+    "abbreviations": [
+      "PFW"
+    ],
+    "polymarket_names": [
+      "Purdue Fort Wayne Mastodons"
+    ],
+    "kambi_names": [
+      "Purdue Fort Wayne"
+    ]
+  },
+  {
+    "canonical": "florida-gulf-coast",
+    "full_name": "Florida Gulf Coast Eagles",
+    "city": "Fort Myers",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "FGCU"
+    ],
+    "polymarket_names": [
+      "Florida Gulf Coast Eagles",
+      "FGCU Eagles"
+    ],
+    "kambi_names": [
+      "Florida Gulf Coast",
+      "FGCU"
+    ]
+  },
+  {
+    "canonical": "south-alabama",
+    "full_name": "South Alabama Jaguars",
+    "city": "Mobile",
+    "mascot": "Jaguars",
+    "abbreviations": [
+      "USA"
+    ],
+    "polymarket_names": [
+      "South Alabama Jaguars"
+    ],
+    "kambi_names": [
+      "South Alabama"
+    ]
+  },
+  {
+    "canonical": "southeastern-missouri",
+    "full_name": "Southeast Missouri State Redhawks",
+    "city": "Cape Girardeau",
+    "mascot": "Redhawks",
+    "abbreviations": [
+      "SEMO"
+    ],
+    "polymarket_names": [
+      "Southeast Missouri State Redhawks",
+      "SE Missouri State Redhawks"
+    ],
+    "kambi_names": [
+      "Southeast Missouri",
+      "SE Missouri St",
+      "SE Missouri State"
+    ]
+  },
+  {
+    "canonical": "northern-colorado",
+    "full_name": "Northern Colorado Bears",
+    "city": "Greeley",
+    "mascot": "Bears",
+    "abbreviations": [
+      "UNC"
+    ],
+    "polymarket_names": [
+      "Northern Colorado Bears"
+    ],
+    "kambi_names": [
+      "Northern Colorado"
+    ]
+  },
+  {
+    "canonical": "eastern-illinois",
+    "full_name": "Eastern Illinois Panthers",
+    "city": "Charleston",
+    "mascot": "Panthers",
+    "abbreviations": [
+      "EIU"
+    ],
+    "polymarket_names": [
+      "Eastern Illinois Panthers"
+    ],
+    "kambi_names": [
+      "Eastern Illinois"
+    ]
+  },
+  {
+    "canonical": "western-illinois",
+    "full_name": "Western Illinois Leathernecks",
+    "city": "Macomb",
+    "mascot": "Leathernecks",
+    "abbreviations": [
+      "WIU"
+    ],
+    "polymarket_names": [
+      "Western Illinois Leathernecks"
+    ],
+    "kambi_names": [
+      "Western Illinois"
+    ]
+  },
+  {
+    "canonical": "southeast-louisiana",
+    "full_name": "Southeastern Louisiana Lions",
+    "city": "Hammond",
+    "mascot": "Lions",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Southeastern Louisiana Lions"
+    ],
+    "kambi_names": [
+      "Southeastern Louisiana",
+      "SE Louisiana"
+    ]
+  },
+  {
+    "canonical": "alcorn-state",
+    "full_name": "Alcorn State Braves",
+    "city": "Lorman",
+    "mascot": "Braves",
+    "abbreviations": [
+      "ALCN"
+    ],
+    "polymarket_names": [
+      "Alcorn State Braves"
+    ],
+    "kambi_names": [
+      "Alcorn State",
+      "Alcorn St"
+    ]
+  },
+  {
+    "canonical": "alabama-am",
+    "full_name": "Alabama A&M Bulldogs",
+    "city": "Huntsville",
+    "mascot": "Bulldogs",
+    "abbreviations": [
+      "AAMU"
+    ],
+    "polymarket_names": [
+      "Alabama A&M Bulldogs"
+    ],
+    "kambi_names": [
+      "Alabama A&M"
+    ]
+  },
+  {
+    "canonical": "alabama-state",
+    "full_name": "Alabama State Hornets",
+    "city": "Montgomery",
+    "mascot": "Hornets",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Alabama State Hornets"
+    ],
+    "kambi_names": [
+      "Alabama State",
+      "Alabama St"
+    ]
+  },
+  {
+    "canonical": "bethune-cookman",
+    "full_name": "Bethune-Cookman Wildcats",
+    "city": "Daytona Beach",
+    "mascot": "Wildcats",
+    "abbreviations": [
+      "BCU"
+    ],
+    "polymarket_names": [
+      "Bethune-Cookman Wildcats"
+    ],
+    "kambi_names": [
+      "Bethune-Cookman"
+    ]
+  },
+  {
+    "canonical": "coppin-state",
+    "full_name": "Coppin State Eagles",
+    "city": "Baltimore",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "COPP"
+    ],
+    "polymarket_names": [
+      "Coppin State Eagles"
+    ],
+    "kambi_names": [
+      "Coppin State",
+      "Coppin St"
+    ]
+  },
+  {
+    "canonical": "delaware-state",
+    "full_name": "Delaware State Hornets",
+    "city": "Dover",
+    "mascot": "Hornets",
+    "abbreviations": [
+      "DSU"
+    ],
+    "polymarket_names": [
+      "Delaware State Hornets"
+    ],
+    "kambi_names": [
+      "Delaware State",
+      "Delaware St"
+    ]
+  },
+  {
+    "canonical": "florida-am",
+    "full_name": "Florida A&M Rattlers",
+    "city": "Tallahassee",
+    "mascot": "Rattlers",
+    "abbreviations": [
+      "FAMU"
+    ],
+    "polymarket_names": [
+      "Florida A&M Rattlers"
+    ],
+    "kambi_names": [
+      "Florida A&M"
+    ]
+  },
+  {
+    "canonical": "maryland-eastern-shore",
+    "full_name": "Maryland-Eastern Shore Hawks",
+    "city": "Princess Anne",
+    "mascot": "Hawks",
+    "abbreviations": [
+      "UMES"
+    ],
+    "polymarket_names": [
+      "Maryland-Eastern Shore Hawks",
+      "Maryland Eastern Shore Hawks"
+    ],
+    "kambi_names": [
+      "Maryland-Eastern Shore",
+      "Maryland Eastern Shore"
+    ]
+  },
+  {
+    "canonical": "morgan-state",
+    "full_name": "Morgan State Bears",
+    "city": "Baltimore",
+    "mascot": "Bears",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Morgan State Bears"
+    ],
+    "kambi_names": [
+      "Morgan State",
+      "Morgan St"
+    ]
+  },
+  {
+    "canonical": "south-carolina-state",
+    "full_name": "South Carolina State Bulldogs",
+    "city": "Orangeburg",
+    "mascot": "Bulldogs",
+    "abbreviations": [
+      "SCST"
+    ],
+    "polymarket_names": [
+      "South Carolina State Bulldogs"
+    ],
+    "kambi_names": [
+      "South Carolina State",
+      "South Carolina St"
+    ]
+  },
+  {
+    "canonical": "mississippi-valley-state",
+    "full_name": "Mississippi Valley State Delta Devils",
+    "city": "Itta Bena",
+    "mascot": "Delta Devils",
+    "abbreviations": [
+      "MVSU"
+    ],
+    "polymarket_names": [
+      "Mississippi Valley State Delta Devils"
+    ],
+    "kambi_names": [
+      "Mississippi Valley State",
+      "Mississippi Valley St"
+    ]
+  },
+  {
+    "canonical": "prairie-view",
+    "full_name": "Prairie View A&M Panthers",
+    "city": "Prairie View",
+    "mascot": "Panthers",
+    "abbreviations": [
+      "PVAM"
+    ],
+    "polymarket_names": [
+      "Prairie View A&M Panthers"
+    ],
+    "kambi_names": [
+      "Prairie View A&M",
+      "Prairie View"
+    ]
+  },
+  {
+    "canonical": "arkansas-pine-bluff",
+    "full_name": "Arkansas-Pine Bluff Golden Lions",
+    "city": "Pine Bluff",
+    "mascot": "Golden Lions",
+    "abbreviations": [
+      "UAPB"
+    ],
+    "polymarket_names": [
+      "Arkansas-Pine Bluff Golden Lions"
+    ],
+    "kambi_names": [
+      "Arkansas-Pine Bluff",
+      "Arkansas Pine Bluff"
+    ]
+  },
+  {
+    "canonical": "san-diego",
+    "full_name": "San Diego Toreros",
+    "city": "San Diego",
+    "mascot": "Toreros",
+    "abbreviations": [
+      "USD"
+    ],
+    "polymarket_names": [
+      "San Diego Toreros"
+    ],
+    "kambi_names": [
+      "San Diego Toreros"
+    ]
+  },
+  {
+    "canonical": "saint-thomas",
+    "full_name": "St. Thomas Tommies",
+    "city": "St. Paul",
+    "mascot": "Tommies",
+    "abbreviations": [],
+    "polymarket_names": [
+      "St. Thomas Tommies",
+      "St. Thomas (MN) Tommies"
+    ],
+    "kambi_names": [
+      "St. Thomas"
+    ]
+  },
+  {
+    "canonical": "le-moyne",
+    "full_name": "Le Moyne Dolphins",
+    "city": "Syracuse",
+    "mascot": "Dolphins",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Le Moyne Dolphins"
+    ],
+    "kambi_names": [
+      "Le Moyne"
+    ]
+  },
+  {
+    "canonical": "stonehill",
+    "full_name": "Stonehill Skyhawks",
+    "city": "Easton",
+    "mascot": "Skyhawks",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Stonehill Skyhawks"
+    ],
+    "kambi_names": [
+      "Stonehill"
+    ]
+  },
+  {
+    "canonical": "north-carolina-central",
+    "full_name": "North Carolina Central Eagles",
+    "city": "Durham",
+    "mascot": "Eagles",
+    "abbreviations": [
+      "NCCU"
+    ],
+    "polymarket_names": [
+      "North Carolina Central Eagles"
+    ],
+    "kambi_names": [
+      "North Carolina Central"
+    ]
+  },
+  {
+    "canonical": "ut-arlington",
+    "full_name": "UT Arlington Mavericks",
+    "city": "Arlington",
+    "mascot": "Mavericks",
+    "abbreviations": [
+      "UTA"
+    ],
+    "polymarket_names": [
+      "UT Arlington Mavericks"
+    ],
+    "kambi_names": [
+      "UT Arlington"
+    ]
+  },
+  {
+    "canonical": "california-baptist",
+    "full_name": "California Baptist Lancers",
+    "city": "Riverside",
+    "mascot": "Lancers",
+    "abbreviations": [
+      "CBU"
+    ],
+    "polymarket_names": [
+      "California Baptist Lancers"
+    ],
+    "kambi_names": [
+      "California Baptist",
+      "Cal Baptist"
+    ]
+  },
+  {
+    "canonical": "utep",
+    "full_name": "UTEP Miners",
+    "city": "El Paso",
+    "mascot": "Miners",
+    "abbreviations": [
+      "UTEP"
+    ],
+    "polymarket_names": [
+      "UTEP Miners"
+    ],
+    "kambi_names": [
+      "UTEP"
+    ]
+  },
+  {
+    "canonical": "cal-state-bakersfield",
+    "full_name": "Cal State Bakersfield Roadrunners",
+    "city": "Bakersfield",
+    "mascot": "Roadrunners",
+    "abbreviations": [
+      "CSUB"
+    ],
+    "polymarket_names": [
+      "Cal State Bakersfield Roadrunners",
+      "Bakersfield Roadrunners",
+      "CSUB Roadrunners"
+    ],
+    "kambi_names": [
+      "Cal State Bakersfield",
+      "Bakersfield",
+      "CSUB"
+    ]
+  },
+  {
+    "canonical": "louisiana-monroe",
+    "full_name": "Louisiana-Monroe Warhawks",
+    "city": "Monroe",
+    "mascot": "Warhawks",
+    "abbreviations": [
+      "ULM"
+    ],
+    "polymarket_names": [
+      "Louisiana-Monroe Warhawks"
+    ],
+    "kambi_names": [
+      "Louisiana-Monroe",
+      "UL Monroe"
+    ]
+  },
+  {
+    "canonical": "central-connecticut",
+    "full_name": "Central Connecticut State Blue Devils",
+    "city": "New Britain",
+    "mascot": "Blue Devils",
+    "abbreviations": [
+      "CCSU"
+    ],
+    "polymarket_names": [
+      "Central Connecticut State Blue Devils"
+    ],
+    "kambi_names": [
+      "Central Connecticut State",
+      "Central Connecticut",
+      "Central Connecticut St"
+    ]
+  },
+  {
+    "canonical": "chicago-state",
+    "full_name": "Chicago State Cougars",
+    "city": "Chicago",
+    "mascot": "Cougars",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Chicago State Cougars"
+    ],
+    "kambi_names": [
+      "Chicago State"
+    ]
+  },
+  {
+    "canonical": "mercyhurst",
+    "full_name": "Mercyhurst Lakers",
+    "city": "Erie",
+    "mascot": "Lakers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Mercyhurst Lakers"
+    ],
+    "kambi_names": [
+      "Mercyhurst"
+    ]
+  },
+  {
+    "canonical": "st-bonaventure",
+    "full_name": "St. Bonaventure Bonnies",
+    "city": "Olean",
+    "mascot": "Bonnies",
+    "abbreviations": [
+      "SBU",
+      "BONA"
+    ],
+    "polymarket_names": [
+      "St. Bonaventure Bonnies"
+    ],
+    "kambi_names": [
+      "St. Bonaventure"
+    ]
+  },
+  {
+    "canonical": "southern-indiana",
+    "full_name": "Southern Indiana Screaming Eagles",
+    "city": "Evansville",
+    "mascot": "Screaming Eagles",
+    "abbreviations": [
+      "USI"
+    ],
+    "polymarket_names": [
+      "Southern Indiana Screaming Eagles"
+    ],
+    "kambi_names": [
+      "Southern Indiana"
+    ]
+  },
+  {
+    "canonical": "southeast-missouri-state",
+    "full_name": "Southeast Missouri State Redhawks",
+    "city": "Cape Girardeau",
+    "mascot": "Redhawks",
+    "abbreviations": [
+      "SEMO"
+    ],
+    "polymarket_names": [
+      "Southeast Missouri State Redhawks",
+      "SE Missouri State Redhawks"
+    ],
+    "kambi_names": [
+      "Southeast Missouri",
+      "SE Missouri St",
+      "SE Missouri State",
+      "Southeast Missouri State"
+    ]
+  },
+  {
+    "canonical": "west-georgia",
+    "full_name": "West Georgia Wolves",
+    "city": "Carrollton",
+    "mascot": "Wolves",
+    "abbreviations": [
+      "UWG"
+    ],
+    "polymarket_names": [
+      "West Georgia Wolves"
+    ],
+    "kambi_names": [
+      "West Georgia"
+    ]
+  },
+  {
+    "canonical": "usc-upstate",
+    "full_name": "USC Upstate Spartans",
+    "city": "Spartanburg",
+    "mascot": "Spartans",
+    "abbreviations": [],
+    "polymarket_names": [
+      "USC Upstate Spartans"
+    ],
+    "kambi_names": [
+      "USC Upstate"
+    ]
+  },
+  {
+    "canonical": "kansas-city",
+    "full_name": "Kansas City Roos",
+    "city": "Kansas City",
+    "mascot": "Roos",
+    "abbreviations": [
+      "UMKC"
+    ],
+    "polymarket_names": [
+      "Kansas City Roos",
+      "UMKC Roos"
+    ],
+    "kambi_names": [
+      "Kansas City",
+      "UMKC"
+    ]
+  },
+  {
+    "canonical": "mount-st-marys",
+    "full_name": "Mount St. Mary's Mountaineers",
+    "city": "Emmitsburg",
+    "mascot": "Mountaineers",
+    "abbreviations": [
+      "MSM"
+    ],
+    "polymarket_names": [
+      "Mount St. Mary's Mountaineers"
+    ],
+    "kambi_names": [
+      "Mount St. Mary's",
+      "Mt. St. Mary's"
+    ]
+  },
+  {
+    "canonical": "omaha",
+    "full_name": "Omaha Mavericks",
+    "city": "Omaha",
+    "mascot": "Mavericks",
+    "abbreviations": [
+      "UNO"
+    ],
+    "polymarket_names": [
+      "Omaha Mavericks"
+    ],
+    "kambi_names": [
+      "Omaha"
+    ]
+  },
+  {
+    "canonical": "utah-tech",
+    "full_name": "Utah Tech Trailblazers",
+    "city": "St. George",
+    "mascot": "Trailblazers",
+    "abbreviations": [],
+    "polymarket_names": [
+      "Utah Tech Trailblazers"
+    ],
+    "kambi_names": [
+      "Utah Tech"
+    ]
+  }
+]
