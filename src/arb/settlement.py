@@ -83,11 +83,14 @@ def is_final_game_state(
             return False
         return fb.compute_game_progress(p, clock_min, clock_sec) >= FINAL_PROGRESS_MIN
 
-    # Basketball (and default)
+    # Basketball. An UNKNOWN league must never fall through to basketball
+    # math: a 90-minute match graded with 48-minute regulation would look
+    # "final" at minute 48 and book mid-game scores as final PnL.
+    if league not in BASKETBALL_LEAGUES:
+        return False
     if period.upper().startswith("OT") or period.startswith("Overtime"):
         return not clock_running
-    bb_league = league if league in BASKETBALL_LEAGUES else "nba"
-    progress = compute_game_progress(period, clock_min, clock_sec, bb_league)
+    progress = compute_game_progress(period, clock_min, clock_sec, league)
     return progress >= FINAL_PROGRESS_MIN
 
 

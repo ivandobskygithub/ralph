@@ -238,7 +238,11 @@ class UserWSClient:
                 order_id[:20] if order_id else "?",
                 size_matched, original_size, price,
             )
-            await self._update_order_from_fill(order_id, price, size_matched, "")
+            # Order events carry CUMULATIVE size_matched (and the limit
+            # price) — never treat them as an incremental trade.
+            await self._update_order_from_fill(
+                order_id, price, size_matched, "", cumulative=True,
+            )
         elif status in ("CANCELLED", "EXPIRED"):
             logger.info(
                 "WS ORDER %s | %s | matched=%.1f/%.1f",
@@ -257,9 +261,14 @@ class UserWSClient:
                         )
 
     async def _update_order_from_fill(
-        self, poly_order_id: str, fill_price: float, fill_size: float, trade_id: str,
+        self, poly_order_id: str, fill_price: float, fill_size: float,
+        trade_id: str, cumulative: bool = False,
     ) -> None:
-        """Update DB order and position records from a fill event."""
+        """Update DB order and position records from a fill event.
+
+        cumulative=True (order-status events): fill_size is the order's
+        total matched so far. False (trade events): a single increment.
+        """
         db_order = await self._find_db_order(poly_order_id)
         if db_order is None:
             logger.debug("WS fill for unknown order %s", poly_order_id[:20] if poly_order_id else "?")
@@ -277,24 +286,36 @@ class UserWSClient:
 
             await _confirm_sell_fill(
                 self.store, db_order, poly_order_id, fill_price, fill_size,
+                cumulative=cumulative,
             )
             return
 
-        # BUY fill — accumulate partial fills with a volume-weighted entry
-        # price instead of overwriting (two 5-share partials = 10 shares).
-        # Cumulative size is capped at the order size; the fill tracker's
-        # authoritative size_matched poll corrects any drift within 30s.
+        # BUY fill — update or CREATE the position. Marking the order
+        # 'matched' above takes it out of fill_tracker's status='live' scan,
+        # so if we don't create the position here, nobody will: the shares
+        # would be held with no stop-loss, take-profit, or settlement.
+        from arb.pipeline import _stop_loss_for_order
+
         pos = await self.store.get_position_by_order(db_order["id"])
+        order_size = db_order.get("size") or 0.0
+
         if pos:
             prev_shares = pos.get("shares") or 0.0
-            new_shares = prev_shares + fill_size
-            if prev_shares > 0:
-                entry = (
-                    pos["entry_price"] * prev_shares + fill_price * fill_size
-                ) / new_shares
+            if cumulative:
+                # Cumulative totals only ever move shares up; keep the
+                # existing entry price (order events carry the limit price,
+                # not the traded price).
+                new_shares = max(prev_shares, fill_size)
+                entry = pos["entry_price"]
             else:
-                entry = fill_price
-            order_size = db_order.get("size") or 0.0
+                # Incremental partials accumulate volume-weighted
+                new_shares = prev_shares + fill_size
+                if prev_shares > 0:
+                    entry = (
+                        pos["entry_price"] * prev_shares + fill_price * fill_size
+                    ) / new_shares
+                else:
+                    entry = fill_price
             if order_size and new_shares > order_size:
                 new_shares = order_size
             await self.store.update_position_fill(
@@ -302,6 +323,35 @@ class UserWSClient:
                 entry_price=round(entry, 4),
                 shares=new_shares,
             )
+        elif db_order.get("is_dry_run") == 0:
+            # Box hedges lock an existing position — never track separately
+            hedge_owner = await self.store.get_position_by_box_order(poly_order_id)
+            if hedge_owner is not None:
+                logger.warning(
+                    "BOX HEDGE FILLED (WS) | pos %d | %.1f sh @ $%.3f",
+                    hedge_owner["id"], fill_size, fill_price,
+                )
+            else:
+                token = await self.store.get_token(db_order["token_id"])
+                clob_tid = db_order.get("clob_token_id", "")
+                token_side = "YES"
+                if token and clob_tid == token.get("clob_token_id_no"):
+                    token_side = "NO"
+                stop_loss = await _stop_loss_for_order(self.store, db_order)
+                await self.store.insert_position(
+                    order_id=db_order["id"],
+                    token_id=db_order["token_id"],
+                    clob_token_id=clob_tid,
+                    side=token_side,
+                    entry_price=fill_price,
+                    shares=min(fill_size, order_size) if order_size else fill_size,
+                    is_dry_run=0,
+                    stop_loss_price=stop_loss,
+                )
+                logger.warning(
+                    "Position created on WS fill | order %s | %s %.1f @ $%.3f",
+                    poly_order_id[:20], token_side, fill_size, fill_price,
+                )
 
         # Log pricing analysis
         our_limit = db_order.get("price", 0)

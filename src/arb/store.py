@@ -571,14 +571,20 @@ class StateStore:
         )
         await self._commit()
 
+    # Order states that represent committed capital: resting (live/pending)
+    # or filled (matched). Cancelled/expired/failed orders spent nothing —
+    # counting them (e.g. expired GTD entries) would clamp the caps to zero
+    # on a busy night while actual filled exposure is near zero.
+    _EXPOSURE_STATUSES = "('live', 'pending', 'matched')"
+
     async def get_daily_exposure(self) -> float:
-        """USD spent on live BUY orders today (price x shares, failures excluded).
+        """USD committed by live BUY orders today (price x shares).
 
         Day boundary is UTC midnight.
         """
         cursor = await self._execute(
             "SELECT COALESCE(SUM(price * size), 0) FROM orders "
-            "WHERE is_dry_run = 0 AND side = 'BUY' AND status != 'failed' "
+            f"WHERE is_dry_run = 0 AND side = 'BUY' AND status IN {self._EXPOSURE_STATUSES} "
             "AND date(created_at) = date('now')"
         )
         row = await cursor.fetchone()
@@ -590,7 +596,7 @@ class StateStore:
             "SELECT COALESCE(SUM(o.price * o.size), 0) FROM orders o "
             "JOIN tokens t ON o.token_id = t.id "
             "WHERE t.market_id = ? AND o.is_dry_run = 0 AND o.side = 'BUY' "
-            "AND o.status != 'failed'",
+            f"AND o.status IN {self._EXPOSURE_STATUSES}",
             (market_id,),
         )
         row = await cursor.fetchone()
@@ -607,13 +613,26 @@ class StateStore:
         return dict(row) if row else None
 
     async def has_live_buy_order_for_token(self, token_id: int) -> bool:
-        """Restart-safe per-token order dedup: any non-failed live BUY exists?"""
+        """Restart-safe per-token order dedup: any committed live BUY exists?"""
         cursor = await self._execute(
             "SELECT 1 FROM orders WHERE token_id = ? AND is_dry_run = 0 "
-            "AND side = 'BUY' AND status != 'failed' LIMIT 1",
+            f"AND side = 'BUY' AND status IN {self._EXPOSURE_STATUSES} LIMIT 1",
             (token_id,),
         )
         return (await cursor.fetchone()) is not None
+
+    async def get_position_by_box_order(self, poly_order_id: str) -> dict | None:
+        """Find the position whose complete-the-box hedge buy has this order id.
+
+        Box hedges must NOT become independent tracked positions — they exist
+        to lock an existing position's profit.
+        """
+        cursor = await self._execute(
+            "SELECT * FROM positions WHERE box_order_id = ? LIMIT 1",
+            (poly_order_id,),
+        )
+        row = await cursor.fetchone()
+        return dict(row) if row else None
 
     # ------------------------------------------------------------------
     # Position exit lifecycle
@@ -642,6 +661,13 @@ class StateStore:
             (_now(), position_id),
         )
         await self._commit()
+
+    async def count_positions_by_status(self, status: str) -> int:
+        cursor = await self._execute(
+            "SELECT COUNT(*) FROM positions WHERE status = ?", (status,)
+        )
+        row = await cursor.fetchone()
+        return int(row[0])  # type: ignore[index]
 
     async def get_exiting_positions(self) -> list[dict]:
         cursor = await self._execute(

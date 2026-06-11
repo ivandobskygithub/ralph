@@ -18,6 +18,7 @@ from arb.polymarket_client import PolymarketClient, parse_event
 from arb.football import FootballSignalCoordinator
 from arb.hockey import HockeySignalCoordinator
 from arb.settlement import (
+    FOOTBALL_LEAGUES,
     get_final_state,
     get_first_half_final_score,
     grade_moneyline,
@@ -928,12 +929,17 @@ async def order_consumer(
             "ot_guarantee_", "score_lock_",
             "tied_floor_", "near_ot_", "reg_clinch_",
         ],
-        "other": [],
+        # Empty would make get_live_order_count_by_signal_prefixes return 0
+        # and the 'other' cap could never trigger
+        "other": ["arb_opportunity", "price_divergence"],
     }
 
-    # Per-token dedup: 1 live order per token per session.
-    # Prevents 14 moneyline orders on same outcome or 11 unders on same line.
+    # Per-token dedup: 1 live order per token per session (and separately
+    # 1 dry-run log per token). Prevents 14 moneyline orders on the same
+    # outcome or 11 unders on the same line — without a dry-run grid
+    # variant blocking a later live clinch on the same token.
     _tokens_ordered: set[int] = set()
+    _tokens_dry_logged: set[int] = set()
 
     while True:
         signal = await signal_queue.get()
@@ -945,9 +951,16 @@ async def order_consumer(
             if signal.signal_type.startswith("fb_spike_exit"):
                 continue
 
-            # Per-token dedup (in-memory for this session; the DB check
-            # below also blocks duplicate LIVE orders across restarts)
-            if signal.token_id in _tokens_ordered:
+            # Per-token dedup. LIVE orders: one per token per session (plus
+            # the DB check below across restarts). Dry-run data-gathering
+            # orders use their own set so an early dry-run grid variant
+            # never blocks a later LIVE signal (e.g. the clinch sniper) on
+            # the same token.
+            is_live_intent = bool(signal.details.get("is_live")) and not config.dry_run
+            if is_live_intent:
+                if signal.token_id in _tokens_ordered:
+                    continue
+            elif signal.token_id in _tokens_dry_logged:
                 continue
 
             token = await store.get_token(signal.token_id)
@@ -966,6 +979,18 @@ async def order_consumer(
             # per-engine is_live flag. No engine may trade real money when
             # the operator asked for a dry run.
             if config.dry_run:
+                variant_is_live = False
+
+            # Per-sport kill switches — hockey/football engines hard-code
+            # is_live in their enrichment, so this is the operator's lever
+            # to disable one sport without halting everything.
+            sig_t = signal.signal_type
+            if variant_is_live and sig_t.startswith(
+                ("hockey_", "ot_guarantee_", "score_lock_", "tied_floor_",
+                 "near_ot_", "reg_clinch_", "spec_")
+            ) and not config.hockey_live:
+                variant_is_live = False
+            if variant_is_live and sig_t.startswith("fb_") and not config.football_live:
                 variant_is_live = False
 
             order_size = variant_size if variant_size > 0 else 5.0  # default $5 per order
@@ -1186,6 +1211,42 @@ async def order_consumer(
 
             est_p = float(details.get("est_win_prob") or 0.0)
             est_n = float(details.get("est_games") or 0.0)
+
+            # Live signals WITHOUT a win-prob estimate (hockey/football
+            # engines) still must not rest a limit and wait to be adversely
+            # selected: treat the variant limit price as the EV cap — cross
+            # the spread if the ask is at/below it, otherwise don't trade.
+            if (
+                variant_is_live
+                and (est_p <= 0 or est_n <= 0)
+                and variant_limit > 0
+                and config.taker_entries
+                and poly_client is not None
+            ):
+                asks = await fetch_asks(poly_client, clob_token_id)
+                plan = (
+                    plan_taker_buy(asks, round(variant_limit, 2), order_size)
+                    if asks is not None else None
+                )
+                if plan is None:
+                    logger.info(
+                        "EV entry: no asks <= limit $%.2f for token %d (%s) "
+                        "— not trading",
+                        variant_limit, signal.token_id, signal.signal_type,
+                    )
+                    variant_is_live = False
+                    mode_label = "DRY-RUN (no EV at ask)"
+                else:
+                    order_price = plan.price
+                    size_shares = plan.shares
+                    order_type = "FAK"
+                    logger.warning(
+                        "EV ENTRY (limit-cap) | %s | %.1f sh capped $%.3f "
+                        "(avg est $%.3f, best ask $%.3f) | cost $%.2f",
+                        signal.signal_type, plan.shares, plan.price,
+                        plan.avg_price, plan.best_ask, plan.cost,
+                    )
+
             if variant_is_live and est_p > 0 and est_n > 0:
                 p_lb = conservative_win_prob(est_p, est_n)
                 # Floor the price cap to the cent tick grid
@@ -1201,9 +1262,10 @@ async def order_consumer(
                 if stake <= 0:
                     stake = order_size  # no Kelly config — flat per-variant size
 
-                # Never exceed the remaining per-game headroom
-                game_spent = await store.get_market_exposure(token["market_id"])
-                stake = min(stake, max(0.0, config.max_game_exposure_usd - game_spent))
+                # Never exceed the remaining per-game headroom (reuse the
+                # exposure fetched by the per-game cap gate above — no order
+                # was inserted in between)
+                stake = min(stake, max(0.0, config.max_game_exposure_usd - game_exposure))
 
                 if config.taker_entries and poly_client is not None:
                     asks = await fetch_asks(poly_client, clob_token_id)
@@ -1262,8 +1324,13 @@ async def order_consumer(
 
             result = await manager.execute(order_req)
 
-            # Mark token as ordered (dedup for this session)
-            _tokens_ordered.add(signal.token_id)
+            # Mark token as ordered (dedup for this session) — live and
+            # dry-run tracked separately so data-gathering never blocks
+            # a later live entry on the same token
+            if order_req.is_live:
+                _tokens_ordered.add(signal.token_id)
+            else:
+                _tokens_dry_logged.add(signal.token_id)
 
             game_label = await _describe_token(store, signal.token_id)
             token_side = "YES" if clob_token_id == token["clob_token_id_yes"] else "NO"
@@ -1284,10 +1351,11 @@ async def order_consumer(
                         entry_price=order_req.price,
                         shares=order_req.size,
                         is_dry_run=1,
-                        stop_loss_price=(
-                            0.0 if signal.signal_type.startswith(("moneyline_", "hockey_ml_", "fb_ml_"))
-                            else variant_stop
-                        ),
+                        # Keep the variant stop for ALL types — the price
+                        # stop-loss consumer is moneyline-specific, so
+                        # zeroing it for ML (as before) made the stop dead
+                        # in dry-run and skewed paper stats vs live.
+                        stop_loss_price=variant_stop,
                     )
                 else:
                     # Live: position created by fill_tracker when fill confirmed.
@@ -1565,6 +1633,20 @@ async def _begin_live_exit(
     position turned out to be already sold), False if the position should
     stay open and be retried.
     """
+    # Cancel competing resting sells (take-profit, stop ladder) first —
+    # otherwise two live sells rest against the same shares and a late fill
+    # of the orphan corrupts the position state and PnL. An id whose cancel
+    # FAILS may have already filled — keep it for reconciliation.
+    maybe_filled: str | None = None
+    for field in ("resting_sell_order_id", "ladder_order_id"):
+        oid = pos.get(field)
+        if oid:
+            cancelled = await manager.cancel_order(oid)
+            if not cancelled:
+                maybe_filled = oid
+            await store.set_position_fields(pos["id"], **{field: None})
+            pos[field] = None
+
     try:
         result = await manager.create_sell_order(
             token_id=pos["token_id"],
@@ -1573,16 +1655,20 @@ async def _begin_live_exit(
             size=pos["shares"],
         )
     except ValueError:
-        # Balance is zero — tokens were sold/redeemed outside our control.
-        # Nothing left to monitor; book the exit at the intended price.
-        pnl = (sell_price - pos["entry_price"]) * pos["shares"]
-        status = "exited_profit" if pnl >= 0 else "exited_stoploss"
+        # Balance is zero — the shares left our control: most likely a
+        # resting take-profit/ladder sell filled before our cancel landed
+        # (or a manual sale). Don't fabricate an exit at a price that never
+        # traded: mark 'exiting' linked to the suspect sell so the fill
+        # tracker reconciles against the ACTUAL fill price.
         logger.warning(
-            "EXIT (%s) pos %d: no balance held — already sold externally, "
-            "booking at $%.3f",
-            reason, pos["id"], sell_price,
+            "EXIT (%s) pos %d: no balance held — awaiting fill confirmation "
+            "of prior sell (order=%s)",
+            reason, pos["id"], (maybe_filled or "?")[:20],
         )
-        await store.update_position_exit(pos["id"], sell_price, pnl, status)
+        est_pnl = (sell_price - pos["entry_price"]) * pos["shares"]
+        await store.mark_position_exiting(
+            pos["id"], maybe_filled, sell_price, est_pnl,
+        )
         return True
     except Exception:
         logger.exception(
@@ -1610,7 +1696,31 @@ async def _expire_stale_exits(store: StateStore, manager: OrderManager) -> None:
             continue
         oid = pos.get("exit_order_id")
         if oid and not pos.get("is_dry_run"):
-            await manager.cancel_order(oid)
+            cancelled = await manager.cancel_order(oid)
+            if not cancelled:
+                # Cancel failed — the sell may have just MATCHED. Do not
+                # reopen (a second full-size sell would be unbacked); leave
+                # 'exiting' for the fill tracker to confirm the fill.
+                logger.warning(
+                    "Exit sell %s for pos %d could not be cancelled "
+                    "(may have filled) — awaiting fill confirmation",
+                    oid[:20], pos["id"],
+                )
+                continue
+        if oid is None:
+            # Nothing to confirm and the shares are gone (exit was marked
+            # after a zero-balance sell attempt). Book the recorded estimate
+            # rather than churning open->exiting forever.
+            est_price = pos.get("exit_price") or 0.0
+            est_pnl = pos.get("pnl") or 0.0
+            status = "exited_profit" if est_pnl >= 0 else "exited_stoploss"
+            logger.warning(
+                "Pos %d exiting with no confirmable sell for %.0fs — booking "
+                "estimated exit $%.3f (PnL $%.2f)",
+                pos["id"], age_sec, est_price, est_pnl,
+            )
+            await store.update_position_exit(pos["id"], est_price, est_pnl, status)
+            continue
         await store.revert_position_open(pos["id"])
         logger.info(
             "Exit sell for pos %d unfilled after %.0fs — cancelled, position "
@@ -1633,10 +1743,22 @@ async def position_manager(
     interval: float = 10.0,
 ) -> None:
     """Monitor open positions for exit conditions (profit take or stop-loss)."""
+    _unsettled_warned = 0
     while True:
         try:
             # Reopen positions whose exit sells rested unfilled too long
             await _expire_stale_exits(store, manager)
+
+            # 'unsettled' is terminal and needs an operator: shares may be
+            # unredeemed and PnL unbooked. Surface it loudly when it grows.
+            unsettled = await store.count_positions_by_status("unsettled")
+            if unsettled > _unsettled_warned:
+                logger.warning(
+                    "%d position(s) flagged UNSETTLED — manual review needed "
+                    "(unredeemed shares / unbooked PnL)",
+                    unsettled,
+                )
+                _unsettled_warned = unsettled
 
             positions = await store.get_open_positions()
 
@@ -1819,21 +1941,9 @@ _CATEGORY_LIMITS: dict[str, int] = {
     "other": 10,       # arb/divergence signals
 }
 
-# SQL LIKE prefix for each category (used to count live orders per category)
-_CATEGORY_PREFIX: dict[str, str] = {
-    "moneyline": "moneyline_%",  # also catches hockey_ml_, fb_ml_ via separate check
-    "totals": "trend_%",         # catches trend_over_, trend_under_ + speculative via separate check
-    "other": "%",
-}
-
-_FOOTBALL_LEAGUES = frozenset({
-    "premier_league", "la_liga", "bundesliga", "serie_a", "ligue_1",
-    "mls", "liga_mx", "super_lig", "eredivisie", "primeira_liga",
-    "superliga", "serie_a_brazil", "saudi_pro_league", "k_league", "j_league",
-    "a_league", "eliteserien", "superliga_romania", "primera_a",
-    "primera_chile", "fortuna_liga", "super_league_china", "botola_pro",
-    "liga_1_peru",
-})
+# Single source of truth for football league names lives in settlement.py —
+# a drifted copy here would route spike exits and finality math differently.
+_FOOTBALL_LEAGUES = FOOTBALL_LEAGUES
 
 
 async def _check_football_spike_exit(
@@ -2332,16 +2442,17 @@ async def _live_position_check(
 
     # Score-based stop-loss with price ladder: when score busts through
     # the line, place a limit sell that steps down over time.
-    # Step 1 (0-30s): entry × 95% (try to get out cheap)
-    # Step 2 (30-60s): entry × 85%
-    # Step 3 (60-90s): entry × 75%
-    # Step 4 (90s+): entry × 60% (last resort)
+    # Step 1 (0-60s): entry × 95% (try to get out cheap)
+    # Step 2 (60-120s): entry × 85%
+    # Step 3 (120-180s): entry × 75%
+    # Step 4 (180-240s): entry × 60%
+    # Step 5 (240s+): market dump at mid × 95%
     # Each cycle cancels the previous and places at the new level.
     token_check = await store.get_token(pos["token_id"])
     if token_check and pos.get("side") == "NO":
         mtype = token_check.get("sports_market_type", "")
         line = token_check.get("line")
-        if mtype in ("total", "total goals") and line:
+        if mtype in ("total", "total goals", "total_h1") and line:
             game_state = await store.get_latest_game_state(token_check["market_id"])
             if game_state:
                 combined = (game_state.get("home_score") or 0) + (game_state.get("away_score") or 0)
@@ -2459,8 +2570,14 @@ async def _confirm_sell_fill(
     poly_oid: str,
     price: float,
     size_matched: float,
+    cumulative: bool = True,
 ) -> None:
-    """A SELL order filled — finalize the exit on its position."""
+    """A SELL order filled — finalize the exit on its position.
+
+    ``cumulative=True`` means size_matched is the order's TOTAL matched so
+    far (fill_tracker / order-update events); False means it's a single
+    incremental trade (user-WS trade events).
+    """
     pos = await store.get_position_by_sell_order(poly_oid)
     if pos is None:
         pos = await store.get_live_position_by_clob_token(
@@ -2469,18 +2586,37 @@ async def _confirm_sell_fill(
     if pos is None or pos["status"] not in ("open", "exiting"):
         return
 
-    pnl = (price - pos["entry_price"]) * size_matched
-    status = "exited_profit" if pnl >= 0 else "exited_stoploss"
-    if size_matched < pos["shares"] * 0.99:
-        logger.warning(
-            "Partial exit fill for pos %d: %.1f of %.1f shares — booking "
-            "matched portion only",
-            pos["id"], size_matched, pos["shares"],
+    if cumulative:
+        order_size = order.get("size") or pos["shares"]
+        remaining = max(0.0, round(order_size - size_matched, 4))
+    else:
+        remaining = max(0.0, round(pos["shares"] - size_matched, 4))
+
+    if remaining > pos["shares"] * 0.01 and remaining >= 0.01:
+        # PARTIAL fill: reduce the position and keep monitoring the
+        # remainder. Closing the whole row here would leave the unfilled
+        # shares untracked — no stop-loss, no settlement, no PnL.
+        sold = round(pos["shares"] - remaining, 4)
+        if sold <= 0:
+            return
+        realized = (price - pos["entry_price"]) * sold
+        await store.update_position_fill(
+            pos["id"], entry_price=pos["entry_price"], shares=remaining,
         )
+        logger.warning(
+            "PARTIAL EXIT | pos %d | sold %.1f of %.1f sh @ $%.3f "
+            "(realized $%.2f) | %.1f sh still held and monitored",
+            pos["id"], sold, pos["shares"], price, realized, remaining,
+        )
+        return
+
+    booked = min(size_matched, pos["shares"])
+    pnl = (price - pos["entry_price"]) * booked
+    status = "exited_profit" if pnl >= 0 else "exited_stoploss"
     await store.update_position_exit(pos["id"], price, pnl, status, poly_oid)
     logger.warning(
         "EXIT CONFIRMED | pos %d | %.1f sh @ $%.3f | PnL $%.2f | %s",
-        pos["id"], size_matched, price, pnl, status,
+        pos["id"], booked, price, pnl, status,
     )
 
 
@@ -2620,7 +2756,18 @@ async def fill_tracker(
 
                     # BUY fill — create or update the position
                     pos = await store.get_position_by_order(order["id"])
-                    if pos:
+                    hedge_owner = await store.get_position_by_box_order(poly_oid)
+                    if hedge_owner is not None:
+                        # Complete-the-box hedge buy filled. It must NOT
+                        # become an independent tracked position (a parked
+                        # take-profit sell on it would silently unwind the
+                        # box) — it locks the owner position's profit.
+                        logger.warning(
+                            "BOX HEDGE FILLED | pos %d | %.1f sh @ $%.3f — "
+                            "profit locked, hedge held to resolution",
+                            hedge_owner["id"], size_matched, price,
+                        )
+                    elif pos:
                         # Position exists — update with actual fill data
                         await store.update_position_fill(
                             pos["id"],

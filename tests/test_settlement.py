@@ -63,9 +63,12 @@ class TestBasketballFinality:
         assert is_final_game_state(state, "ncaab")
         assert not is_final_game_state(state, "nba")
 
-    def test_unknown_league_defaults_to_nba_regulation(self):
+    def test_unknown_league_is_never_final(self):
+        # An unwired league must not fall through to basketball math —
+        # a 90-minute sport graded with 48-minute regulation would book
+        # mid-game scores as final.
         state = _state(period="Q4", game_clock_minutes=48)
-        assert is_final_game_state(state, "xfl")
+        assert not is_final_game_state(state, "xfl")
 
     def test_missing_captured_at_is_not_final(self):
         state = _state(period="Q4", game_clock_minutes=48)

@@ -353,8 +353,10 @@ class TestBeginLiveExit:
         assert updated["exit_price"] == pytest.approx(0.95)
         assert updated["pnl"] == pytest.approx((0.95 - 0.68) * 10.0)
 
-    async def test_value_error_books_exit_at_intended_price(self, seeded_store):
-        # Zero balance — tokens already sold externally
+    async def test_value_error_marks_exiting_awaiting_confirmation(self, seeded_store):
+        # Zero balance — shares left our control (e.g. a resting sell filled
+        # before our cancel). Must NOT fabricate an exit at an untraded
+        # price: position becomes 'exiting' for fill-tracker reconciliation.
         pos = await _insert_position(seeded_store)
         manager = AsyncMock(spec=OrderManager)
         manager.create_sell_order = AsyncMock(side_effect=ValueError("no balance"))
@@ -363,20 +365,49 @@ class TestBeginLiveExit:
 
         assert ok is True
         updated = await _get_pos(seeded_store, pos["id"])
-        assert updated["status"] == "exited_profit"
-        assert updated["exit_price"] == pytest.approx(0.95)
+        assert updated["status"] == "exiting"
+        assert updated["exit_price"] == pytest.approx(0.95)  # estimate only
         assert updated["pnl"] == pytest.approx((0.95 - 0.68) * 10.0)
 
-    async def test_value_error_below_entry_books_stoploss(self, seeded_store):
+    async def test_value_error_links_uncancellable_prior_sell(self, seeded_store):
+        # A resting take-profit sell whose cancel FAILS may have filled —
+        # the exiting position must link to it so the fill confirms at the
+        # real traded price.
         pos = await _insert_position(seeded_store)
+        await seeded_store.set_position_fields(
+            pos["id"], resting_sell_order_id="prior-sell",
+        )
+        pos = await _get_pos(seeded_store, pos["id"])
         manager = AsyncMock(spec=OrderManager)
+        manager.cancel_order = AsyncMock(return_value=False)  # already matched
         manager.create_sell_order = AsyncMock(side_effect=ValueError("no balance"))
 
         await _begin_live_exit(pos, seeded_store, manager, 0.30, "test")
 
         updated = await _get_pos(seeded_store, pos["id"])
-        assert updated["status"] == "exited_stoploss"
-        assert updated["pnl"] == pytest.approx((0.30 - 0.68) * 10.0)
+        assert updated["status"] == "exiting"
+        assert updated["exit_order_id"] == "prior-sell"
+
+    async def test_cancels_competing_sells_before_exit(self, seeded_store):
+        pos = await _insert_position(seeded_store)
+        await seeded_store.set_position_fields(
+            pos["id"], resting_sell_order_id="tp-1", ladder_order_id="lad-1",
+        )
+        pos = await _get_pos(seeded_store, pos["id"])
+        manager = AsyncMock(spec=OrderManager)
+        manager.cancel_order = AsyncMock(return_value=True)
+        manager.create_sell_order = AsyncMock(
+            return_value={"poly_order_id": "exit-1"}
+        )
+
+        await _begin_live_exit(pos, seeded_store, manager, 0.95, "test")
+
+        cancelled = {c.args[0] for c in manager.cancel_order.call_args_list}
+        assert cancelled == {"tp-1", "lad-1"}
+        updated = await _get_pos(seeded_store, pos["id"])
+        assert updated["status"] == "exiting"
+        assert updated["resting_sell_order_id"] is None
+        assert updated["ladder_order_id"] is None
 
     async def test_runtime_error_keeps_position_open(self, seeded_store):
         pos = await _insert_position(seeded_store)
@@ -483,15 +514,32 @@ class TestConfirmSellFill:
         updated = await _get_pos(seeded_store, pos["id"])
         assert updated["status"] == "exited_profit"
 
-    async def test_partial_fill_books_matched_portion(self, seeded_store):
+    async def test_partial_fill_reduces_shares_keeps_monitoring(self, seeded_store):
+        # 4 of 10 shares sold: the remaining 6 MUST stay tracked (closing
+        # the row would leave them with no stop-loss or settlement).
         pos = await _insert_position(seeded_store)
         await seeded_store.mark_position_exiting(pos["id"], "x-3", 0.95, 2.7)
 
-        await _confirm_sell_fill(seeded_store, {}, "x-3", 0.95, 4.0)
+        await _confirm_sell_fill(
+            seeded_store, {"size": 10.0}, "x-3", 0.95, 4.0, cumulative=True,
+        )
+
+        updated = await _get_pos(seeded_store, pos["id"])
+        assert updated["status"] == "exiting"  # still awaiting the rest
+        assert updated["shares"] == pytest.approx(6.0)
+        assert updated["entry_price"] == pytest.approx(0.68)
+
+    async def test_full_cumulative_fill_books_exit(self, seeded_store):
+        pos = await _insert_position(seeded_store)
+        await seeded_store.mark_position_exiting(pos["id"], "x-5", 0.95, 2.7)
+
+        await _confirm_sell_fill(
+            seeded_store, {"size": 10.0}, "x-5", 0.95, 10.0, cumulative=True,
+        )
 
         updated = await _get_pos(seeded_store, pos["id"])
         assert updated["status"] == "exited_profit"
-        assert updated["pnl"] == pytest.approx((0.95 - 0.68) * 4.0)
+        assert updated["pnl"] == pytest.approx((0.95 - 0.68) * 10.0)
 
     async def test_already_exited_position_untouched(self, seeded_store):
         pos = await _insert_position(seeded_store)

@@ -80,9 +80,12 @@ async def main() -> None:
     live_ml = [v for v in config.moneyline_variants if v.is_live]
     has_live = bool(live_trend or live_ml) and not config.dry_run
 
-    # With live variants, trading auth is REQUIRED — build_clob_client raises
-    # rather than silently returning a read-only client that fails every order.
-    clob = build_clob_client(config, force_auth=has_live)
+    # Whenever the process is NOT in dry-run, trading auth is REQUIRED —
+    # hockey/football engines enable live orders outside the variant lists,
+    # so gating on basketball variants alone would let an auth failure fall
+    # back to a read-only client that silently fails every live order.
+    # build_clob_client raises (fail fast at startup) instead.
+    clob = build_clob_client(config, force_auth=not config.dry_run)
     order_mgr = OrderManager(clob, store, dry_run=config.dry_run)
 
     # Log startup summary

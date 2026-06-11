@@ -134,8 +134,10 @@ class SignalEngine:
             poly_yes = other_snapshot["mid_price"]
             kambi_implied_yes = price_update.implied_probability
 
-        # Freshness check — return None if either side is stale
-        if not is_fresh(poly_snapshot) or not is_fresh(kambi_snapshot):
+        # Freshness check — 30s, matching is_actionable's gate. The default
+        # 120s would let a 100s-old Kambi line produce phantom edges on
+        # fast-moving games.
+        if not is_fresh(poly_snapshot, 30.0) or not is_fresh(kambi_snapshot, 30.0):
             return None
 
         kambi_implied_no = 1.0 - kambi_implied_yes

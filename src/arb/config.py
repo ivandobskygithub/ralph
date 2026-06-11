@@ -69,6 +69,13 @@ class SystemConfig:
     max_order_size_usd: float = 100.0
     order_type: str = "GTD"
 
+    # Per-sport live kill switches. The hockey/football engines hard-code
+    # is_live=True in their enrichment; these flags give the operator a
+    # config lever to disable one sport's live trading without a global
+    # dry-run (the lever that was missing when NBA unders turned out -EV).
+    hockey_live: bool = True
+    football_live: bool = True
+
     # Stake sizing (fractional Kelly on Wilson-bound win probabilities).
     # bankroll_usd = 0 disables Kelly sizing (flat per-variant sizes).
     bankroll_usd: float = 1000.0
@@ -336,6 +343,8 @@ def get_config() -> SystemConfig:
         "ARB_DRY_RUN": ("dry_run", lambda v: v.lower() in ("1", "true", "yes")),
         "ARB_MAX_ORDER_SIZE_USD": ("max_order_size_usd", float),
         "ARB_ORDER_TYPE": ("order_type", str),
+        "ARB_HOCKEY_LIVE": ("hockey_live", lambda v: v.lower() in ("1", "true", "yes")),
+        "ARB_FOOTBALL_LIVE": ("football_live", lambda v: v.lower() in ("1", "true", "yes")),
         "ARB_BANKROLL_USD": ("bankroll_usd", float),
         "ARB_KELLY_MULTIPLIER": ("kelly_multiplier", float),
         "ARB_TAKER_ENTRIES": ("taker_entries", lambda v: v.lower() in ("1", "true", "yes")),

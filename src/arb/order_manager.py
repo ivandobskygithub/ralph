@@ -330,10 +330,12 @@ class OrderManager:
 
         # Snap price to the market's tick grid — a sell at 0.999 is rejected
         # outright when the tick size is 0.01 (max valid is 0.99).
+        # Round to NEAREST tick: a float floor (int(price/tick)) drops a full
+        # tick for on-grid prices like 0.58 (0.58/0.01 = 57.999...).
         tick = await self.get_tick_size(clob_token_id)
         if tick > 0:
             max_price = round(1.0 - tick, 4)
-            snapped = int(price / tick) * tick  # floor to tick
+            snapped = round(round(price / tick) * tick, 4)
             price = round(min(max(snapped, tick), max_price), 4)
 
         req = OrderRequest(

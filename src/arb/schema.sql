@@ -83,6 +83,10 @@ CREATE TABLE IF NOT EXISTS signals (
     created_at             TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_signals_actionable ON signals(is_actionable, acted_on);
+-- Hot-path dedup lookups (has_trend_signal et al.) run per token per variant
+-- per poll cycle; without this index each is a full table scan of an
+-- ever-growing signals table.
+CREATE INDEX IF NOT EXISTS idx_signals_token_type ON signals(token_id, signal_type);
 
 CREATE TABLE IF NOT EXISTS book_snapshots (
     id                INTEGER PRIMARY KEY AUTOINCREMENT,
