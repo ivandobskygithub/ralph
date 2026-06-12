@@ -84,8 +84,16 @@ class TeamRegistry:
             self._register(team["full_name"], canonical, self._TIER_IDENTITY)
             self._register(team["city"], canonical, self._TIER_DESCRIPTIVE)
             self._register(team["mascot"], canonical, self._TIER_DESCRIPTIVE)
+            mascot = team.get("mascot") or ""
             for abbr in team.get("abbreviations", []):
                 self._register(abbr, canonical, self._TIER_DESCRIPTIVE)
+                # Kambi sends '<ABBR> <Mascot>' forms ('SA Spurs',
+                # 'NY Knicks', 'LAL Lakers') — only some were registered
+                # as explicit aliases; synthesize them for every team.
+                if mascot:
+                    self._register(
+                        f"{abbr} {mascot}", canonical, self._TIER_PLATFORM,
+                    )
             for name in team.get("polymarket_names", []):
                 self._register(name, canonical, self._TIER_PLATFORM)
             for name in team.get("kambi_names", []):
