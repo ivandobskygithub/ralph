@@ -160,6 +160,19 @@ class PolymarketClient:
         """Fetch active Serie A markets."""
         return await self._get_sports_markets(slug_prefix="sea-")
 
+    async def get_ligue1_events(self) -> list[dict]:
+        """Fetch active Ligue 1 markets.
+
+        The method was missing entirely — Ligue 1 discovery crashed (and
+        before the per-league isolation, the failure was a debug-level
+        no-op, so the league silently never matched). Polymarket's live
+        slug conventions are mixed (country code 'fra-' vs numbered tier
+        'fra1-' like bol1/chi1/fin1/mar1) — accept both; 'fra2-' (Ligue 2)
+        matches neither. The per-league match-rate log will confirm next
+        season.
+        """
+        return await self._get_sports_markets(slug_prefix=("fra-", "fra1-"))
+
     async def get_ucl_events(self) -> list[dict]:
         """Fetch active Champions League markets."""
         return await self._get_sports_markets(slug_prefix="ucl-")
@@ -322,14 +335,17 @@ class PolymarketClient:
     # Internal helpers
     # ------------------------------------------------------------------
 
-    async def _get_sports_markets(self, slug_prefix: str) -> list[dict]:
+    async def _get_sports_markets(self, slug_prefix: str | tuple[str, ...]) -> list[dict]:
         """Fetch active sports markets, filter by slug prefix, group into events.
 
         Queries ``/markets`` for each type in :data:`SPORTS_MARKET_TYPES`,
-        paginates, filters by *slug_prefix*, drops ended games, and groups
-        markets sharing the same parent event slug into synthetic event dicts
-        that :func:`parse_event` can consume.
+        paginates, filters by *slug_prefix* (a string or tuple of accepted
+        prefixes), drops ended games, and groups markets sharing the same
+        parent event slug into synthetic event dicts that
+        :func:`parse_event` can consume.
         """
+        if isinstance(slug_prefix, str):
+            slug_prefix = (slug_prefix,)
         all_markets: list[dict] = []
         for market_type in SPORTS_MARKET_TYPES:
             offset = 0
@@ -397,17 +413,17 @@ class PolymarketClient:
                 "title": parent.get("title") or rep.get("question", ""),
                 "startDate": parent.get("startTime") or rep.get("gameStartTime"),
                 "sport": (
-                    "ice_hockey" if slug_prefix.startswith("nhl") else
-                    "football" if slug_prefix.startswith((
+                    "ice_hockey" if slug_prefix[0].startswith("nhl") else
+                    "football" if slug_prefix[0].startswith((
                         "epl", "lal", "bun", "sea", "ucl",
                         "mls", "mex", "tur", "nld", "prt",
                         "den", "bra", "sau", "kor", "jpn",
                         "aus", "nor", "rou", "col", "chl",
-                        "cze", "chn", "mar",
+                        "cze", "chn", "mar", "fra",
                     )) else
                     "basketball"
                 ),
-                "league": slug_prefix.rstrip("-"),
+                "league": slug_prefix[0].rstrip("-"),
                 "gameStatus": _derive_game_status(parent),
                 "negRisk": rep.get("negRisk", False),
                 "markets": markets,
