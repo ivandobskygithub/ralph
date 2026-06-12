@@ -75,6 +75,7 @@ class SystemConfig:
     # dry-run (the lever that was missing when NBA unders turned out -EV).
     hockey_live: bool = True
     football_live: bool = True
+    basketball_live: bool = True
 
     # Stake sizing (fractional Kelly on Wilson-bound win probabilities).
     # bankroll_usd = 0 disables Kelly sizing (flat per-variant sizes).
@@ -104,6 +105,9 @@ class SystemConfig:
 
     # Database
     db_path: str = "arbitrage.db"
+    # Days of price_snapshots/game_states history to keep (0 = keep all).
+    # book_snapshots (order-book liquidity record) are never pruned.
+    retention_days: float = 14.0
 
     # Leagues
     enabled_leagues: list[str] = field(default_factory=lambda: [
@@ -325,6 +329,24 @@ class SystemConfig:
     ])
 
 
+_BOOL_TRUE = ("1", "true", "yes", "on")
+_BOOL_FALSE = ("0", "false", "no", "off")
+
+
+def _parse_bool(value: str) -> bool:
+    """Strict boolean parser — unrecognized values raise instead of silently
+    becoming False. Critical for ARB_DRY_RUN: a typo'd value must never flip
+    the system into live trading."""
+    v = value.strip().lower()
+    if v in _BOOL_TRUE:
+        return True
+    if v in _BOOL_FALSE:
+        return False
+    raise ValueError(
+        f"not a boolean: {value!r} (use one of {_BOOL_TRUE + _BOOL_FALSE})"
+    )
+
+
 def get_config() -> SystemConfig:
     """Build a SystemConfig, applying overrides from ARB_* environment variables."""
     overrides: dict = {}
@@ -340,19 +362,21 @@ def get_config() -> SystemConfig:
         "ARB_KAMBI_POLL_INTERVAL": ("kambi_poll_interval", float),
         "ARB_EDGE_THRESHOLD_PCT": ("edge_threshold_pct", float),
         "ARB_STALE_THRESHOLD_SEC": ("stale_threshold_sec", float),
-        "ARB_DRY_RUN": ("dry_run", lambda v: v.lower() in ("1", "true", "yes")),
+        "ARB_DRY_RUN": ("dry_run", _parse_bool),
         "ARB_MAX_ORDER_SIZE_USD": ("max_order_size_usd", float),
         "ARB_ORDER_TYPE": ("order_type", str),
-        "ARB_HOCKEY_LIVE": ("hockey_live", lambda v: v.lower() in ("1", "true", "yes")),
-        "ARB_FOOTBALL_LIVE": ("football_live", lambda v: v.lower() in ("1", "true", "yes")),
+        "ARB_HOCKEY_LIVE": ("hockey_live", _parse_bool),
+        "ARB_FOOTBALL_LIVE": ("football_live", _parse_bool),
+        "ARB_BASKETBALL_LIVE": ("basketball_live", _parse_bool),
         "ARB_BANKROLL_USD": ("bankroll_usd", float),
         "ARB_KELLY_MULTIPLIER": ("kelly_multiplier", float),
-        "ARB_TAKER_ENTRIES": ("taker_entries", lambda v: v.lower() in ("1", "true", "yes")),
+        "ARB_TAKER_ENTRIES": ("taker_entries", _parse_bool),
         "ARB_TAKER_MARGIN": ("taker_margin", float),
-        "ARB_BOX_COMPLETION": ("box_completion", lambda v: v.lower() in ("1", "true", "yes")),
+        "ARB_BOX_COMPLETION": ("box_completion", _parse_bool),
         "ARB_BOX_MIN_PROFIT": ("box_min_profit", float),
         "ARB_BOX_MAX_PRICE": ("box_max_price", float),
         "ARB_DB_PATH": ("db_path", str),
+        "ARB_RETENTION_DAYS": ("retention_days", float),
         "ARB_ENABLED_LEAGUES": ("enabled_leagues", lambda v: [s.strip() for s in v.split(",")]),
         "ARB_MAX_DAILY_EXPOSURE_USD": ("max_daily_exposure_usd", float),
         "ARB_MAX_GAME_EXPOSURE_USD": ("max_game_exposure_usd", float),
@@ -363,6 +387,9 @@ def get_config() -> SystemConfig:
     for env_var, (field_name, converter) in env_map.items():
         value = os.environ.get(env_var)
         if value is not None:
-            overrides[field_name] = converter(value)
+            try:
+                overrides[field_name] = converter(value)
+            except (ValueError, TypeError) as exc:
+                raise ValueError(f"invalid value for {env_var}: {exc}") from exc
 
     return SystemConfig(**overrides)

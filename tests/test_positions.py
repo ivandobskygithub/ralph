@@ -198,7 +198,7 @@ class TestOrderRequestIsLive:
         client = MagicMock()
         client.create_order.return_value = {"order": "signed"}
         client.post_order.return_value = {"orderID": "poly-live-123"}
-        mgr = OrderManager(client, seeded_store, dry_run=True)
+        mgr = OrderManager(client, seeded_store, dry_run=False)
 
         req = OrderRequest(
             signal_id=1, token_id=1, clob_token_id="tok-yes",
@@ -207,6 +207,22 @@ class TestOrderRequestIsLive:
         result = await mgr.execute(req)
         assert result["status"] == "submitted"
         client.create_order.assert_called_once()
+
+    async def test_dry_run_gate_downgrades_live_request(self, seeded_store):
+        """ARB_DRY_RUN is a hard gate: a live request through a dry-run
+        manager must NEVER reach the CLOB client (exits/ladders/box hedges
+        build is_live from position state, not config)."""
+        client = MagicMock()
+        mgr = OrderManager(client, seeded_store, dry_run=True)
+
+        req = OrderRequest(
+            signal_id=1, token_id=1, clob_token_id="tok-yes",
+            side="BUY", price=0.55, size=10.0, is_live=True,
+        )
+        result = await mgr.execute(req)
+        assert result["status"] == "dry_run_logged"
+        client.create_order.assert_not_called()
+        client.post_order.assert_not_called()
 
 
 # ---------------------------------------------------------------------------

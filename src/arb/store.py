@@ -77,6 +77,10 @@ class StateStore:
         # readers (analysis scripts must open with mode=ro).
         await self._db.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
         await self._db.execute("PRAGMA synchronous=NORMAL")
+        # Cap the WAL file: after a successful checkpoint SQLite truncates
+        # it back to this size. Without it (plus the periodic checkpoint in
+        # the maintenance poller), the WAL grew to 8.4GB over one trial.
+        await self._db.execute("PRAGMA journal_size_limit=67108864")  # 64MB
 
         schema_sql = resources.files("arb").joinpath("schema.sql").read_text(encoding="utf-8")
         await self._db.executescript(schema_sql)
@@ -95,18 +99,96 @@ class StateStore:
             ("positions", "resting_sell_order_id", "TEXT"),
             # Complete-the-box: order id of the opposite-side lock buy
             ("positions", "box_order_id", "TEXT"),
+            # Archival: rows from past trials are stamped and excluded from
+            # every runtime query (see scripts/archive_state.py)
+            ("signals", "archived_at", "TEXT"),
+            ("orders", "archived_at", "TEXT"),
+            ("positions", "archived_at", "TEXT"),
+            # Idempotent fill accounting + partial-exit PnL banking
+            ("orders", "size_matched", "REAL DEFAULT 0"),
+            ("positions", "realized_pnl", "REAL DEFAULT 0"),
         ]
         for table, col, decl in migrations:
             try:
                 await self._db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
                 await self._db.commit()
-            except Exception:
-                pass  # column already exists
+            except sqlite3.OperationalError as exc:
+                if "duplicate column name" not in str(exc).lower():
+                    raise  # locked DB / disk error is NOT "already migrated"
+
+        # Index migrations for DBs created before these landed in schema.sql.
+        # Non-fatal: a failure (e.g. historical duplicate order_ids blocking
+        # the unique index) costs the optimisation, not startup.
+        for index_sql in (
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_positions_order ON positions(order_id)",
+            "CREATE INDEX IF NOT EXISTS idx_orders_poly_id ON orders(poly_order_id)",
+            # Hot lookups: latest price per token+source (13M-row table),
+            # nearest book snapshot per token (pricing analysis)
+            "CREATE INDEX IF NOT EXISTS idx_snapshots_token_source_time "
+            "ON price_snapshots(token_id, source, captured_at)",
+            "CREATE INDEX IF NOT EXISTS idx_book_snap_token_time "
+            "ON book_snapshots(clob_token_id, captured_at)",
+            # Reconciliation scans only pending, unarchived signals — a
+            # partial index keeps them O(pending), not O(all-time signals).
+            # Must run here (after the archived_at column migration), NOT in
+            # schema.sql, which executes before the migrations.
+            "CREATE INDEX IF NOT EXISTS idx_signals_pending "
+            "ON signals(signal_type) WHERE outcome = 'pending' AND archived_at IS NULL",
+        ):
+            try:
+                await self._db.execute(index_sql)
+            except sqlite3.OperationalError:
+                logger.exception("Index migration failed (continuing): %s", index_sql)
+        await self._db.commit()
+
+        # Backfill: orders matched before size_matched existed read 0 — a
+        # late fill report would re-apply their full size as a fresh delta.
+        await self._db.execute(
+            "UPDATE orders SET size_matched = size "
+            "WHERE status = 'matched' AND COALESCE(size_matched, 0) = 0"
+        )
+        await self._db.commit()
 
     async def close(self) -> None:
         if self._db:
+            try:
+                # Best-effort: fold the WAL into the main DB before closing.
+                # The implicit checkpoint-on-last-close fails silently when
+                # an external reader (analysis script, DB browser) holds a
+                # snapshot — a multi-GB WAL then persists across restarts.
+                await self._db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            except Exception:
+                pass
             await self._db.close()
             self._db = None
+
+    async def checkpoint_wal(self) -> tuple[int, int, int]:
+        """Run a TRUNCATE checkpoint. Returns (busy, wal_pages, checkpointed).
+
+        busy=1 means a reader blocked the truncate — log it so a pinned WAL
+        is visible instead of silently growing for weeks.
+        """
+        cursor = await self._execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        row = await cursor.fetchone()
+        return (int(row[0]), int(row[1]), int(row[2]))  # type: ignore[index]
+
+    async def prune_history(self, retention_days: float) -> dict[str, int]:
+        """Delete old price_snapshots and game_states rows.
+
+        book_snapshots are deliberately NEVER pruned — they are the
+        order-book liquidity record used for fill calibration. Returns
+        per-table deleted row counts.
+        """
+        deleted: dict[str, int] = {}
+        cutoff_expr = f"-{retention_days} days"
+        for table in ("price_snapshots", "game_states"):
+            cursor = await self._execute(
+                f"DELETE FROM {table} WHERE captured_at < datetime('now', ?)",
+                (cutoff_expr,),
+            )
+            deleted[table] = cursor.rowcount
+        await self._commit()
+        return deleted
 
     @property
     def db(self) -> aiosqlite.Connection:
@@ -219,6 +301,30 @@ class StateStore:
     # Price snapshots
     # ------------------------------------------------------------------
 
+    async def insert_price_snapshots(self, rows: list[dict]) -> int:
+        """Batch-insert price snapshots with a SINGLE commit.
+
+        The Kambi poller writes one snapshot per matched outcome per poll —
+        per-insert commits made that hundreds of WAL frame-sets per cycle.
+        All rows must share the same keys.
+        """
+        if not rows:
+            return 0
+        cols = list(rows[0].keys())
+        placeholders = ", ".join(["?"] * len(cols))
+        sql = f"INSERT INTO price_snapshots ({', '.join(cols)}) VALUES ({placeholders})"
+        values = [tuple(r[c] for c in cols) for r in rows]
+        for attempt in range(LOCK_RETRY_ATTEMPTS):
+            try:
+                await self.db.executemany(sql, values)
+                break
+            except sqlite3.OperationalError as exc:
+                if not _is_locked_error(exc) or attempt == LOCK_RETRY_ATTEMPTS - 1:
+                    raise
+                await asyncio.sleep(LOCK_RETRY_BASE_DELAY * (2 ** attempt))
+        await self._commit()
+        return len(rows)
+
     async def insert_price_snapshot(self, token_id: int, source: str, **fields: object) -> int:
         columns = ["token_id", "source"] + list(fields.keys())
         placeholders = ", ".join(["?"] * len(columns))
@@ -234,7 +340,7 @@ class StateStore:
         cursor = await self._execute(
             "SELECT * FROM price_snapshots "
             "WHERE token_id = ? AND source = ? "
-            "ORDER BY captured_at DESC LIMIT 1",
+            "ORDER BY captured_at DESC, id DESC LIMIT 1",
             (token_id, source),
         )
         row = await cursor.fetchone()
@@ -259,7 +365,7 @@ class StateStore:
         cursor = await self._execute(
             "SELECT * FROM game_states "
             "WHERE market_id = ? "
-            "ORDER BY captured_at DESC LIMIT 1",
+            "ORDER BY captured_at DESC, id DESC LIMIT 1",
             (market_id,),
         )
         row = await cursor.fetchone()
@@ -282,7 +388,8 @@ class StateStore:
 
     async def get_actionable_signals(self) -> list[dict]:
         cursor = await self._execute(
-            "SELECT * FROM signals WHERE is_actionable = 1 AND acted_on = 0"
+            "SELECT * FROM signals WHERE is_actionable = 1 AND acted_on = 0 "
+            "AND archived_at IS NULL"
         )
         return [dict(r) for r in await cursor.fetchall()]
 
@@ -296,7 +403,8 @@ class StateStore:
         """
         cursor = await self._execute(
             "SELECT id FROM signals WHERE token_id = ? AND signal_type = ? "
-            "AND is_actionable = 1 AND acted_on = 0 ORDER BY id DESC LIMIT 1",
+            "AND is_actionable = 1 AND acted_on = 0 AND archived_at IS NULL "
+            "ORDER BY id DESC LIMIT 1",
             (token_id, signal_type),
         )
         row = await cursor.fetchone()
@@ -305,7 +413,8 @@ class StateStore:
     async def has_score_signal(self, token_id: int) -> bool:
         """Check if a score_condition_met signal already exists for a token."""
         cursor = await self._execute(
-            "SELECT 1 FROM signals WHERE token_id = ? AND signal_type = 'score_condition_met' LIMIT 1",
+            "SELECT 1 FROM signals WHERE token_id = ? AND signal_type = 'score_condition_met' "
+            "AND archived_at IS NULL LIMIT 1",
             (token_id,),
         )
         return (await cursor.fetchone()) is not None
@@ -319,7 +428,8 @@ class StateStore:
     async def has_trend_signal(self, token_id: int, signal_type: str) -> bool:
         """Check if a trend signal already exists for a token + signal_type combo."""
         cursor = await self._execute(
-            "SELECT 1 FROM signals WHERE token_id = ? AND signal_type = ? LIMIT 1",
+            "SELECT 1 FROM signals WHERE token_id = ? AND signal_type = ? "
+            "AND archived_at IS NULL LIMIT 1",
             (token_id, signal_type),
         )
         return (await cursor.fetchone()) is not None
@@ -331,7 +441,7 @@ class StateStore:
             "FROM signals s "
             "JOIN tokens t ON s.token_id = t.id "
             "WHERE (s.signal_type LIKE 'trend_%' OR s.signal_type LIKE 'clinch_%') "
-            "AND s.outcome = 'pending'"
+            "AND s.outcome = 'pending' AND s.archived_at IS NULL"
         )
         return [dict(r) for r in await cursor.fetchall()]
 
@@ -341,7 +451,8 @@ class StateStore:
             "SELECT s.*, t.market_id, t.line, t.sports_market_type "
             "FROM signals s "
             "JOIN tokens t ON s.token_id = t.id "
-            "WHERE s.signal_type LIKE 'moneyline_%' AND s.outcome = 'pending'"
+            "WHERE s.signal_type LIKE 'moneyline_%' AND s.outcome = 'pending' "
+            "AND s.archived_at IS NULL"
         )
         return [dict(r) for r in await cursor.fetchall()]
 
@@ -351,7 +462,7 @@ class StateStore:
             "SELECT s.*, t.market_id, t.line, t.sports_market_type "
             "FROM signals s "
             "JOIN tokens t ON s.token_id = t.id "
-            "WHERE s.outcome = 'pending' AND ("
+            "WHERE s.outcome = 'pending' AND s.archived_at IS NULL AND ("
             "  s.signal_type LIKE 'ot_guarantee_%' OR "
             "  s.signal_type LIKE 'score_lock_%' OR "
             "  s.signal_type LIKE 'tied_floor_%' OR "
@@ -373,7 +484,7 @@ class StateStore:
             "FROM signals s "
             "JOIN tokens t ON s.token_id = t.id "
             "WHERE (s.signal_type LIKE 'hockey_ml_%' OR s.signal_type LIKE 'fb_ml_%') "
-            "AND s.outcome = 'pending'"
+            "AND s.outcome = 'pending' AND s.archived_at IS NULL"
         )
         return [dict(r) for r in await cursor.fetchall()]
 
@@ -397,7 +508,7 @@ class StateStore:
         qmarks = ", ".join("?" * len(periods))
         cursor = await self._execute(
             f"SELECT * FROM game_states WHERE market_id = ? AND period IN ({qmarks}) "
-            "ORDER BY captured_at DESC LIMIT 1",
+            "ORDER BY captured_at DESC, id DESC LIMIT 1",
             [market_id, *periods],
         )
         row = await cursor.fetchone()
@@ -413,7 +524,7 @@ class StateStore:
         cursor = await self._execute(
             "SELECT * FROM game_states "
             "WHERE market_id = ? "
-            "ORDER BY captured_at DESC LIMIT 1",
+            "ORDER BY captured_at DESC, id DESC LIMIT 1",
             (market_id,),
         )
         row = await cursor.fetchone()
@@ -499,14 +610,34 @@ class StateStore:
     async def get_live_orders(self) -> list[dict]:
         """Return all non-dry-run orders with status 'live' (submitted but not resolved)."""
         cursor = await self._execute(
-            "SELECT * FROM orders WHERE is_dry_run = 0 AND status = 'live'"
+            "SELECT * FROM orders WHERE is_dry_run = 0 AND status = 'live' "
+            "AND archived_at IS NULL"
         )
         return [dict(r) for r in await cursor.fetchall()]
+
+    async def get_position(self, position_id: int) -> dict | None:
+        cursor = await self._execute(
+            "SELECT * FROM positions WHERE id = ?", (position_id,)
+        )
+        row = await cursor.fetchone()
+        return dict(row) if row else None
 
     async def get_position_by_order(self, order_id: int) -> dict | None:
         """Return position record linked to an order."""
         cursor = await self._execute(
-            "SELECT * FROM positions WHERE order_id = ?", (order_id,)
+            "SELECT * FROM positions WHERE order_id = ? "
+            "AND archived_at IS NULL", (order_id,)
+        )
+        row = await cursor.fetchone()
+        return dict(row) if row else None
+
+    async def get_order_by_poly_id(self, poly_order_id: str) -> dict | None:
+        """Find an order by its Polymarket order ID (current trial only —
+        a fill replay for an archived trial's order must not mutate it)."""
+        cursor = await self._execute(
+            "SELECT * FROM orders WHERE poly_order_id = ? "
+            "AND archived_at IS NULL LIMIT 1",
+            (poly_order_id,),
         )
         row = await cursor.fetchone()
         return dict(row) if row else None
@@ -536,8 +667,11 @@ class StateStore:
         is_dry_run: int = 1,
         stop_loss_price: float = 0.0,
     ) -> int:
+        # OR IGNORE + unique index on order_id: the WS fill handler and the
+        # REST fill tracker can race to create the position for one fill —
+        # the loser must get the existing row, never a duplicate.
         sql = (
-            "INSERT INTO positions "
+            "INSERT OR IGNORE INTO positions "
             "(order_id, token_id, clob_token_id, side, entry_price, shares, "
             "stop_loss_price, status, is_dry_run) "
             "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
@@ -548,11 +682,16 @@ class StateStore:
             stop_loss_price, status, is_dry_run,
         ))
         await self._commit()
+        if cursor.rowcount == 0:
+            existing = await self.get_position_by_order(order_id)
+            if existing:
+                return int(existing["id"])
         return cursor.lastrowid  # type: ignore[return-value]
 
     async def get_open_positions(self) -> list[dict]:
         cursor = await self._execute(
-            "SELECT * FROM positions WHERE status IN ('open', 'dry_run')"
+            "SELECT * FROM positions WHERE status IN ('open', 'dry_run') "
+            "AND archived_at IS NULL"
         )
         return [dict(r) for r in await cursor.fetchall()]
 
@@ -564,10 +703,51 @@ class StateStore:
         status: str,
         exit_order_id: str | None = None,
     ) -> None:
+        """Finalize a position. ``pnl`` covers the CURRENT shares only — PnL
+        already banked by partial exits (realized_pnl) is added here so the
+        stored pnl is always the position's full lifetime result."""
         await self._execute(
-            "UPDATE positions SET exit_price = ?, pnl = ?, status = ?, "
+            "UPDATE positions SET exit_price = ?, "
+            "pnl = ? + COALESCE(realized_pnl, 0), status = ?, "
             "exit_order_id = ?, updated_at = ? WHERE id = ?",
             (exit_price, pnl, status, exit_order_id, _now(), position_id),
+        )
+        await self._commit()
+
+    async def record_partial_exit(
+        self, position_id: int, remaining_shares: float, realized: float,
+    ) -> None:
+        """Bank a partial exit: shrink the position, accumulate realized PnL."""
+        await self._execute(
+            "UPDATE positions SET shares = ?, "
+            "realized_pnl = COALESCE(realized_pnl, 0) + ?, updated_at = ? "
+            "WHERE id = ?",
+            (remaining_shares, realized, _now(), position_id),
+        )
+        await self._commit()
+
+    async def clear_dry_run_sentinels(self) -> int:
+        """Clear 'dry_run' order-id sentinels left by a paper-test session.
+
+        Must run at LIVE startup: a persisted sentinel in
+        resting_sell_order_id satisfies the "already parked" guard, so a
+        real take-profit sell would never be placed for that position.
+        """
+        cursor = await self._execute(
+            "UPDATE positions SET "
+            "resting_sell_order_id = CASE WHEN resting_sell_order_id = 'dry_run' "
+            "  THEN NULL ELSE resting_sell_order_id END, "
+            "ladder_order_id = CASE WHEN ladder_order_id = 'dry_run' "
+            "  THEN NULL ELSE ladder_order_id END "
+            "WHERE resting_sell_order_id = 'dry_run' OR ladder_order_id = 'dry_run'"
+        )
+        await self._commit()
+        return cursor.rowcount
+
+    async def set_order_size_matched(self, order_id: int, size_matched: float) -> None:
+        await self._execute(
+            "UPDATE orders SET size_matched = ?, updated_at = ? WHERE id = ?",
+            (size_matched, _now(), order_id),
         )
         await self._commit()
 
@@ -585,7 +765,9 @@ class StateStore:
         cursor = await self._execute(
             "SELECT COALESCE(SUM(price * size), 0) FROM orders "
             f"WHERE is_dry_run = 0 AND side = 'BUY' AND status IN {self._EXPOSURE_STATUSES} "
-            "AND date(created_at) = date('now')"
+            "AND archived_at IS NULL "
+            # sargable form — date(created_at) = date('now') forces a full scan
+            "AND created_at >= datetime('now', 'start of day')"
         )
         row = await cursor.fetchone()
         return float(row[0])  # type: ignore[index]
@@ -596,7 +778,7 @@ class StateStore:
             "SELECT COALESCE(SUM(o.price * o.size), 0) FROM orders o "
             "JOIN tokens t ON o.token_id = t.id "
             "WHERE t.market_id = ? AND o.is_dry_run = 0 AND o.side = 'BUY' "
-            f"AND o.status IN {self._EXPOSURE_STATUSES}",
+            f"AND o.status IN {self._EXPOSURE_STATUSES} AND o.archived_at IS NULL",
             (market_id,),
         )
         row = await cursor.fetchone()
@@ -606,7 +788,8 @@ class StateStore:
         """Most recent resting live SELL order on a token (take-profit sell)."""
         cursor = await self._execute(
             "SELECT * FROM orders WHERE clob_token_id = ? AND is_dry_run = 0 "
-            "AND side = 'SELL' AND status = 'live' ORDER BY id DESC LIMIT 1",
+            "AND side = 'SELL' AND status = 'live' AND archived_at IS NULL "
+            "ORDER BY id DESC LIMIT 1",
             (clob_token_id,),
         )
         row = await cursor.fetchone()
@@ -616,7 +799,8 @@ class StateStore:
         """Restart-safe per-token order dedup: any committed live BUY exists?"""
         cursor = await self._execute(
             "SELECT 1 FROM orders WHERE token_id = ? AND is_dry_run = 0 "
-            f"AND side = 'BUY' AND status IN {self._EXPOSURE_STATUSES} LIMIT 1",
+            f"AND side = 'BUY' AND status IN {self._EXPOSURE_STATUSES} "
+            "AND archived_at IS NULL LIMIT 1",
             (token_id,),
         )
         return (await cursor.fetchone()) is not None
@@ -628,7 +812,8 @@ class StateStore:
         to lock an existing position's profit.
         """
         cursor = await self._execute(
-            "SELECT * FROM positions WHERE box_order_id = ? LIMIT 1",
+            "SELECT * FROM positions WHERE box_order_id = ? "
+            "AND archived_at IS NULL LIMIT 1",
             (poly_order_id,),
         )
         row = await cursor.fetchone()
@@ -664,14 +849,15 @@ class StateStore:
 
     async def count_positions_by_status(self, status: str) -> int:
         cursor = await self._execute(
-            "SELECT COUNT(*) FROM positions WHERE status = ?", (status,)
+            "SELECT COUNT(*) FROM positions WHERE status = ? AND archived_at IS NULL",
+            (status,),
         )
         row = await cursor.fetchone()
         return int(row[0])  # type: ignore[index]
 
     async def get_exiting_positions(self) -> list[dict]:
         cursor = await self._execute(
-            "SELECT * FROM positions WHERE status = 'exiting'"
+            "SELECT * FROM positions WHERE status = 'exiting' AND archived_at IS NULL"
         )
         return [dict(r) for r in await cursor.fetchall()]
 
@@ -679,8 +865,9 @@ class StateStore:
         """Find the position a SELL order belongs to (exit, ladder, or resting
         take-profit sell)."""
         cursor = await self._execute(
-            "SELECT * FROM positions WHERE exit_order_id = ? "
-            "OR ladder_order_id = ? OR resting_sell_order_id = ? LIMIT 1",
+            "SELECT * FROM positions WHERE (exit_order_id = ? "
+            "OR ladder_order_id = ? OR resting_sell_order_id = ?) "
+            "AND archived_at IS NULL LIMIT 1",
             (poly_order_id, poly_order_id, poly_order_id),
         )
         row = await cursor.fetchone()
@@ -690,7 +877,8 @@ class StateStore:
         """Latest live (open or exiting) position holding the given token."""
         cursor = await self._execute(
             "SELECT * FROM positions WHERE clob_token_id = ? AND is_dry_run = 0 "
-            "AND status IN ('open', 'exiting') ORDER BY id DESC LIMIT 1",
+            "AND status IN ('open', 'exiting') AND archived_at IS NULL "
+            "ORDER BY id DESC LIMIT 1",
             (clob_token_id,),
         )
         row = await cursor.fetchone()
@@ -711,7 +899,8 @@ class StateStore:
         """Count of active live orders."""
         cursor = await self._execute(
             "SELECT COUNT(*) FROM orders "
-            "WHERE is_dry_run = 0 AND status IN ('live', 'pending')"
+            "WHERE is_dry_run = 0 AND status IN ('live', 'pending') "
+            "AND archived_at IS NULL"
         )
         row = await cursor.fetchone()
         return int(row[0])  # type: ignore[index]
@@ -730,7 +919,7 @@ class StateStore:
             "SELECT COUNT(*) FROM orders o "
             "JOIN signals s ON o.signal_id = s.id "
             f"WHERE o.is_dry_run = 0 AND o.status IN ('live', 'pending') "
-            f"AND ({like_clauses})",
+            f"AND o.archived_at IS NULL AND ({like_clauses})",
             params,
         )
         row = await cursor.fetchone()

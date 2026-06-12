@@ -100,6 +100,23 @@ class MarketPriceCache:
         """Get a snapshot of all cached mid prices."""
         return dict(self._prices)
 
+    def sweep(self, max_age_seconds: float = 3600.0) -> int:
+        """Evict entries not updated within max_age_seconds.
+
+        Without eviction the cache holds every token ever streamed —
+        including full bid/ask books — and grows for the lifetime of a
+        multi-week run. Returns the number of evicted tokens.
+        """
+        cutoff = time.monotonic() - max_age_seconds
+        stale = [cid for cid, ts in self._timestamps.items() if ts < cutoff]
+        for cid in stale:
+            self._prices.pop(cid, None)
+            self._best_bids.pop(cid, None)
+            self._best_asks.pop(cid, None)
+            self._books.pop(cid, None)
+            self._timestamps.pop(cid, None)
+        return len(stale)
+
     @property
     def size(self) -> int:
         return len(self._prices)
@@ -213,6 +230,9 @@ class MarketWSClient:
         try:
             while True:
                 await asyncio.sleep(_REFRESH_INTERVAL)
+                evicted = self.cache.sweep()
+                if evicted:
+                    logger.debug("Market WS cache: evicted %d stale tokens", evicted)
                 new_ids = set(await self._build_token_map())
                 missing = new_ids - self._subscribed
                 if missing:

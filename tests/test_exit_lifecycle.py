@@ -116,6 +116,20 @@ async def _get_pos(store, pos_id: int) -> dict:
     return dict(await cursor.fetchone())
 
 
+async def _sell_order(
+    store, poly_oid, *, size=10.0, price=0.95, clob="tok-no", token_id=1,
+):
+    """Insert a live SELL order row (fill confirmation needs the real order
+    for per-order fill accounting)."""
+    order_id = await store.insert_order(
+        token_id=token_id, signal_id=None, platform="polymarket",
+        side="SELL", order_type="GTC", clob_token_id=clob,
+        price=price, size=size, status="live", is_dry_run=0,
+        poly_order_id=poly_oid,
+    )
+    return await store.get_order(order_id)
+
+
 # ---------------------------------------------------------------------------
 # Store helpers — exposure and order lookups
 # ---------------------------------------------------------------------------
@@ -485,8 +499,9 @@ class TestConfirmSellFill:
     async def test_matches_by_exit_order_id_and_books_profit(self, seeded_store):
         pos = await _insert_position(seeded_store)
         await seeded_store.mark_position_exiting(pos["id"], "x-1", 0.95, 2.7)
+        order = await _sell_order(seeded_store, "x-1")
 
-        await _confirm_sell_fill(seeded_store, {}, "x-1", 0.95, 10.0)
+        await _confirm_sell_fill(seeded_store, order, "x-1", 0.95, 10.0)
 
         updated = await _get_pos(seeded_store, pos["id"])
         assert updated["status"] == "exited_profit"
@@ -497,8 +512,9 @@ class TestConfirmSellFill:
     async def test_loss_fill_books_stoploss(self, seeded_store):
         pos = await _insert_position(seeded_store)
         await seeded_store.mark_position_exiting(pos["id"], "x-2", 0.30, -3.8)
+        order = await _sell_order(seeded_store, "x-2", price=0.30)
 
-        await _confirm_sell_fill(seeded_store, {}, "x-2", 0.30, 10.0)
+        await _confirm_sell_fill(seeded_store, order, "x-2", 0.30, 10.0)
 
         updated = await _get_pos(seeded_store, pos["id"])
         assert updated["status"] == "exited_stoploss"
@@ -506,35 +522,95 @@ class TestConfirmSellFill:
 
     async def test_falls_back_to_clob_token_lookup(self, seeded_store):
         pos = await _insert_position(seeded_store)  # open, no exit_order_id
+        order = await _sell_order(seeded_store, "unknown-oid", price=0.90)
 
         await _confirm_sell_fill(
-            seeded_store, {"clob_token_id": "tok-no"}, "unknown-oid", 0.90, 10.0,
+            seeded_store, order, "unknown-oid", 0.90, 10.0,
         )
 
         updated = await _get_pos(seeded_store, pos["id"])
         assert updated["status"] == "exited_profit"
 
-    async def test_partial_fill_reduces_shares_keeps_monitoring(self, seeded_store):
+    async def test_partial_fill_reduces_shares_and_banks_realized(self, seeded_store):
         # 4 of 10 shares sold: the remaining 6 MUST stay tracked (closing
-        # the row would leave them with no stop-loss or settlement).
+        # the row would leave them with no stop-loss or settlement), and
+        # the realized chunk MUST be banked, not just logged.
         pos = await _insert_position(seeded_store)
         await seeded_store.mark_position_exiting(pos["id"], "x-3", 0.95, 2.7)
+        order = await _sell_order(seeded_store, "x-3")
 
         await _confirm_sell_fill(
-            seeded_store, {"size": 10.0}, "x-3", 0.95, 4.0, cumulative=True,
+            seeded_store, order, "x-3", 0.95, 4.0, cumulative=True,
         )
 
         updated = await _get_pos(seeded_store, pos["id"])
         assert updated["status"] == "exiting"  # still awaiting the rest
         assert updated["shares"] == pytest.approx(6.0)
         assert updated["entry_price"] == pytest.approx(0.68)
+        assert updated["realized_pnl"] == pytest.approx((0.95 - 0.68) * 4.0)
+
+    async def test_partial_then_final_fill_books_total_pnl(self, seeded_store):
+        # Final pnl must include the partial tranche, not just the last one.
+        pos = await _insert_position(seeded_store)
+        await seeded_store.mark_position_exiting(pos["id"], "x-6", 0.95, 2.7)
+        order = await _sell_order(seeded_store, "x-6")
+
+        await _confirm_sell_fill(
+            seeded_store, order, "x-6", 0.95, 4.0, cumulative=True,
+        )
+        await _confirm_sell_fill(
+            seeded_store, order, "x-6", 0.95, 10.0, cumulative=True,
+        )
+
+        updated = await _get_pos(seeded_store, pos["id"])
+        assert updated["status"] == "exited_profit"
+        assert updated["pnl"] == pytest.approx((0.95 - 0.68) * 10.0)
+
+    async def test_duplicate_delivery_is_noop(self, seeded_store):
+        # The user WS re-emits the same trade on MATCHED → MINED → CONFIRMED,
+        # and the REST fill tracker re-confirms WS-applied fills. A repeated
+        # report must not double-shrink the position or double-book PnL.
+        pos = await _insert_position(seeded_store)
+        await seeded_store.mark_position_exiting(pos["id"], "x-7", 0.95, 2.7)
+        order = await _sell_order(seeded_store, "x-7")
+
+        await _confirm_sell_fill(
+            seeded_store, order, "x-7", 0.95, 4.0, cumulative=True,
+        )
+        # Same cumulative total delivered again (e.g. WS then REST)
+        await _confirm_sell_fill(
+            seeded_store, order, "x-7", 0.95, 4.0, cumulative=True,
+        )
+
+        updated = await _get_pos(seeded_store, pos["id"])
+        assert updated["status"] == "exiting"
+        assert updated["shares"] == pytest.approx(6.0)
+        assert updated["realized_pnl"] == pytest.approx((0.95 - 0.68) * 4.0)
+
+    async def test_incremental_deliveries_accumulate(self, seeded_store):
+        # Trade events are incremental: 4 then 6 shares = full exit.
+        pos = await _insert_position(seeded_store)
+        await seeded_store.mark_position_exiting(pos["id"], "x-8", 0.95, 2.7)
+        order = await _sell_order(seeded_store, "x-8")
+
+        await _confirm_sell_fill(
+            seeded_store, order, "x-8", 0.95, 4.0, cumulative=False,
+        )
+        await _confirm_sell_fill(
+            seeded_store, order, "x-8", 0.95, 6.0, cumulative=False,
+        )
+
+        updated = await _get_pos(seeded_store, pos["id"])
+        assert updated["status"] == "exited_profit"
+        assert updated["pnl"] == pytest.approx((0.95 - 0.68) * 10.0)
 
     async def test_full_cumulative_fill_books_exit(self, seeded_store):
         pos = await _insert_position(seeded_store)
         await seeded_store.mark_position_exiting(pos["id"], "x-5", 0.95, 2.7)
+        order = await _sell_order(seeded_store, "x-5")
 
         await _confirm_sell_fill(
-            seeded_store, {"size": 10.0}, "x-5", 0.95, 10.0, cumulative=True,
+            seeded_store, order, "x-5", 0.95, 10.0, cumulative=True,
         )
 
         updated = await _get_pos(seeded_store, pos["id"])
@@ -547,8 +623,9 @@ class TestConfirmSellFill:
         await seeded_store.update_position_exit(
             pos["id"], 0.95, 2.7, "exited_profit", "x-4",
         )
+        order = await _sell_order(seeded_store, "x-4")
 
-        await _confirm_sell_fill(seeded_store, {}, "x-4", 0.10, 10.0)
+        await _confirm_sell_fill(seeded_store, order, "x-4", 0.10, 10.0)
 
         updated = await _get_pos(seeded_store, pos["id"])
         assert updated["exit_price"] == pytest.approx(0.95)  # unchanged
@@ -982,12 +1059,14 @@ class TestSettlePositionOnEndedMarket:
         updated = await _get_pos(seeded_store, pos["id"])
         assert updated["status"] == "unsettled"
 
-    async def test_moneyline_draw_grades_no_as_win(self, seeded_store):
+    async def test_tied_basketball_final_is_never_graded(self, seeded_store):
+        # Basketball games cannot end tied: a tied OT state means the feed
+        # missed the deciding scoring. The position must NOT be graded
+        # against it (it waits, then flags unsettled after the grace).
         pos = await _insert_position(
             seeded_store, token_id=2, clob="tok-ml-no", side="NO", entry=0.40,
         )
         await seeded_store.update_market_status(1, "ended")
-        # OT state, clock stopped, old → trusted final; drawn score
         await seeded_store.insert_game_state(
             market_id=1, **_final_state_fields(
                 110, 110, period="OT", game_clock_minutes=53,
@@ -1000,9 +1079,9 @@ class TestSettlePositionOnEndedMarket:
             pos, token, market, seeded_store,
         )
 
-        assert settled is True
+        assert settled is True  # handled this cycle (waiting on reconciliation)
         updated = await _get_pos(seeded_store, pos["id"])
-        assert updated["status"] == "exited_profit"
+        assert updated["status"] == "open"  # NOT graded against the tied state
 
     async def test_unknown_market_type_flags_unsettled(self, seeded_store):
         await seeded_store.db.execute(

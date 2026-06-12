@@ -15,6 +15,8 @@ from arb.order_manager import OrderManager, build_clob_client
 from arb.pipeline import (
     PRICE_QUEUE_MAX,
     SIGNAL_QUEUE_MAX,
+    _background_tasks,
+    db_maintenance,
     fill_tracker,
     kambi_poller,
     order_consumer,
@@ -59,6 +61,17 @@ async def main() -> None:
     # Initialize persistence
     store = StateStore(config.db_path)
     await store.initialize()
+
+    # A prior paper-test session leaves 'dry_run' order-id sentinels on
+    # positions; in a live session they would suppress real take-profit
+    # placement forever.
+    if not config.dry_run:
+        cleared = await store.clear_dry_run_sentinels()
+        if cleared:
+            logger.warning(
+                "Cleared dry-run order sentinels on %d position(s) from a "
+                "prior paper session", cleared,
+            )
 
     # Build components
     registry = TeamRegistry.from_file()
@@ -169,6 +182,10 @@ async def main() -> None:
                 pricing_analysis(store),
                 name="pricing_analysis",
             ),
+            asyncio.create_task(
+                db_maintenance(store, retention_days=config.retention_days),
+                name="db_maintenance",
+            ),
         ]
 
         # Market WebSocket for real-time price cache (public, no auth needed)
@@ -195,13 +212,18 @@ async def main() -> None:
 
         try:
             await asyncio.gather(*tasks)
-        except KeyboardInterrupt:
-            logger.info("Shutdown requested — cancelling tasks...")
         finally:
+            logger.info("Shutting down — cancelling tasks...")
             for t in tasks:
                 t.cancel()
+            # Fire-and-forget book captures aren't in `tasks` — cancel them
+            # too, or an in-flight capture hits a closed store at shutdown.
+            for t in list(_background_tasks):
+                t.cancel()
             # Wait for all tasks to finish cancellation
-            await asyncio.gather(*tasks, return_exceptions=True)
+            await asyncio.gather(
+                *tasks, *list(_background_tasks), return_exceptions=True,
+            )
             await poly_client.close()
             await store.close()
             logger.info("Shutdown complete")

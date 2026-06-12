@@ -53,6 +53,14 @@ KAMBI_PERIOD_MAP = {
     "HALF_TIME": "HT",
     "1st half": "1",
     "2nd half": "2",
+    # kambi_client normalizes periods BEFORE football.py sees them — game
+    # states arrive stored as "H1"/"H2", and EXTRA_TIME arrives as "OT1"
+    # (the shared basketball mapping). Without these keys, is_second_half
+    # and is_stoppage_time never match a stored football state.
+    "H1": "1",
+    "H2": "2",
+    "OT1": "ET",
+    "OT2": "ET",
 }
 
 # Common totals lines for football
@@ -305,7 +313,9 @@ class GoalSpikeExitEngine:
                     is_actionable=1,
                     details_json=json.dumps(over_signal.details),
                     variant="goal_spike_exit_over",
-                    outcome="pending",
+                    # Exit triggers are not predictions — nothing grades
+                    # them, so 'pending' would leak forever.
+                    outcome="n/a",
                 )
 
                 logger.warning(
@@ -367,7 +377,7 @@ class GoalSpikeExitEngine:
                     is_actionable=1,
                     details_json=json.dumps(under_signal.details),
                     variant="goal_spike_exit_under",
-                    outcome="pending",
+                    outcome="n/a",
                 )
 
                 logger.warning(

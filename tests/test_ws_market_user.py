@@ -199,6 +199,7 @@ class TestUpdateOrderFromFill:
             token_id=1, signal_id=None, platform="polymarket", side="BUY",
             order_type="GTC", clob_token_id="tok-no", price=0.60, size=10.0,
             status="live", is_dry_run=0, poly_order_id="ord-1",
+            size_matched=5.0,  # the 5 held shares were a recorded fill
         )
         pos_id = await store.insert_position(
             order_id=order_id, token_id=1, clob_token_id="tok-no", side="NO",
@@ -212,7 +213,27 @@ class TestUpdateOrderFromFill:
         assert pos["shares"] == pytest.approx(10.0)
         assert pos["entry_price"] == pytest.approx(0.65)
         order = await store.get_order(order_id)
-        assert order["status"] == "matched"
+        assert order["status"] == "matched"  # now fully filled (10/10)
+
+    async def test_buy_partial_fill_keeps_order_live(self, store, ws_client):
+        # A partial must NOT mark the order 'matched' — that removes it from
+        # fill_tracker's live scan, so a WS drop before the remaining
+        # increments would lose those fills forever.
+        order_id = await store.insert_order(
+            token_id=1, signal_id=None, platform="polymarket", side="BUY",
+            order_type="GTC", clob_token_id="tok-no", price=0.60, size=10.0,
+            status="live", is_dry_run=0, poly_order_id="ord-p1",
+        )
+        await store.insert_position(
+            order_id=order_id, token_id=1, clob_token_id="tok-no", side="NO",
+            entry_price=0.60, shares=0.0, is_dry_run=0,
+        )
+
+        await ws_client._update_order_from_fill("ord-p1", 0.60, 4.0, "tr-p1")
+
+        order = await store.get_order(order_id)
+        assert order["status"] == "live"
+        assert order["size_matched"] == pytest.approx(4.0)
 
     async def test_buy_fill_capped_at_order_size(self, store, ws_client):
         order_id = await store.insert_order(

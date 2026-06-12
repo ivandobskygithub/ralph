@@ -177,7 +177,8 @@ class SignalEngine:
             details={"arb_profit": arb_profit} if arb_profit is not None else {},
         )
 
-        # Persist to DB
+        # Persist to DB. Divergence/arb diagnostics are never graded by
+        # reconciliation — outcome 'n/a' keeps them out of the pending set.
         await self.store.insert_signal(
             token_id=token_id,
             signal_type=signal.signal_type,
@@ -188,6 +189,7 @@ class SignalEngine:
             edge_pct=signal.edge_pct,
             is_actionable=1 if signal.is_actionable else 0,
             details_json=json.dumps(signal.details) if signal.details else None,
+            outcome="n/a",
         )
 
         return signal
@@ -251,6 +253,7 @@ class SignalEngine:
                     edge_pct=0.0,
                     is_actionable=0,
                     details_json=json.dumps(signal.details),
+                    outcome="n/a",
                 )
 
                 signals.append(signal)

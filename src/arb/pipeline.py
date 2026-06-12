@@ -212,6 +212,8 @@ async def kambi_poller(
                 # Get all tokens for this market
                 tokens = await store.get_tokens_for_market(market_id)
 
+                snapshot_rows: list[dict] = []
+                now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
                 for offer in bet_offers:
                     if offer.get("suspended"):
                         continue
@@ -224,16 +226,15 @@ async def kambi_poller(
 
                         # Try to match this outcome to a token
                         for token in tokens:
-                            if _kambi_outcome_matches_token(offer, outcome, token):
-                                now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-                                await store.insert_price_snapshot(
-                                    token_id=token["id"],
-                                    source="kambi",
-                                    implied_probability=implied_prob,
-                                    mid_price=implied_prob,
-                                    raw_odds=str(odds_decimal),
-                                    captured_at=now_str,
-                                )
+                            if _kambi_outcome_matches_token(offer, outcome, token, market):
+                                snapshot_rows.append({
+                                    "token_id": token["id"],
+                                    "source": "kambi",
+                                    "implied_probability": implied_prob,
+                                    "mid_price": implied_prob,
+                                    "raw_odds": str(odds_decimal),
+                                    "captured_at": now_str,
+                                })
 
                                 price_update = PriceUpdate(
                                     token_id=token["id"],
@@ -249,6 +250,11 @@ async def kambi_poller(
                                         "price_queue full — dropping Kambi update for token %d",
                                         token["id"],
                                     )
+
+                # One commit per event, not per outcome — flushed BEFORE the
+                # game-state insert and signal engines below, which read
+                # these prices back via get_latest_price.
+                await store.insert_price_snapshots(snapshot_rows)
 
                 # Insert game state if live data is available
                 live_data = parsed.get("live_data")
@@ -501,14 +507,25 @@ async def kambi_poller(
                                 token = await store.get_token(sig.token_id)
                                 if token:
                                     ml_leading = sig.details.get("leading_team")
-                                    yes_canonical = sig.details.get("outcome_yes_canonical")
+                                    # Token row is ground truth; signal
+                                    # details may predate YES resolution.
+                                    yes_canonical = (
+                                        token.get("outcome_yes_canonical")
+                                        or sig.details.get("outcome_yes_canonical")
+                                    )
                                     # Resolve leading canonical team
                                     ml_home = (market or {}).get("home_team_canonical")
                                     ml_away = (market or {}).get("away_team_canonical")
                                     leading_canonical = (
                                         ml_home if ml_leading == "home" else ml_away
                                     )
-                                    if yes_canonical and leading_canonical == yes_canonical:
+                                    if not yes_canonical:
+                                        # YES side unresolved — capturing the
+                                        # NO book by default records the
+                                        # WRONG side's liquidity for fill
+                                        # calibration. Skip instead.
+                                        clob_tid = None
+                                    elif leading_canonical == yes_canonical:
                                         clob_tid = token.get("clob_token_id_yes")
                                     else:
                                         clob_tid = token.get("clob_token_id_no")
@@ -687,7 +704,12 @@ async def polymarket_discovery_poller(
                     )
                     football_all_results.extend(results)
                 except Exception:
-                    logger.debug("Discovery: %s fetch failed, skipping", league_name)
+                    # WARNING, not debug: a league silently vanishing from
+                    # discovery for weeks is otherwise invisible.
+                    logger.warning(
+                        "Discovery: %s fetch/match failed, skipping this cycle",
+                        league_name, exc_info=True,
+                    )
 
             await asyncio.sleep(0.5)
             kambi_nba = await kambi_client.get_nba_events()
@@ -712,12 +734,25 @@ async def polymarket_discovery_poller(
             kambi_ncaab_parsed = [parse_kambi_event(e) for e in kambi_ncaab]
             kambi_nhl_parsed = [parse_kambi_event(e) for e in kambi_nhl]
 
-            # Match core sports
-            nba_results = await matcher.match_and_persist(poly_nba_parsed, kambi_nba_parsed, "nba")
-            ncaab_results = await matcher.match_and_persist(
+            # Match core sports — one league's bad event (missing
+            # start_time, malformed market) must not abort the others.
+            async def _safe_match(poly_parsed, kambi_parsed, league_name):
+                try:
+                    return await matcher.match_and_persist(
+                        poly_parsed, kambi_parsed, league_name,
+                    )
+                except Exception:
+                    logger.warning(
+                        "Discovery: matching failed for %s this cycle",
+                        league_name, exc_info=True,
+                    )
+                    return []
+
+            nba_results = await _safe_match(poly_nba_parsed, kambi_nba_parsed, "nba")
+            ncaab_results = await _safe_match(
                 poly_ncaab_parsed, kambi_ncaab_parsed, "ncaab"
             )
-            nhl_results = await matcher.match_and_persist(
+            nhl_results = await _safe_match(
                 poly_nhl_parsed, kambi_nhl_parsed, "nhl"
             )
 
@@ -992,6 +1027,10 @@ async def order_consumer(
                 variant_is_live = False
             if variant_is_live and sig_t.startswith("fb_") and not config.football_live:
                 variant_is_live = False
+            if variant_is_live and sig_t.startswith(
+                ("trend_", "clinch_", "moneyline_", "score_condition")
+            ) and not config.basketball_live:
+                variant_is_live = False
 
             order_size = variant_size if variant_size > 0 else 5.0  # default $5 per order
             mode_label = "LIVE" if variant_is_live else "DRY-RUN"
@@ -1138,10 +1177,10 @@ async def order_consumer(
 
             if variant_is_live:
                 exposure = await store.get_daily_exposure()
-                if exposure >= config.max_daily_exposure_usd:
+                if exposure + order_size > config.max_daily_exposure_usd:
                     logger.warning(
-                        "RISK: daily exposure $%.2f >= limit $%.2f, downgrading to dry-run",
-                        exposure, config.max_daily_exposure_usd,
+                        "RISK: daily exposure $%.2f + $%.2f > limit $%.2f, downgrading to dry-run",
+                        exposure, order_size, config.max_daily_exposure_usd,
                     )
                     variant_is_live = False
                     mode_label = "DRY-RUN (risk cap)"
@@ -1252,22 +1291,36 @@ async def order_consumer(
                 # Floor the price cap to the cent tick grid
                 price_cap = int((p_lb - config.taker_margin) * 100) / 100.0
 
-                stake = 0.0
                 if config.bankroll_usd > 0:
                     stake = kelly_stake(
                         config.bankroll_usd, p_lb, price_cap,
                         multiplier=config.kelly_multiplier,
                         max_stake_usd=config.max_order_size_usd,
                     )
-                if stake <= 0:
-                    stake = order_size  # no Kelly config — flat per-variant size
+                    if stake <= 0:
+                        # Kelly says no edge at this cap (or stake below the
+                        # $1 floor) — that means "bet nothing", not "bet the
+                        # flat size". Record the signal dry-run for data.
+                        logger.info(
+                            "Kelly: zero stake for %s (p_lb=%.3f cap=$%.2f) "
+                            "— not trading live",
+                            signal.signal_type, p_lb, price_cap,
+                        )
+                        variant_is_live = False
+                        mode_label = "DRY-RUN (kelly zero)"
+                else:
+                    stake = order_size  # Kelly disabled — flat per-variant size
 
-                # Never exceed the remaining per-game headroom (reuse the
-                # exposure fetched by the per-game cap gate above — no order
-                # was inserted in between)
+                # Never exceed the remaining per-game OR per-day headroom
+                # (reuse the exposures fetched by the cap gates above — no
+                # order was inserted in between). The daily gate checked the
+                # flat variant size; the Kelly stake can be larger.
                 stake = min(stake, max(0.0, config.max_game_exposure_usd - game_exposure))
+                stake = min(stake, max(0.0, config.max_daily_exposure_usd - exposure))
 
-                if config.taker_entries and poly_client is not None:
+                if not variant_is_live:
+                    pass  # kelly zero — fall through to the dry-run record
+                elif config.taker_entries and poly_client is not None:
                     asks = await fetch_asks(poly_client, clob_token_id)
                     plan = (
                         plan_taker_buy(asks, price_cap, stake)
@@ -1568,7 +1621,9 @@ async def _settle_position_on_ended_market(
         final_total = (final.get("home_score") or 0) + (final.get("away_score") or 0)
         outcome = grade_totals(side, final_total, line)
     elif mtype == "total_h1" and line:
-        h1 = await get_first_half_final_score(store, market["id"])
+        h1 = await get_first_half_final_score(
+            store, market["id"], market.get("league") or "nba",
+        )
         if h1 is None:
             logger.warning(
                 "Position %d UNSETTLED: total_h1 but no first-half state",
@@ -1582,6 +1637,16 @@ async def _settle_position_on_ended_market(
         final_home = final.get("home_score") or 0
         final_away = final.get("away_score") or 0
         yes_canonical = token.get("outcome_yes_canonical")
+        if not yes_canonical:
+            # YES side never resolved — grading would treat YES as "not the
+            # winner" and book a loss that may actually be a win. Flag for
+            # manual review instead.
+            logger.warning(
+                "Position %d UNSETTLED: moneyline YES team unresolved",
+                pos["id"],
+            )
+            await store.set_position_fields(pos["id"], status="unsettled")
+            return True
         if final_home > final_away:
             winner = market.get("home_team_canonical")
         elif final_away > final_home:
@@ -1709,10 +1774,14 @@ async def _expire_stale_exits(store: StateStore, manager: OrderManager) -> None:
                 continue
         if oid is None:
             # Nothing to confirm and the shares are gone (exit was marked
-            # after a zero-balance sell attempt). Book the recorded estimate
-            # rather than churning open->exiting forever.
+            # after a zero-balance sell attempt). Book an estimate rather
+            # than churning open->exiting forever. Recompute from CURRENT
+            # shares — the stored pnl estimate predates any partial fills
+            # banked since marking (their PnL is in realized_pnl, which
+            # update_position_exit adds; trusting the stale estimate would
+            # count those shares twice).
             est_price = pos.get("exit_price") or 0.0
-            est_pnl = pos.get("pnl") or 0.0
+            est_pnl = (est_price - pos["entry_price"]) * pos["shares"]
             status = "exited_profit" if est_pnl >= 0 else "exited_stoploss"
             logger.warning(
                 "Pos %d exiting with no confirmable sell for %.0fs — booking "
@@ -1809,7 +1878,11 @@ async def position_manager(
             for pos in positions:
                 # Auto-close positions on ended markets — grade against a
                 # validated final score (never a mid-game snapshot).
+                # token/market fetched once here and passed down — the
+                # check helpers used to refetch them several times per
+                # position per cycle.
                 token = await store.get_token(pos["token_id"])
+                market = None
                 if token:
                     market = await store.get_market(token["market_id"])
                     if market and market.get("status") == "ended":
@@ -1853,9 +1926,14 @@ async def position_manager(
                         continue
 
                 if pos["is_dry_run"]:
-                    await _dry_run_position_check(pos, store, poly_client, config, mid)
+                    await _dry_run_position_check(
+                        pos, store, poly_client, config, mid, token, market,
+                    )
                 else:
-                    await _live_position_check(pos, store, manager, poly_client, config, mid)
+                    await _live_position_check(
+                        pos, store, manager, poly_client, config, mid,
+                        token, market, price_cache,
+                    )
         except Exception:
             logger.exception("Position manager error")
 
@@ -1869,6 +1947,8 @@ async def _check_hockey_ml_time_exit(
     store: StateStore,
     mid: float,
     manager: OrderManager | None = None,
+    token: dict | None = None,
+    market: dict | None = None,
 ) -> bool:
     """Check if a hockey moneyline position should exit due to time/OT.
 
@@ -1879,11 +1959,13 @@ async def _check_hockey_ml_time_exit(
     Returns True if an exit was initiated, False otherwise.
     """
     # Only applies to hockey moneyline positions
-    token = await store.get_token(pos["token_id"])
+    if token is None:
+        token = await store.get_token(pos["token_id"])
     if token is None:
         return False
 
-    market = await store.get_market(token["market_id"])
+    if market is None:
+        market = await store.get_market(token["market_id"])
     if market is None or market.get("league") != "nhl":
         return False
 
@@ -1950,6 +2032,8 @@ async def _check_football_spike_exit(
     pos: dict,
     store: StateStore,
     mid: float,
+    token: dict | None = None,
+    market: dict | None = None,
 ) -> bool:
     """Check if a football totals position should exit on a goal-scored spike.
 
@@ -1959,11 +2043,13 @@ async def _check_football_spike_exit(
 
     Returns True if the position was exited, False otherwise.
     """
-    token = await store.get_token(pos["token_id"])
+    if token is None:
+        token = await store.get_token(pos["token_id"])
     if token is None:
         return False
 
-    market = await store.get_market(token["market_id"])
+    if market is None:
+        market = await store.get_market(token["market_id"])
     if market is None or market.get("league") not in _FOOTBALL_LEAGUES:
         return False
 
@@ -2039,16 +2125,20 @@ async def _live_football_spike_exit(
     store: StateStore,
     manager: OrderManager,
     mid: float,
+    token: dict | None = None,
+    market: dict | None = None,
 ) -> bool:
     """Live version of football spike exit — places real sell orders.
 
     Returns True if the position was exited, False otherwise.
     """
-    token = await store.get_token(pos["token_id"])
+    if token is None:
+        token = await store.get_token(pos["token_id"])
     if token is None:
         return False
 
-    market = await store.get_market(token["market_id"])
+    if market is None:
+        market = await store.get_market(token["market_id"])
     if market is None or market.get("league") not in _FOOTBALL_LEAGUES:
         return False
 
@@ -2188,7 +2278,10 @@ async def _ensure_take_profit_sell(
             price=target,
             size=pos["shares"],
         )
-        oid = result.get("poly_order_id")
+        # Dry-run-downgraded sells return no poly id — store a sentinel so
+        # the "already parked" guard still trips (a None would re-place a
+        # fresh dry-run sell every cycle, growing the orders table forever).
+        oid = result.get("poly_order_id") or "dry_run"
         await store.set_position_fields(pos["id"], resting_sell_order_id=oid)
         logger.info(
             "TAKE-PROFIT SELL | pos %d | %s | entry $%.3f -> resting sell $%.2f",
@@ -2212,6 +2305,7 @@ async def _try_complete_box(
     poly_client: PolymarketClient,
     config: SystemConfig,
     mid: float | None,
+    price_cache: object | None = None,
 ) -> bool:
     """Lock profit by buying the OPPOSITE token cheap (complete the box).
 
@@ -2247,13 +2341,38 @@ async def _try_complete_box(
     if not opp_id:
         return False
 
-    asks = await fetch_asks(poly_client, opp_id)
+    # Prefer the WS-streamed book for the opposite token (zero API calls);
+    # fall back to REST when the cache entry is missing or stale.
+    asks = None
+    if price_cache is not None:
+        try:
+            if price_cache.get_mid_if_fresh(opp_id, max_age_seconds=10.0) is not None:
+                cached_book = price_cache.get_book(opp_id)
+                if cached_book:
+                    asks = cached_book.get("asks") or None
+        except AttributeError:
+            pass
+    if asks is None:
+        asks = await fetch_asks(poly_client, opp_id)
     if not asks:
         return False
     needed = pos["shares"]
     plan = plan_taker_buy(asks, max_opp_price, max_usd=needed * max_opp_price)
     if plan is None or plan.shares < needed * 0.95:
         return False  # not enough cheap opposite-side liquidity to lock
+
+    # Box hedges are risk-reducing but still commit capital — respect the
+    # daily cap so a burst of locks can't silently blow the exposure budget.
+    if not pos.get("is_dry_run"):
+        exposure = await store.get_daily_exposure()
+        hedge_cost = min(plan.shares, needed) * plan.price
+        if exposure + hedge_cost > config.max_daily_exposure_usd:
+            logger.warning(
+                "BOX: daily exposure $%.2f + hedge $%.2f > cap $%.2f — "
+                "not locking pos %d",
+                exposure, hedge_cost, config.max_daily_exposure_usd, pos["id"],
+            )
+            return False
 
     locked = (1.0 - entry - plan.avg_price) * min(plan.shares, needed)
     try:
@@ -2286,6 +2405,8 @@ async def _check_totals_score_stoploss(
     pos: dict,
     store: StateStore,
     mid: float,
+    token: dict | None = None,
+    market: dict | None = None,
 ) -> bool:
     """Score-based stop-loss for totals under positions.
 
@@ -2296,7 +2417,8 @@ async def _check_totals_score_stoploss(
     Also triggers when score is within 90% of line with <15% game remaining
     (pace indicates the over will likely hit).
     """
-    token = await store.get_token(pos["token_id"])
+    if token is None:
+        token = await store.get_token(pos["token_id"])
     if token is None:
         return False
 
@@ -2341,7 +2463,8 @@ async def _check_totals_score_stoploss(
 
     # Soft stop: score approaching line with little game remaining
     # Use score_pct > 0.95 and game_remaining < 0.10 as threshold
-    market = await store.get_market(token["market_id"])
+    if market is None:
+        market = await store.get_market(token["market_id"])
     league = (market or {}).get("league", "")
 
     # Determine regulation minutes by sport
@@ -2383,6 +2506,8 @@ async def _dry_run_position_check(
     poly_client: PolymarketClient,
     config: SystemConfig,
     mid: float | None = None,
+    token: dict | None = None,
+    market: dict | None = None,
 ) -> None:
     """Simulate position monitoring for dry-run orders."""
     if mid is None:
@@ -2395,20 +2520,21 @@ async def _dry_run_position_check(
         return
 
     # Football goal-spike exit (must check first — time-sensitive)
-    if await _check_football_spike_exit(pos, store, mid):
+    if await _check_football_spike_exit(pos, store, mid, token, market):
         return
 
     # Hockey moneyline time-based exit (must check before profit/stop)
-    if await _check_hockey_ml_time_exit(pos, store, mid):
+    if await _check_hockey_ml_time_exit(pos, store, mid, token=token, market=market):
         return
 
     # Score-based stop-loss for totals under positions
-    if await _check_totals_score_stoploss(pos, store, mid):
+    if await _check_totals_score_stoploss(pos, store, mid, token, market):
         return
 
     # Price-based stop-loss for moneylines (dry-run parity with live)
-    token_dr = await store.get_token(pos["token_id"])
-    if await _check_price_stoploss(pos, token_dr, store, None, mid):
+    if token is None:
+        token = await store.get_token(pos["token_id"])
+    if await _check_price_stoploss(pos, token, store, None, mid):
         return
 
     # No other price-based stop-loss — hold to resolution.
@@ -2422,6 +2548,9 @@ async def _live_position_check(
     poly_client: PolymarketClient,
     config: SystemConfig,
     mid: float | None = None,
+    token: dict | None = None,
+    market: dict | None = None,
+    price_cache: object | None = None,
 ) -> None:
     """Check live position for exit conditions and place sell orders."""
     if mid is None:
@@ -2433,11 +2562,11 @@ async def _live_position_check(
         return
 
     # Football goal-spike exit (must check first — time-sensitive)
-    if await _live_football_spike_exit(pos, store, manager, mid):
+    if await _live_football_spike_exit(pos, store, manager, mid, token, market):
         return
 
     # Hockey moneyline time-based exit (must check before profit/stop)
-    if await _check_hockey_ml_time_exit(pos, store, mid, manager):
+    if await _check_hockey_ml_time_exit(pos, store, mid, manager, token, market):
         return
 
     # Score-based stop-loss with price ladder: when score busts through
@@ -2448,7 +2577,7 @@ async def _live_position_check(
     # Step 4 (180-240s): entry × 60%
     # Step 5 (240s+): market dump at mid × 95%
     # Each cycle cancels the previous and places at the new level.
-    token_check = await store.get_token(pos["token_id"])
+    token_check = token if token is not None else await store.get_token(pos["token_id"])
     if token_check and pos.get("side") == "NO":
         mtype = token_check.get("sports_market_type", "")
         line = token_check.get("line")
@@ -2500,13 +2629,30 @@ async def _live_position_check(
 
                     try:
                         # Cancel the previous rung's sell before placing anew,
-                        # plus any resting take-profit sell for the same shares
+                        # plus any resting take-profit sell for the same
+                        # shares. A FAILED cancel usually means that sell just
+                        # FILLED — placing another rung would book the exit at
+                        # this rung's (lower) price and discard the real fill.
+                        # Leave the order id pinned on the position and let
+                        # the fill tracker confirm the actual price.
                         prev_oid = pos.get("ladder_order_id")
-                        if prev_oid:
-                            await manager.cancel_order(prev_oid)
+                        if prev_oid and not await manager.cancel_order(prev_oid):
+                            logger.warning(
+                                "Ladder sell %s for pos %d could not be "
+                                "cancelled (may have filled) — awaiting fill "
+                                "confirmation", prev_oid[:20], pos["id"],
+                            )
+                            return
                         resting_oid = pos.get("resting_sell_order_id")
                         if resting_oid:
-                            await manager.cancel_order(resting_oid)
+                            if not await manager.cancel_order(resting_oid):
+                                logger.warning(
+                                    "Resting sell %s for pos %d could not be "
+                                    "cancelled (may have filled) — awaiting "
+                                    "fill confirmation",
+                                    resting_oid[:20], pos["id"],
+                                )
+                                return
                             await store.set_position_fields(
                                 pos["id"], resting_sell_order_id=None,
                             )
@@ -2517,7 +2663,10 @@ async def _live_position_check(
                             price=sell_price,
                             size=pos["shares"],
                         )
-                        exit_oid = result.get("poly_order_id")
+                        # Sentinel for dry-run-downgraded sells (see
+                        # _ensure_take_profit_sell): a None id would place a
+                        # fresh order every cycle while busted.
+                        exit_oid = result.get("poly_order_id") or "dry_run"
                         await store.set_position_fields(
                             pos["id"], ladder_order_id=exit_oid,
                         )
@@ -2554,6 +2703,7 @@ async def _live_position_check(
     # otherwise make sure a resting take-profit sell is parked.
     if poly_client is not None and await _try_complete_box(
         pos, token_check, store, manager, poly_client, config, mid,
+        price_cache,
     ):
         return
     await _ensure_take_profit_sell(pos, token_check, store, manager)
@@ -2564,6 +2714,38 @@ async def _live_position_check(
 # ---------------------------------------------------------------------------
 
 
+async def _register_fill(
+    store: StateStore, order: dict, size_value: float, cumulative: bool,
+) -> float:
+    """Convert a fill report into the NEWLY-filled share delta.
+
+    Tracks cumulative matched size on the order row so that duplicate
+    deliveries — the user WS re-emitting a trade per status transition,
+    an order-status event for a fill the trade event already reported, or
+    the REST fill tracker confirming what the WS already recorded — apply
+    exactly once. Returns 0.0 for a duplicate.
+    """
+    already = float(order.get("size_matched") or 0.0)
+    if cumulative:
+        new_total = max(already, size_value)
+    else:
+        new_total = already + size_value
+    order_size = float(order.get("size") or 0.0)
+    if order_size > 0:
+        new_total = min(new_total, order_size)
+    delta = max(0.0, round(new_total - already, 6))
+    if delta > 0:
+        await store.set_order_size_matched(order["id"], new_total)
+        order["size_matched"] = new_total  # keep the caller's dict in sync
+    return delta
+
+
+def _order_fully_matched(order: dict) -> bool:
+    order_size = float(order.get("size") or 0.0)
+    matched = float(order.get("size_matched") or 0.0)
+    return order_size > 0 and matched >= order_size - 0.01
+
+
 async def _confirm_sell_fill(
     store: StateStore,
     order: dict,
@@ -2572,12 +2754,20 @@ async def _confirm_sell_fill(
     size_matched: float,
     cumulative: bool = True,
 ) -> None:
-    """A SELL order filled — finalize the exit on its position.
+    """A SELL order filled — finalize or shrink the exit on its position.
 
     ``cumulative=True`` means size_matched is the order's TOTAL matched so
     far (fill_tracker / order-update events); False means it's a single
-    incremental trade (user-WS trade events).
+    incremental trade (user-WS trade events). Either way the per-order
+    accounting in _register_fill reduces it to a sold-shares delta, so
+    duplicate deliveries are no-ops.
     """
+    async with _fill_lock(order["id"]):
+        fresh = await store.get_order(order["id"]) or order
+        sold_delta = await _register_fill(store, fresh, size_matched, cumulative)
+    if sold_delta <= 0:
+        return
+
     pos = await store.get_position_by_sell_order(poly_oid)
     if pos is None:
         pos = await store.get_live_position_by_clob_token(
@@ -2586,37 +2776,40 @@ async def _confirm_sell_fill(
     if pos is None or pos["status"] not in ("open", "exiting"):
         return
 
-    if cumulative:
-        order_size = order.get("size") or pos["shares"]
-        remaining = max(0.0, round(order_size - size_matched, 4))
-    else:
-        remaining = max(0.0, round(pos["shares"] - size_matched, 4))
-
-    if remaining > pos["shares"] * 0.01 and remaining >= 0.01:
-        # PARTIAL fill: reduce the position and keep monitoring the
-        # remainder. Closing the whole row here would leave the unfilled
-        # shares untracked — no stop-loss, no settlement, no PnL.
-        sold = round(pos["shares"] - remaining, 4)
-        if sold <= 0:
+    # Serialize the shrink per POSITION: two sells on one position (exit
+    # sell + an uncancellable ladder/resting sell) carry different order
+    # locks, and the concurrent fill tracker makes a lost-update race on
+    # `shares` real. Re-read the row under the lock.
+    async with _fill_lock(f"pos:{pos['id']}"):
+        pos = await store.get_position(pos["id"]) or pos
+        if pos["status"] not in ("open", "exiting"):
             return
-        realized = (price - pos["entry_price"]) * sold
-        await store.update_position_fill(
-            pos["id"], entry_price=pos["entry_price"], shares=remaining,
-        )
-        logger.warning(
-            "PARTIAL EXIT | pos %d | sold %.1f of %.1f sh @ $%.3f "
-            "(realized $%.2f) | %.1f sh still held and monitored",
-            pos["id"], sold, pos["shares"], price, realized, remaining,
-        )
-        return
 
-    booked = min(size_matched, pos["shares"])
-    pnl = (price - pos["entry_price"]) * booked
-    status = "exited_profit" if pnl >= 0 else "exited_stoploss"
-    await store.update_position_exit(pos["id"], price, pnl, status, poly_oid)
+        sold = min(sold_delta, pos["shares"])
+        remaining = max(0.0, round(pos["shares"] - sold, 4))
+
+        if remaining > pos["shares"] * 0.01 and remaining >= 0.01:
+            # PARTIAL fill: shrink the position, BANK the realized PnL, and
+            # keep monitoring the remainder. Closing the whole row here
+            # would leave the unfilled shares untracked — no stop-loss, no
+            # settlement, no PnL.
+            realized = (price - pos["entry_price"]) * sold
+            await store.record_partial_exit(pos["id"], remaining, realized)
+            logger.warning(
+                "PARTIAL EXIT | pos %d | sold %.1f of %.1f sh @ $%.3f "
+                "(realized $%.2f banked) | %.1f sh still held and monitored",
+                pos["id"], sold, pos["shares"], price, realized, remaining,
+            )
+            return
+
+        pnl = (price - pos["entry_price"]) * sold
+        total_pnl = pnl + (pos.get("realized_pnl") or 0.0)
+        status = "exited_profit" if total_pnl >= 0 else "exited_stoploss"
+        # update_position_exit adds realized_pnl to the stored pnl
+        await store.update_position_exit(pos["id"], price, pnl, status, poly_oid)
     logger.warning(
         "EXIT CONFIRMED | pos %d | %.1f sh @ $%.3f | PnL $%.2f | %s",
-        pos["id"], booked, price, pnl, status,
+        pos["id"], sold, price, total_pnl, status,
     )
 
 
@@ -2656,6 +2849,165 @@ async def _stop_loss_for_order(store: StateStore, order: dict) -> float:
         return 0.0
 
 
+# Fill-application locks: the user WS handler and the REST fill tracker run
+# in the same event loop but interleave at awaits — without these, both can
+# read the same state and double-apply one fill. Keyed by order id (delta
+# registration) or "pos:<id>" (position share mutation). Lock ordering is
+# always order-lock before pos-lock, never the reverse.
+_fill_locks: dict[object, asyncio.Lock] = {}
+
+
+def _fill_lock(key: object) -> asyncio.Lock:
+    lock = _fill_locks.get(key)
+    if lock is None:
+        if len(_fill_locks) > 4096:
+            for k in [k for k, v in _fill_locks.items() if not v.locked()]:
+                del _fill_locks[k]
+        lock = _fill_locks[key] = asyncio.Lock()
+    return lock
+
+
+async def _ensure_position_for_buy_fill(
+    store: StateStore,
+    order: dict,
+    fill_price: float,
+    delta: float,
+    *,
+    trusted_price: bool,
+) -> None:
+    """Create or grow the position for a BUY fill delta of `delta` shares.
+
+    trusted_price=True when fill_price is an actual traded price (user-WS
+    trade events) — used for volume-weighted entry updates. False when it
+    is only the order's limit price (REST get_order / order-status events):
+    never overwrite an existing entry price with a limit price.
+    """
+    if delta <= 0 or order.get("is_dry_run") != 0:
+        return
+
+    order_size = float(order.get("size") or 0.0)
+    pos = await store.get_position_by_order(order["id"])
+    if pos:
+        async with _fill_lock(f"pos:{pos['id']}"):
+            pos = await store.get_position(pos["id"]) or pos
+            prev_shares = pos.get("shares") or 0.0
+            if pos["status"] not in ("open", "exiting", "dry_run"):
+                # Late fill on a row already zeroed out (cancelled/expired)
+                # — those shares ARE owned; resurrect the position or they
+                # sit on-chain with no stop, settlement, or PnL. A cancelled
+                # row keeps the phantom share count from creation, so the
+                # late delta is the ONLY owned amount — never add to it.
+                # The stored pnl (= final chunk + realized) must be folded
+                # into realized_pnl before clearing, or the already-booked
+                # result vanishes from the eventual re-exit.
+                booked = pos.get("pnl")
+                banked = booked if booked is not None else (
+                    pos.get("realized_pnl") or 0.0
+                )
+                logger.warning(
+                    "Late fill resurrects terminal position %d (%s) — "
+                    "%.1f sh @ $%.3f (banked PnL $%.2f preserved)",
+                    pos["id"], pos["status"], delta, fill_price, banked,
+                )
+                await store.set_position_fields(
+                    pos["id"], status="open",
+                    exit_order_id=None, exit_price=None, pnl=None,
+                    realized_pnl=banked,
+                )
+                prev_shares = 0.0
+            new_shares = prev_shares + delta
+            if order_size and new_shares > order_size:
+                new_shares = order_size
+            entry = pos["entry_price"]
+            if fill_price > 0 and (trusted_price or prev_shares <= 0):
+                if prev_shares > 0:
+                    entry = (
+                        pos["entry_price"] * prev_shares + fill_price * delta
+                    ) / (prev_shares + delta)
+                else:
+                    entry = fill_price
+            await store.update_position_fill(
+                pos["id"], entry_price=round(entry, 4), shares=new_shares,
+            )
+        return
+
+    # Box hedges lock an existing position — never track separately (a
+    # parked take-profit sell on the hedge would silently unwind the box).
+    poly_oid = order.get("poly_order_id") or ""
+    hedge_owner = await store.get_position_by_box_order(poly_oid)
+    if hedge_owner is not None:
+        logger.warning(
+            "BOX HEDGE FILLED | pos %d | %.1f sh @ $%.3f — profit locked, "
+            "hedge held to resolution",
+            hedge_owner["id"], delta, fill_price,
+        )
+        return
+
+    token = await store.get_token(order["token_id"])
+    clob_tid = order.get("clob_token_id", "")
+    token_side = "YES"
+    if token and clob_tid == token.get("clob_token_id_no"):
+        token_side = "NO"
+    stop_loss = await _stop_loss_for_order(store, order)
+    shares = min(delta, order_size) if order_size else delta
+    pos_id = await store.insert_position(
+        order_id=order["id"],
+        token_id=order["token_id"],
+        clob_token_id=clob_tid,
+        side=token_side,
+        entry_price=fill_price,
+        shares=shares,
+        is_dry_run=0,
+        stop_loss_price=stop_loss,
+    )
+    # Link any resting take-profit sell placed at order time, so its fill
+    # confirms this position's exit (and it can be cancelled before a
+    # stop-loss sell).
+    resting = await store.get_live_sell_order_for_token(clob_tid)
+    if resting and resting.get("poly_order_id"):
+        await store.set_position_fields(
+            pos_id, resting_sell_order_id=resting["poly_order_id"],
+        )
+    logger.warning(
+        "Position created on fill | order %s | %s %.1f @ $%.3f | stop $%.2f",
+        poly_oid[:20] if poly_oid else "?", token_side, shares, fill_price,
+        stop_loss,
+    )
+
+
+async def _apply_buy_fill(
+    store: StateStore,
+    order: dict,
+    fill_price: float,
+    size_value: float,
+    *,
+    cumulative: bool,
+    trusted_price: bool,
+) -> float:
+    """Serialized entry point for BUY fill reports from any source.
+
+    Re-reads the order row under the per-order lock, converts the report
+    to a newly-filled delta (0 for duplicates), and creates/grows the
+    position. Returns the applied delta.
+    """
+    async with _fill_lock(order["id"]):
+        fresh = await store.get_order(order["id"]) or order
+        delta = await _register_fill(store, fresh, size_value, cumulative)
+        if delta <= 0:
+            return 0.0
+        await _ensure_position_for_buy_fill(
+            store, fresh, fill_price, delta, trusted_price=trusted_price,
+        )
+        return delta
+
+
+# Concurrent fill-status polls per cycle. Serial polling with a 0.2s/order
+# sleep made the cycle exceed its 30s interval once every position carries a
+# resting take-profit sell — lagging fill confirmation behind the 180s
+# _expire_stale_exits timeout.
+FILL_TRACKER_CONCURRENCY = 5
+
+
 async def fill_tracker(
     store: StateStore,
     config: SystemConfig,
@@ -2673,6 +3025,17 @@ async def fill_tracker(
 
     # Trading auth is mandatory unless the operator forced a global dry run
     clob = build_clob_client(config, force_auth=not config.dry_run)
+    sem = asyncio.Semaphore(FILL_TRACKER_CONCURRENCY)
+
+    async def _bounded_track(order: dict) -> None:
+        async with sem:
+            try:
+                await _track_order_fill(store, clob, order)
+            except Exception:
+                logger.exception(
+                    "Fill tracker error for order %s",
+                    (order.get("poly_order_id") or "?")[:20],
+                )
 
     while True:
         try:
@@ -2684,165 +3047,7 @@ async def fill_tracker(
                 continue
 
             logger.debug("Fill tracker: checking %d live orders", len(live_orders))
-            loop = asyncio.get_running_loop()
-
-            for order in live_orders:
-                poly_oid = order.get("poly_order_id")
-                if not poly_oid:
-                    continue
-
-                try:
-                    result = await loop.run_in_executor(
-                        None, clob.get_order, poly_oid,
-                    )
-                except Exception as exc:
-                    logger.debug("Fill tracker: get_order failed for %s: %s", poly_oid[:20], exc)
-                    continue
-
-                is_sell = (order.get("side") or "").upper() == "SELL"
-
-                if result is None:
-                    # Order no longer exists (expired/cancelled by exchange)
-                    market_status = None
-                    token = await store.get_token(order["token_id"])
-                    if token:
-                        market = await store.get_market(token["market_id"])
-                        market_status = (market or {}).get("status")
-
-                    await store.update_order_status(order["id"], "cancelled")
-                    if is_sell:
-                        await _handle_sell_unfilled(store, poly_oid)
-                    else:
-                        pos = await store.get_position_by_order(order["id"])
-                        if pos and pos["status"] in ("open",):
-                            # Position with no order — mark as expired
-                            await store.update_position_exit(
-                                pos["id"], 0.0, -(pos["entry_price"] * pos["shares"]),
-                                "expired",
-                            )
-                    logger.info(
-                        "Fill tracker: order %s expired/cancelled (market=%s)",
-                        poly_oid[:20], market_status,
-                    )
-                    continue
-
-                if not isinstance(result, dict):
-                    continue
-
-                status = result.get("status", "").upper()
-                size_matched = float(result.get("size_matched", "0"))
-                original_size = float(result.get("original_size", order.get("size", 0)))
-                price = float(result.get("price", order.get("price", 0)))
-
-                if size_matched > 0 and (status == "MATCHED" or size_matched >= original_size):
-                    # Fully or partially filled
-                    await store.update_order_status(
-                        order["id"], "matched",
-                        poly_order_id=poly_oid,
-                    )
-                    if is_sell:
-                        # Our own exit/take-profit sell filled — confirm the
-                        # position exit with the real fill data. NEVER create
-                        # a position from a sell.
-                        await _confirm_sell_fill(
-                            store, order, poly_oid, price, size_matched,
-                        )
-                        logger.warning(
-                            "SELL FILL | order %s | %.1f/%.1f shares @ $%.2f | %s",
-                            poly_oid[:20], size_matched, original_size, price, status,
-                        )
-                        await asyncio.sleep(0.2)
-                        continue
-
-                    # BUY fill — create or update the position
-                    pos = await store.get_position_by_order(order["id"])
-                    hedge_owner = await store.get_position_by_box_order(poly_oid)
-                    if hedge_owner is not None:
-                        # Complete-the-box hedge buy filled. It must NOT
-                        # become an independent tracked position (a parked
-                        # take-profit sell on it would silently unwind the
-                        # box) — it locks the owner position's profit.
-                        logger.warning(
-                            "BOX HEDGE FILLED | pos %d | %.1f sh @ $%.3f — "
-                            "profit locked, hedge held to resolution",
-                            hedge_owner["id"], size_matched, price,
-                        )
-                    elif pos:
-                        # Position exists — update with actual fill data
-                        await store.update_position_fill(
-                            pos["id"],
-                            entry_price=price,
-                            shares=size_matched,
-                        )
-                    elif order.get("is_dry_run") == 0:
-                        # No position yet (live GTD order) — create it now with actual fill
-                        token = await store.get_token(order["token_id"])
-                        clob_tid = order.get("clob_token_id", "")
-                        token_side = "YES"
-                        if token and clob_tid == token.get("clob_token_id_no"):
-                            token_side = "NO"
-                        stop_loss = await _stop_loss_for_order(store, order)
-                        pos_id = await store.insert_position(
-                            order_id=order["id"],
-                            token_id=order["token_id"],
-                            clob_token_id=clob_tid,
-                            side=token_side,
-                            entry_price=price,
-                            shares=size_matched,
-                            is_dry_run=0,
-                            stop_loss_price=stop_loss,
-                        )
-                        # Link any resting take-profit sell placed at order
-                        # time, so its fill confirms this position's exit
-                        # (and it can be cancelled before a stop-loss sell).
-                        resting = await store.get_live_sell_order_for_token(clob_tid)
-                        if resting and resting.get("poly_order_id"):
-                            await store.set_position_fields(
-                                pos_id,
-                                resting_sell_order_id=resting["poly_order_id"],
-                            )
-                        logger.info(
-                            "Position created on fill | order %s | %s %.1f @ $%.3f | stop $%.2f",
-                            poly_oid[:20], token_side, size_matched, price, stop_loss,
-                        )
-                    logger.warning(
-                        "FILL | order %s | %.1f/%.1f shares @ $%.2f | %s",
-                        poly_oid[:20], size_matched, original_size, price, status,
-                    )
-                elif status in ("CANCELLED", "EXPIRED"):
-                    await store.update_order_status(order["id"], "cancelled")
-                    if is_sell:
-                        if size_matched > 0:
-                            await _confirm_sell_fill(
-                                store, order, poly_oid, price, size_matched,
-                            )
-                        else:
-                            await _handle_sell_unfilled(store, poly_oid)
-                    else:
-                        pos = await store.get_position_by_order(order["id"])
-                        if pos and pos["status"] in ("open",):
-                            if size_matched > 0:
-                                # Partially filled then cancelled
-                                await store.update_position_fill(
-                                    pos["id"], entry_price=price, shares=size_matched,
-                                )
-                                logger.info(
-                                    "Fill tracker: partial fill %s | %.1f/%.1f shares",
-                                    poly_oid[:20], size_matched, original_size,
-                                )
-                            else:
-                                # Never filled — zero out position
-                                await store.update_position_exit(
-                                    pos["id"], 0.0, 0.0, "cancelled",
-                                )
-                    logger.info(
-                        "Fill tracker: order %s %s (matched=%.1f)",
-                        poly_oid[:20], status, size_matched,
-                    )
-                # else: still LIVE, do nothing
-
-                # Small delay between API calls to avoid rate limits
-                await asyncio.sleep(0.2)
+            await asyncio.gather(*(_bounded_track(o) for o in live_orders))
 
         except Exception:
             logger.exception("Fill tracker error")
@@ -2850,6 +3055,135 @@ async def fill_tracker(
         if interval <= 0:
             return
         await asyncio.sleep(interval)
+
+
+async def _track_order_fill(store: StateStore, clob, order: dict) -> None:
+    """Poll one live order's exchange status and apply the result."""
+    loop = asyncio.get_running_loop()
+    poly_oid = order.get("poly_order_id")
+    if not poly_oid:
+        return
+
+    try:
+        result = await loop.run_in_executor(
+            None, clob.get_order, poly_oid,
+        )
+    except Exception as exc:
+        logger.debug("Fill tracker: get_order failed for %s: %s", poly_oid[:20], exc)
+        return
+
+    is_sell = (order.get("side") or "").upper() == "SELL"
+
+    if result is None:
+        # Order no longer exists (expired/cancelled by exchange)
+        market_status = None
+        token = await store.get_token(order["token_id"])
+        if token:
+            market = await store.get_market(token["market_id"])
+            market_status = (market or {}).get("status")
+
+        await store.update_order_status(order["id"], "cancelled")
+        if is_sell:
+            await _handle_sell_unfilled(store, poly_oid)
+        else:
+            pos = await store.get_position_by_order(order["id"])
+            if pos and pos["status"] in ("open",):
+                # Position with no order — mark as expired
+                await store.update_position_exit(
+                    pos["id"], 0.0, -(pos["entry_price"] * pos["shares"]),
+                    "expired",
+                )
+        logger.info(
+            "Fill tracker: order %s expired/cancelled (market=%s)",
+            poly_oid[:20], market_status,
+        )
+        return
+
+    if not isinstance(result, dict):
+        return
+
+    status = result.get("status", "").upper()
+    size_matched = float(result.get("size_matched", "0"))
+    original_size = float(result.get("original_size", order.get("size", 0)))
+    price = float(result.get("price", order.get("price", 0)))
+
+    if size_matched > 0 and (status == "MATCHED" or size_matched >= original_size):
+        # Fully or partially filled. Apply the fill BEFORE flipping the
+        # order out of the 'live' scan — the reverse order loses the fill
+        # if we die in between.
+        if is_sell:
+            # Our own exit/take-profit sell filled — confirm the position
+            # exit with the real fill data. NEVER create a position from a
+            # sell.
+            await _confirm_sell_fill(
+                store, order, poly_oid, price, size_matched,
+            )
+            await store.update_order_status(
+                order["id"], "matched",
+                poly_order_id=poly_oid,
+            )
+            logger.warning(
+                "SELL FILL | order %s | %.1f/%.1f shares @ $%.2f | %s",
+                poly_oid[:20], size_matched, original_size, price, status,
+            )
+            return
+
+        # BUY fill — create or grow the position. NOTE: the REST `price` is
+        # the order's LIMIT price, not the traded price
+        # (trusted_price=False) — never let it overwrite a WS-recorded VWAP
+        # entry. Duplicate confirmations of fills the WS already applied
+        # register a zero delta.
+        await _apply_buy_fill(
+            store, order, price, size_matched,
+            cumulative=True, trusted_price=False,
+        )
+        await store.update_order_status(
+            order["id"], "matched",
+            poly_order_id=poly_oid,
+        )
+        logger.warning(
+            "FILL | order %s | %.1f/%.1f shares @ $%.2f | %s",
+            poly_oid[:20], size_matched, original_size, price, status,
+        )
+    elif status in ("CANCELLED", "EXPIRED"):
+        # Apply any partial fill BEFORE flipping the order out of the
+        # 'live' scan — the reverse order loses the fill if we die in
+        # between (nothing re-polls cancelled orders).
+        if is_sell:
+            if size_matched > 0:
+                await _confirm_sell_fill(
+                    store, order, poly_oid, price, size_matched,
+                )
+            await store.update_order_status(order["id"], "cancelled")
+            # Reopen whatever remains unsold (no-op if the partial fill
+            # above completed the exit).
+            await _handle_sell_unfilled(store, poly_oid)
+        elif size_matched > 0:
+            # Partially filled then cancelled/expired: those shares are
+            # OWNED — they must have a position with a stop, settlement,
+            # and PnL, even if the app was down when the fill happened.
+            await _apply_buy_fill(
+                store, order, price, size_matched,
+                cumulative=True, trusted_price=False,
+            )
+            await store.update_order_status(order["id"], "cancelled")
+            logger.info(
+                "Fill tracker: partial fill %s | %.1f/%.1f shares",
+                poly_oid[:20], size_matched, original_size,
+            )
+        else:
+            await store.update_order_status(order["id"], "cancelled")
+            pos = await store.get_position_by_order(order["id"])
+            if pos and pos["status"] in ("open",):
+                # Never filled — zero out position
+                await store.update_position_exit(
+                    pos["id"], 0.0, 0.0, "cancelled",
+                )
+        logger.info(
+            "Fill tracker: order %s %s (matched=%.1f)",
+            poly_oid[:20], status, size_matched,
+        )
+    # else: still LIVE, do nothing
 
 
 # ---------------------------------------------------------------------------
@@ -2930,13 +3264,20 @@ async def pricing_analysis(
                 # Check what the book looked like when we placed
                 low_limits = []
                 for o in unfilled:
-                    # Get the book snapshot closest to this order's time
+                    # Get the book snapshot closest to this order's time.
+                    # Bounded to ±1h: without the window this was a full
+                    # scan of book_snapshots (with two julianday() calls per
+                    # row) per unfilled order, stalling the shared DB
+                    # connection for everything else as the table grows.
                     snap_cursor = await store.db.execute(
                         "SELECT best_ask, mid_price FROM book_snapshots "
                         "WHERE clob_token_id = ? "
+                        "AND captured_at BETWEEN datetime(?, '-1 hour') "
+                        "AND datetime(?, '+1 hour') "
                         "ORDER BY ABS(julianday(captured_at) - julianday(?)) "
                         "LIMIT 1",
-                        (o["clob_token_id"], o["created_at"]),
+                        (o["clob_token_id"], o["created_at"],
+                         o["created_at"], o["created_at"]),
                     )
                     snap = await snap_cursor.fetchone()
                     if snap:
@@ -2976,180 +3317,225 @@ async def pricing_analysis(
 
 
 # ---------------------------------------------------------------------------
+# DB maintenance — WAL checkpointing and history retention
+# ---------------------------------------------------------------------------
+
+
+async def db_maintenance(
+    store: StateStore,
+    retention_days: float = 14.0,
+    interval: float = 600.0,
+) -> None:
+    """Periodic DB housekeeping for multi-week unattended runs.
+
+    - ``wal_checkpoint(TRUNCATE)``: nothing else ever checkpoints the WAL
+      while the app runs — last trial it grew to 8.4GB. A blocked
+      checkpoint (external reader pinning a snapshot) is logged loudly
+      instead of failing silently.
+    - Retention deletes for price_snapshots / game_states (13M + 4M rows
+      last trial). book_snapshots — the order-book liquidity record — are
+      deliberately NEVER pruned.
+    """
+    # Retention DELETEs scan the snapshot tables (no captured_at-leading
+    # index — adding one would tax the hottest insert path); run them on a
+    # slower cadence than the cheap checkpoint.
+    cycles_per_prune = max(1, int(3600 / interval)) if interval > 0 else 1
+    cycle = 0
+    while True:
+        try:
+            busy, wal_pages, ckpt_pages = await store.checkpoint_wal()
+            if busy:
+                logger.warning(
+                    "WAL checkpoint BLOCKED (%d/%d pages checkpointed) — an "
+                    "external reader is pinning the WAL; close analysis "
+                    "scripts/DB browsers or it grows unbounded",
+                    ckpt_pages, wal_pages,
+                )
+            elif wal_pages:
+                logger.debug(
+                    "WAL checkpointed (%d/%d pages)", ckpt_pages, wal_pages,
+                )
+
+            if retention_days > 0 and cycle % cycles_per_prune == 0:
+                deleted = await store.prune_history(retention_days)
+                if any(deleted.values()):
+                    logger.info(
+                        "Retention (%g days): pruned %s",
+                        retention_days,
+                        ", ".join(f"{k}={v}" for k, v in deleted.items()),
+                    )
+        except Exception:
+            logger.exception("DB maintenance error")
+
+        cycle += 1
+        if interval <= 0:
+            return
+        await asyncio.sleep(interval)
+
+
+# ---------------------------------------------------------------------------
 # Reconciliation poller
 # ---------------------------------------------------------------------------
+
+
+# How long after a market ends we keep waiting for a trustworthy final
+# score before giving up on grading a signal (matches the position-side
+# UNSETTLED_GRACE_HOURS philosophy).
+RECONCILE_GRACE_HOURS = 12.0
+
+
+async def _maybe_mark_ungradeable(store: StateStore, sig: dict, market: dict) -> None:
+    """Mark a pending signal 'ungradeable' once the post-end grace expires.
+
+    Without a terminal outcome, signals on postponed/abandoned games or
+    truncated feeds stay 'pending' forever — re-scanned every cycle and
+    contaminating any pending-count stats.
+    """
+    if _hours_since(market.get("updated_at")) > RECONCILE_GRACE_HOURS:
+        await store.update_signal_outcome(sig["id"], "ungradeable")
+        logger.info(
+            "Signal %d ungradeable: market %d ended >%.0fh ago with no "
+            "trustworthy final score",
+            sig["id"], market["id"], RECONCILE_GRACE_HOURS,
+        )
+
+
+async def _grade_totals_signal(
+    store: StateStore, sig: dict, market: dict, final: dict,
+) -> None:
+    """Grade a pending totals signal (basketball trends/clinch, hockey,
+    football) against the validated final score."""
+    line = sig.get("line")
+    if line is None:
+        # Totals signal without a line can never be graded.
+        await store.update_signal_outcome(sig["id"], "ungradeable")
+        return
+
+    # H1 signals grade against the score at the END of H1, never the
+    # full-game final.
+    if (sig.get("sports_market_type") or "") == "total_h1":
+        h1 = await get_first_half_final_score(
+            store, market["id"], market.get("league") or "nba",
+        )
+        if h1 is None:
+            await _maybe_mark_ungradeable(store, sig, market)
+            return
+        final_total = (h1.get("home_score") or 0) + (h1.get("away_score") or 0)
+    else:
+        final_total = (final.get("home_score") or 0) + (final.get("away_score") or 0)
+
+    # Side is encoded in the signal type: every under-flavoured type
+    # (trend_under_*, spec_under_*, fb_trend_under_*, ...) contains
+    # "under"; everything else is the over/YES side.
+    side = "NO" if "under" in sig["signal_type"] else "YES"
+    # 'push' is recorded as its own outcome — folding it into 'loss'
+    # deflates win rates that drive go-live decisions.
+    outcome = grade_totals(side, final_total, line)
+    await store.update_signal_outcome(sig["id"], outcome)
+    logger.info(
+        "Reconciled signal %d: %s (final=%d, line=%.1f, type=%s)",
+        sig["id"], outcome, final_total, line, sig["signal_type"],
+    )
+
+
+async def _grade_moneyline_signal(
+    store: StateStore, sig: dict, market: dict, final: dict,
+    *, draw_is_loss: bool,
+) -> None:
+    """Grade a pending moneyline signal against the validated final score.
+
+    draw_is_loss: football draws are valid finals and the leader didn't
+    win. Basketball/hockey tied finals are rejected upstream by
+    is_final_game_state, so a tied score reaching a basketball grader is a
+    feed anomaly — wait for the grace, don't grade.
+    """
+    final_home = final.get("home_score") or 0
+    final_away = final.get("away_score") or 0
+
+    if final_home == final_away:
+        if draw_is_loss:
+            await store.update_signal_outcome(sig["id"], "loss")
+            logger.info(
+                "Reconciled ML signal %d: loss (draw, final=%d-%d)",
+                sig["id"], final_home, final_away,
+            )
+        else:
+            await _maybe_mark_ungradeable(store, sig, market)
+        return
+
+    final_winner = "home" if final_home > final_away else "away"
+
+    details_raw = sig.get("details_json")
+    if not details_raw:
+        await store.update_signal_outcome(sig["id"], "ungradeable")
+        return
+    details = json.loads(details_raw)
+    leading_team = details.get("leading_team")
+    if not leading_team:
+        await store.update_signal_outcome(sig["id"], "ungradeable")
+        return
+
+    outcome = "win" if leading_team == final_winner else "loss"
+    await store.update_signal_outcome(sig["id"], outcome)
+    logger.info(
+        "Reconciled ML signal %d: %s (leader=%s, winner=%s, final=%d-%d)",
+        sig["id"], outcome, leading_team, final_winner, final_home, final_away,
+    )
 
 
 async def reconciliation_poller(
     store: StateStore,
     interval: float = 120.0,
 ) -> None:
-    """Periodically reconcile pending trend signals against final game scores.
+    """Periodically reconcile pending signals against final game scores.
 
-    For markets that have ended, compare the final combined score to the
-    totals line and mark signals as 'win' or 'loss'.
+    One shared frame for every signal class: fetch pending → require an
+    ended market → require a trustworthy final (else grace →
+    'ungradeable') → class-specific grading ('win'/'loss'/'push').
+    Market rows and final states are fetched once per game per cycle, not
+    once per signal.
     """
+    async def _grade_ml_basketball(store, sig, market, final):
+        await _grade_moneyline_signal(store, sig, market, final, draw_is_loss=False)
+
+    async def _grade_ml_hockey_football(store, sig, market, final):
+        # Hockey tied finals are rejected by is_final_game_state, so the
+        # draw branch fires only for football, where draws are valid.
+        await _grade_moneyline_signal(store, sig, market, final, draw_is_loss=True)
+
+    signal_classes = (
+        (store.get_pending_trend_signals, _grade_totals_signal),
+        (store.get_pending_moneyline_signals, _grade_ml_basketball),
+        (store.get_pending_hockey_totals_signals, _grade_totals_signal),
+        (store.get_pending_hockey_moneyline_signals, _grade_ml_hockey_football),
+    )
+
     while True:
         try:
-            pending = await store.get_pending_trend_signals()
-            for sig in pending:
-                market_id = sig["market_id"]
-                market = await store.get_market(market_id)
-                if market is None or market.get("status") != "ended":
-                    continue
+            # Per-cycle caches — many signals share one game
+            markets: dict[int, dict | None] = {}
+            finals: dict[int, dict | None] = {}
 
-                final = await get_final_state(store, market)
-                if final is None:
-                    continue  # no trustworthy final score — stays pending
-
-                line = sig.get("line")
-                if line is None:
-                    continue
-
-                # H1 signals grade against the score at the END of H1,
-                # not the full-game final.
-                if (sig.get("sports_market_type") or "") == "total_h1":
-                    h1 = await get_first_half_final_score(store, market_id)
-                    if h1 is None:
+            for fetch_pending, grade in signal_classes:
+                for sig in await fetch_pending():
+                    market_id = sig["market_id"]
+                    if market_id not in markets:
+                        markets[market_id] = await store.get_market(market_id)
+                    market = markets[market_id]
+                    if market is None or market.get("status") != "ended":
                         continue
-                    final_total = (h1.get("home_score") or 0) + (
-                        h1.get("away_score") or 0
-                    )
-                else:
-                    final_total = (final.get("home_score") or 0) + (
-                        final.get("away_score") or 0
-                    )
 
-                side = "NO" if sig["signal_type"].startswith("trend_under_") else "YES"
-                graded = grade_totals(side, final_total, line)
-                outcome = "win" if graded == "win" else "loss"
-                await store.update_signal_outcome(sig["id"], outcome)
-                logger.info(
-                    "Reconciled signal %d: %s (final=%d, line=%.1f)",
-                    sig["id"],
-                    outcome,
-                    final_total,
-                    line,
-                )
+                    if market_id not in finals:
+                        finals[market_id] = await get_final_state(store, market)
+                    final = finals[market_id]
+                    if final is None:
+                        # No trustworthy final score — stays pending for the
+                        # grace window, then 'ungradeable'. Postponed games
+                        # and dead feeds must not be re-scanned forever.
+                        await _maybe_mark_ungradeable(store, sig, market)
+                        continue
 
-            # Reconcile moneyline signals
-            ml_pending = await store.get_pending_moneyline_signals()
-            for sig in ml_pending:
-                market_id = sig["market_id"]
-                market = await store.get_market(market_id)
-                if market is None or market.get("status") != "ended":
-                    continue
-
-                final = await get_final_state(store, market)
-                if final is None:
-                    continue  # no trustworthy final score — stays pending
-
-                final_home = final.get("home_score") or 0
-                final_away = final.get("away_score") or 0
-
-                # Determine final winner
-                if final_home == final_away:
-                    continue  # tie — skip (shouldn't happen in basketball)
-
-                final_winner = "home" if final_home > final_away else "away"
-
-                # Extract leading team from signal details
-                details_raw = sig.get("details_json")
-                if not details_raw:
-                    continue
-                details = json.loads(details_raw)
-                leading_team = details.get("leading_team")
-                if not leading_team:
-                    continue
-
-                outcome = "win" if leading_team == final_winner else "loss"
-                await store.update_signal_outcome(sig["id"], outcome)
-                logger.info(
-                    "Reconciled moneyline signal %d: %s (leader=%s, winner=%s, final=%d-%d)",
-                    sig["id"],
-                    outcome,
-                    leading_team,
-                    final_winner,
-                    final_home,
-                    final_away,
-                )
-
-            # Reconcile hockey totals signals (same logic as basketball trends)
-            hockey_pending = await store.get_pending_hockey_totals_signals()
-            for sig in hockey_pending:
-                market_id = sig["market_id"]
-                market = await store.get_market(market_id)
-                if market is None or market.get("status") != "ended":
-                    continue
-
-                final = await get_final_state(store, market)
-                if final is None:
-                    continue  # no trustworthy final score — stays pending
-
-                final_total = (final.get("home_score") or 0) + (
-                    final.get("away_score") or 0
-                )
-                line = sig.get("line")
-                if line is None:
-                    continue
-
-                # Determine side from signal type
-                sig_type = sig["signal_type"]
-                is_under = (
-                    "under" in sig_type
-                    or sig_type.startswith("spec_under_")
-                )
-                if is_under:
-                    outcome = "win" if final_total < line else "loss"
-                else:
-                    outcome = "win" if final_total > line else "loss"
-                await store.update_signal_outcome(sig["id"], outcome)
-                logger.info(
-                    "Reconciled hockey signal %d: %s (final=%d, line=%.1f, type=%s)",
-                    sig["id"], outcome, final_total, line, sig_type,
-                )
-
-            # Reconcile hockey moneyline signals
-            hockey_ml_pending = await store.get_pending_hockey_moneyline_signals()
-            for sig in hockey_ml_pending:
-                market_id = sig["market_id"]
-                market = await store.get_market(market_id)
-                if market is None or market.get("status") != "ended":
-                    continue
-
-                final = await get_final_state(store, market)
-                if final is None:
-                    continue  # no trustworthy final score — stays pending
-
-                final_home = final.get("home_score") or 0
-                final_away = final.get("away_score") or 0
-
-                if final_home == final_away:
-                    # Draw — moneyline signal loses (leader didn't win)
-                    # Hockey ties shouldn't happen (OT), but football draws are valid.
-                    outcome = "loss"
-                    await store.update_signal_outcome(sig["id"], outcome)
-                    logger.info(
-                        "Reconciled ML signal %d: loss (draw, final=%d-%d)",
-                        sig["id"], final_home, final_away,
-                    )
-                    continue
-
-                final_winner = "home" if final_home > final_away else "away"
-                details_raw = sig.get("details_json")
-                if not details_raw:
-                    continue
-                details = json.loads(details_raw)
-                leading_team = details.get("leading_team")
-                if not leading_team:
-                    continue
-
-                outcome = "win" if leading_team == final_winner else "loss"
-                await store.update_signal_outcome(sig["id"], outcome)
-                logger.info(
-                    "Reconciled ML signal %d: %s (leader=%s, winner=%s, final=%d-%d)",
-                    sig["id"], outcome, leading_team, final_winner, final_home, final_away,
-                )
+                    await grade(store, sig, market, final)
         except Exception:
             logger.exception("Reconciliation poller error")
 
@@ -3181,7 +3567,7 @@ async def _store_kambi_prices_from_matches(
             kambi_by_id[eid] = ke
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-    count = 0
+    snapshot_rows: list[dict] = []
 
     for result in match_results:
         market_id = result.get("market_id")
@@ -3210,15 +3596,15 @@ async def _store_kambi_prices_from_matches(
                     if implied_prob is None or odds_decimal is None:
                         continue
 
-                    if _kambi_outcome_matches_token(offer, outcome, token):
-                        await store.insert_price_snapshot(
-                            token_id=token["id"],
-                            source="kambi",
-                            implied_probability=implied_prob,
-                            mid_price=implied_prob,
-                            raw_odds=str(odds_decimal),
-                            captured_at=now_str,
-                        )
+                    if _kambi_outcome_matches_token(offer, outcome, token, market):
+                        snapshot_rows.append({
+                            "token_id": token["id"],
+                            "source": "kambi",
+                            "implied_probability": implied_prob,
+                            "mid_price": implied_prob,
+                            "raw_odds": str(odds_decimal),
+                            "captured_at": now_str,
+                        })
                         price_update = PriceUpdate(
                             token_id=token["id"],
                             source="kambi",
@@ -3229,10 +3615,11 @@ async def _store_kambi_prices_from_matches(
                             queue.put_nowait(price_update)
                         except asyncio.QueueFull:
                             pass
-                        count += 1
 
-    if count:
-        logger.info("Stored %d Kambi price snapshots from discovery", count)
+    # Single commit for the whole discovery pass
+    await store.insert_price_snapshots(snapshot_rows)
+    if snapshot_rows:
+        logger.info("Stored %d Kambi price snapshots from discovery", len(snapshot_rows))
 
 
 async def _log_game_summary(store: StateStore) -> None:
@@ -3309,21 +3696,68 @@ async def _describe_token(store: StateStore, token_id: int) -> str:
     return f"{league} | {home} vs {away} | {mtype}{line_str}"
 
 
-def _kambi_outcome_matches_token(offer: dict, outcome: dict, token: dict) -> bool:
-    """Check if a Kambi bet offer outcome corresponds to a store token.
+def _kambi_outcome_matches_token(
+    offer: dict, outcome: dict, token: dict, market: dict | None = None,
+) -> bool:
+    """Check if a Kambi bet offer OUTCOME corresponds to a token's YES side.
 
-    Matches on market_type alignment and criterion_label.
+    Tokens are stored YES-aligned (YES = Over for totals; YES =
+    outcome_yes_canonical for moneyline). Matching on the offer alone wrote
+    BOTH outcomes' implied probs (p and then 1-p) to the same token every
+    poll — get_latest_price() then returned an arbitrary side and every
+    downstream edge computation flip-flopped. Only the YES-side outcome
+    may match.
     """
     offer_type = offer.get("market_type")
-    token_type = token.get("sports_market_type")
+    token_type = token.get("sports_market_type") or ""
 
     if offer_type != token_type:
         return False
 
     # If token has a kambi criterion label, verify it matches
     token_criterion = token.get("kambi_criterion_label")
-    if token_criterion:
-        return offer.get("criterion_label") == token_criterion
+    if token_criterion and offer.get("criterion_label") != token_criterion:
+        return False
 
-    # Fallback: match on type alone (moneyline has no line to compare)
-    return True
+    out_type = (outcome.get("type") or "").upper()
+
+    if token_type.startswith("total"):
+        # YES = Over. (Kambi totals outcomes: OT_OVER / OT_UNDER.)
+        if out_type != "OT_OVER":
+            return False
+        # Kambi moves its line mid-game — an Over 215.5 price is not
+        # comparable to a 210.5 token.
+        line_points = outcome.get("line_points")
+        token_line = token.get("line")
+        if line_points is not None and token_line is not None:
+            return abs(float(line_points) - float(token_line)) < 1e-6
+        return True
+
+    if token_type.startswith(("moneyline", "spread")):
+        # OT_ONE = home side, OT_TWO = away side. Match against the token's
+        # YES canonical team via the market row. Tokens without a resolved
+        # YES side (all spreads today — the matcher only populates
+        # outcome_yes_canonical for moneylines) get NO Kambi prices:
+        # side-ambiguous prices are worse than missing ones.
+        yes_canonical = token.get("outcome_yes_canonical")
+        if not yes_canonical or not market:
+            return False
+        # Kambi offers alternate spread lines — only the token's own line
+        # is comparable (moneylines carry no line).
+        line_points = outcome.get("line_points")
+        token_line = token.get("line")
+        if (
+            token_type.startswith("spread")
+            and line_points is not None
+            and token_line is not None
+            and abs(float(line_points) - float(token_line)) > 1e-6
+        ):
+            return False
+        if out_type == "OT_ONE":
+            return market.get("home_team_canonical") == yes_canonical
+        if out_type == "OT_TWO":
+            return market.get("away_team_canonical") == yes_canonical
+        return False
+
+    # Unknown market type: refuse rather than writing both sides' prices.
+    return False
