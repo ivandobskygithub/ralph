@@ -83,12 +83,16 @@ class TestMakeGameKey:
 
 class TestExtractPolyTeams:
     def test_standard_title(self, registry):
-        result = extract_poly_teams({"title": "Lakers vs Timberwolves"}, registry)
+        # Production always extracts with the league-scoped registry —
+        # bare mascots like 'Lakers' resolve there, not in the merged view.
+        nba = registry.scoped_for_league("nba")
+        result = extract_poly_teams({"title": "Lakers vs Timberwolves"}, nba)
         assert result == ("lakers", "timberwolves")
 
     def test_vs_dot_separator(self, registry):
         """Polymarket uses 'vs.' with period — must be handled."""
-        result = extract_poly_teams({"title": "Lakers vs. Celtics"}, registry)
+        nba = registry.scoped_for_league("nba")
+        result = extract_poly_teams({"title": "Lakers vs. Celtics"}, nba)
         assert result == ("lakers", "celtics")
 
     def test_unknown_team_returns_none(self, registry):

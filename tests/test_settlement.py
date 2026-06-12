@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from arb.settlement import (
+    get_first_half_final_score,
     grade_moneyline,
     grade_totals,
     is_final_game_state,
@@ -75,6 +76,23 @@ class TestBasketballFinality:
         state["captured_at"] = None
         assert not is_final_game_state(state, "nba")
 
+    def test_tied_score_is_never_final(self):
+        # Basketball cannot end tied — a tied state at the Q4 horn means
+        # OT followed and the feed missed it. Accepting it drops all OT
+        # scoring from grading.
+        state = _state(
+            period="Q4", game_clock_minutes=48,
+            home_score=100, away_score=100,
+        )
+        assert not is_final_game_state(state, "nba")
+
+    def test_tied_ot_state_is_never_final(self):
+        state = _state(
+            period="OT", game_clock_minutes=53, clock_running=False,
+            home_score=110, away_score=110,
+        )
+        assert not is_final_game_state(state, "nba")
+
 
 # ---------------------------------------------------------------------------
 # is_final_game_state — hockey
@@ -102,6 +120,16 @@ class TestHockeyFinality:
         state = _state(period="FT", game_clock_minutes=60)
         assert is_final_game_state(state, "nhl")
 
+    def test_tied_score_is_never_final(self):
+        # NHL games cannot end tied — OT/SO must produce a winner. A tied
+        # "final" means the deciding goal was never credited by the feed.
+        for period, running in (("P3", False), ("OT", False), ("SO", False), ("FT", False)):
+            state = _state(
+                period=period, game_clock_minutes=60, clock_running=running,
+                home_score=3, away_score=3,
+            )
+            assert not is_final_game_state(state, "nhl"), period
+
 
 # ---------------------------------------------------------------------------
 # is_final_game_state — football
@@ -124,6 +152,82 @@ class TestFootballFinality:
     def test_ended_period_is_final(self):
         state = _state(period="FT", game_clock_minutes=90)
         assert is_final_game_state(state, "mls")
+
+    def test_draw_can_be_final(self):
+        # Football draws are valid finals — the tied check is basketball/NHL only.
+        state = _state(
+            period="2", game_clock_minutes=90, game_clock_seconds=0,
+            home_score=1, away_score=1, clock_running=False,
+        )
+        assert is_final_game_state(state, "mls")
+
+    def test_90_minutes_with_running_clock_is_not_final(self):
+        # Minute 90 with a running clock = stoppage time still being played.
+        state = _state(
+            period="2", game_clock_minutes=90, game_clock_seconds=0,
+            clock_running=True,
+        )
+        assert not is_final_game_state(state, "mls")
+
+    def test_extra_time_running_clock_is_not_final(self):
+        # EXTRA_TIME arrives normalized as "OT1" via the shared kambi map.
+        state = _state(period="OT1", game_clock_minutes=98, clock_running=True)
+        assert not is_final_game_state(state, "mls")
+
+    def test_extra_time_stopped_clock_is_final(self):
+        state = _state(period="OT1", game_clock_minutes=120, clock_running=False)
+        assert is_final_game_state(state, "mls")
+
+
+# ---------------------------------------------------------------------------
+# get_first_half_final_score — H1 grading completeness
+# ---------------------------------------------------------------------------
+
+
+class _StubStore:
+    def __init__(self, state: dict | None):
+        self._state = state
+        self.requested_periods: list[str] | None = None
+
+    async def get_last_state_in_periods(self, market_id, periods):
+        self.requested_periods = periods
+        return self._state
+
+
+class TestFirstHalfFinalScore:
+    async def test_halftime_state_is_trusted(self):
+        store = _StubStore(_state(period="HT", home_score=55, away_score=50))
+        result = await get_first_half_final_score(store, 1, "nba")
+        assert result is not None
+        assert "HT" in store.requested_periods
+
+    async def test_complete_q2_state_is_trusted(self):
+        # NBA half = 24 elapsed minutes
+        store = _StubStore(_state(period="Q2", game_clock_minutes=24,
+                                  game_clock_seconds=0))
+        assert await get_first_half_final_score(store, 1, "nba") is not None
+
+    async def test_incomplete_q2_state_is_refused(self):
+        # Feed gap covering the last 3 minutes of Q2 — grading this state
+        # would undercount the H1 total and mis-grade every total_h1 signal.
+        store = _StubStore(_state(period="Q2", game_clock_minutes=21,
+                                  game_clock_seconds=0))
+        assert await get_first_half_final_score(store, 1, "nba") is None
+
+    async def test_no_state_returns_none(self):
+        store = _StubStore(None)
+        assert await get_first_half_final_score(store, 1, "nba") is None
+
+    async def test_football_requires_halftime_state(self):
+        # compute_half_progress only knows basketball half lengths — a
+        # football H1 state at minute 45 would read as "complete" against
+        # NBA's 24-minute half. Non-basketball leagues must have HT.
+        store = _StubStore(_state(period="H1", game_clock_minutes=45,
+                                  game_clock_seconds=0))
+        assert await get_first_half_final_score(store, 1, "mls") is None
+
+        store = _StubStore(_state(period="HT", home_score=1, away_score=0))
+        assert await get_first_half_final_score(store, 1, "mls") is not None
 
 
 # ---------------------------------------------------------------------------

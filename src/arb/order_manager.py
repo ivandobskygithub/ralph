@@ -82,6 +82,12 @@ def build_clob_client(config: SystemConfig, *, force_auth: bool = False) -> Clob
     if config.dry_run and not force_auth:
         return ClobClient(config.polymarket_clob_url)
 
+    if "POLY_PROXY_ADDRESS" not in os.environ:
+        raise RuntimeError(
+            "POLY_PRIVATE_KEY is set but POLY_PROXY_ADDRESS is not — both are "
+            "required for an authenticated client."
+        )
+
     client = ClobClient(
         host=config.polymarket_clob_url,
         key=os.environ["POLY_PRIVATE_KEY"],
@@ -174,8 +180,20 @@ class OrderManager:
         if order_type_enum is None:
             raise ValueError(f"unknown order_type {req.order_type!r}")
 
+        # --- hard global gate: ARB_DRY_RUN downgrades EVERY order ---
+        # Callers gate on config.dry_run before setting is_live, but exits,
+        # ladders, take-profit sells, and box hedges build requests from
+        # position state (is_dry_run=0 rows from a past live trial) — without
+        # this, a dry-run session restarted over live state submits real
+        # orders. The gate must hold here, not just at call sites.
+        if self.dry_run and req.is_live:
+            logger.warning(
+                "dry-run gate: downgrading live %s %s order (token %s) to dry-run",
+                req.side, req.order_type, str(req.clob_token_id)[:20],
+            )
+            req.is_live = False
+
         # --- dry-run mode: skip CLOB client entirely (no private key needed) ---
-        # Per-order is_live overrides the instance-level dry_run flag.
         if not req.is_live:
             order_id = await self.store.insert_order(
                 token_id=req.token_id,
@@ -353,6 +371,10 @@ class OrderManager:
     async def cancel_order(self, poly_order_id: str) -> bool:
         """Cancel a resting order. Returns False if cancellation failed
         (order may have already filled or expired)."""
+        if poly_order_id == "dry_run":
+            # Sentinel stored for dry-run-downgraded sells — nothing rests
+            # on the exchange; treat as trivially cancelled.
+            return True
         loop = asyncio.get_running_loop()
         try:
             await loop.run_in_executor(None, self.client.cancel, poly_order_id)

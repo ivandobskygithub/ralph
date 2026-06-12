@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 from collections import defaultdict
 from typing import Any
 
@@ -30,6 +31,17 @@ _POLY_TYPE_NORMALIZE: dict[str, str] = {
     "first_half_spreads": "spread_h1",
     "first_half_totals": "total_h1",
 }
+
+# Women's competition markers. The slug-prefix filter is the only league
+# gate on the Polymarket side, and women's team names are identical to
+# men's ('UConn vs Tennessee') — if a women's market ever rides a men's
+# slug prefix, it would hard-link to the men's Kambi game and trade
+# women's tokens against men's live scores. Reject on slug AND title.
+_WOMENS_PATTERN = re.compile(r"\b(?:wnba|ncaaw|wcbb)\b|women", re.IGNORECASE)
+
+
+def _looks_womens(*texts: str | None) -> bool:
+    return any(t and _WOMENS_PATTERN.search(t) for t in texts)
 
 
 def parse_event(raw: dict) -> dict:
@@ -341,6 +353,7 @@ class PolymarketClient:
         filtered = [
             m for m in all_markets
             if (m.get("slug") or "").startswith(slug_prefix)
+            and not _looks_womens(m.get("slug"), m.get("question"))
         ]
         logger.debug(
             "Polymarket /markets: %d total, %d after slug filter '%s'",
@@ -368,6 +381,14 @@ class PolymarketClient:
 
             # Skip ended, postponed, and canceled games.
             if _is_dead_event(parent):
+                continue
+
+            title = parent.get("title") or rep.get("question", "")
+            if _looks_womens(event_slug, title):
+                logger.warning(
+                    "Polymarket: rejected women's event under men's slug "
+                    "prefix %r: %s", slug_prefix, event_slug,
+                )
                 continue
 
             events.append({

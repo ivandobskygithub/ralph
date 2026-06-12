@@ -11,6 +11,8 @@ import asyncio
 import json
 import logging
 import os
+from collections import deque
+
 import websockets
 from websockets.exceptions import ConnectionClosed, WebSocketException
 
@@ -56,6 +58,11 @@ class UserWSClient:
         self.api_secret = api_secret
         self.api_passphrase = api_passphrase
         self._condition_ids: set[str] = set()
+        # Trade-event dedup: the user channel re-emits the same trade on
+        # every status transition (MATCHED → MINED → CONFIRMED, RETRYING,
+        # FAILED). Bounded FIFO of processed trade ids.
+        self._seen_trade_ids: set[str] = set()
+        self._seen_trade_order: deque[str] = deque(maxlen=5000)
 
     async def refresh_subscriptions(self) -> list[str]:
         """Gather all condition_ids from active markets for subscription."""
@@ -132,23 +139,28 @@ class UserWSClient:
             pass
 
     async def _refresh_loop(self, ws: websockets.WebSocketClientProtocol) -> None:
-        """Periodically refresh subscriptions for newly discovered markets."""
+        """Force a reconnect when newly discovered markets appear.
+
+        Re-sending a subscribe payload on a live Polymarket socket does not
+        reliably extend the subscribed set (same behaviour as the market
+        channel) — fills on newly discovered markets would silently produce
+        no WS events, leaving only the slower REST fill tracker. A clean
+        reconnect re-subscribes with the full, current condition-id list.
+        """
         try:
             while True:
                 await asyncio.sleep(120)
-                new_ids = await self.refresh_subscriptions()
-                if new_ids:
-                    sub_msg = json.dumps({
-                        "auth": {
-                            "apiKey": self.api_key,
-                            "secret": self.api_secret,
-                            "passphrase": self.api_passphrase,
-                        },
-                        "type": "user",
-                        "markets": new_ids,
-                    })
-                    await ws.send(sub_msg)
-                    logger.debug("User WS refreshed: %d condition IDs", len(new_ids))
+                subscribed = set(self._condition_ids)
+                new_ids = set(await self.refresh_subscriptions())
+                missing = new_ids - subscribed
+                if missing:
+                    logger.info(
+                        "User WS: %d new markets discovered — reconnecting "
+                        "to extend subscription",
+                        len(missing),
+                    )
+                    await ws.close()
+                    return
         except asyncio.CancelledError:
             pass
 
@@ -178,10 +190,32 @@ class UserWSClient:
         side = trade.get("side", "")
         size = trade.get("size", "0")
         price = trade.get("price", "0")
-        status = trade.get("status", "")
+        status = (trade.get("status", "") or "").upper()
         trade_id = trade.get("id", "")
         taker_order_id = trade.get("taker_order_id", "")
         maker_order_id = trade.get("maker_order_id", "")
+
+        # The channel re-emits this trade on every status transition.
+        # Process only the first delivery: a RETRYING/FAILED trade is not a
+        # fill, and MINED/CONFIRMED are re-announcements of a MATCHED fill
+        # we already applied. Counting each delivery walked positions to
+        # false full exits with a wrong PnL at every step.
+        if status in ("RETRYING", "FAILED"):
+            logger.warning(
+                "WS trade %s status=%s — not a fill, ignoring",
+                trade_id[:20] if trade_id else "?", status,
+            )
+            return
+        if trade_id:
+            if trade_id in self._seen_trade_ids:
+                return
+            if len(self._seen_trade_order) == self._seen_trade_order.maxlen:
+                self._seen_trade_ids.discard(self._seen_trade_order[0])
+            self._seen_trade_order.append(trade_id)
+            self._seen_trade_ids.add(trade_id)
+        elif status not in ("MATCHED",):
+            # No trade id to dedup on — only the first-delivery status is safe
+            return
 
         fill_price = float(price)
         fill_size = float(size)
@@ -249,16 +283,44 @@ class UserWSClient:
                 status, order_id[:20] if order_id else "?",
                 size_matched, original_size,
             )
-            # Update DB
+            from arb.pipeline import (
+                _apply_buy_fill,
+                _confirm_sell_fill,
+                _handle_sell_unfilled,
+            )
+
             db_order = await self._find_db_order(order_id)
-            if db_order:
+            if not db_order:
+                return
+            # Apply any partial fill BEFORE flipping the order out of the
+            # 'live' scan — the reverse order loses the fill if we die in
+            # between (nothing re-polls cancelled orders).
+            if (db_order.get("side") or "").upper() == "SELL":
+                if size_matched > 0:
+                    # Partially filled before dying — bank what sold...
+                    await _confirm_sell_fill(
+                        self.store, db_order, order_id, price, size_matched,
+                        cumulative=True,
+                    )
                 await self.store.update_order_status(db_order["id"], "cancelled")
-                if size_matched == 0:
-                    pos = await self.store.get_position_by_order(db_order["id"])
-                    if pos and pos["status"] in ("open",):
-                        await self.store.update_position_exit(
-                            pos["id"], 0.0, 0.0, "cancelled",
-                        )
+                # ...and reopen whatever remains so monitoring resumes
+                # (no-op if the exit completed or this wasn't an exit sell).
+                await _handle_sell_unfilled(self.store, order_id)
+            elif size_matched > 0:
+                # BUY partially filled then cancelled/expired: those shares
+                # are owned and MUST be tracked as a position.
+                await _apply_buy_fill(
+                    self.store, db_order, price, size_matched,
+                    cumulative=True, trusted_price=False,
+                )
+                await self.store.update_order_status(db_order["id"], "cancelled")
+            else:
+                await self.store.update_order_status(db_order["id"], "cancelled")
+                pos = await self.store.get_position_by_order(db_order["id"])
+                if pos and pos["status"] in ("open",):
+                    await self.store.update_position_exit(
+                        pos["id"], 0.0, 0.0, "cancelled",
+                    )
 
     async def _update_order_from_fill(
         self, poly_order_id: str, fill_price: float, fill_size: float,
@@ -268,90 +330,59 @@ class UserWSClient:
 
         cumulative=True (order-status events): fill_size is the order's
         total matched so far. False (trade events): a single increment.
+        Per-order accounting in the pipeline helpers makes duplicate
+        deliveries (and overlap with the REST fill tracker) no-ops.
         """
+        from arb.pipeline import (
+            _apply_buy_fill,
+            _confirm_sell_fill,
+            _order_fully_matched,
+        )
+
         db_order = await self._find_db_order(poly_order_id)
         if db_order is None:
             logger.debug("WS fill for unknown order %s", poly_order_id[:20] if poly_order_id else "?")
             return
 
-        # Update order status
-        await self.store.update_order_status(
-            db_order["id"], "matched",
-            poly_order_id=poly_order_id,
-        )
+        # Replay guard: after a reconnect/restart the channel can re-announce
+        # trades the in-memory dedup set no longer remembers. An order that
+        # is already terminal in the DB had its fills finalized from the
+        # authoritative REST cumulative — an incremental arriving now would
+        # double-count.
+        if not cumulative and db_order.get("status") in (
+            "matched", "cancelled", "failed", "expired", "halted",
+        ):
+            logger.debug(
+                "WS trade replay for terminal order %s — ignoring",
+                poly_order_id[:20],
+            )
+            return
 
         if (db_order.get("side") or "").upper() == "SELL":
             # Our exit/take-profit sell filled — confirm the position exit.
-            from arb.pipeline import _confirm_sell_fill
-
             await _confirm_sell_fill(
                 self.store, db_order, poly_order_id, fill_price, fill_size,
                 cumulative=cumulative,
             )
-            return
-
-        # BUY fill — update or CREATE the position. Marking the order
-        # 'matched' above takes it out of fill_tracker's status='live' scan,
-        # so if we don't create the position here, nobody will: the shares
-        # would be held with no stop-loss, take-profit, or settlement.
-        from arb.pipeline import _stop_loss_for_order
-
-        pos = await self.store.get_position_by_order(db_order["id"])
-        order_size = db_order.get("size") or 0.0
-
-        if pos:
-            prev_shares = pos.get("shares") or 0.0
-            if cumulative:
-                # Cumulative totals only ever move shares up; keep the
-                # existing entry price (order events carry the limit price,
-                # not the traded price).
-                new_shares = max(prev_shares, fill_size)
-                entry = pos["entry_price"]
-            else:
-                # Incremental partials accumulate volume-weighted
-                new_shares = prev_shares + fill_size
-                if prev_shares > 0:
-                    entry = (
-                        pos["entry_price"] * prev_shares + fill_price * fill_size
-                    ) / new_shares
-                else:
-                    entry = fill_price
-            if order_size and new_shares > order_size:
-                new_shares = order_size
-            await self.store.update_position_fill(
-                pos["id"],
-                entry_price=round(entry, 4),
-                shares=new_shares,
+        else:
+            # BUY fill — update or CREATE the position (if we don't create
+            # it here, nobody will once the order leaves the live scan: the
+            # shares would be held with no stop-loss or settlement).
+            await _apply_buy_fill(
+                self.store, db_order, fill_price, fill_size,
+                cumulative=cumulative, trusted_price=not cumulative,
             )
-        elif db_order.get("is_dry_run") == 0:
-            # Box hedges lock an existing position — never track separately
-            hedge_owner = await self.store.get_position_by_box_order(poly_order_id)
-            if hedge_owner is not None:
-                logger.warning(
-                    "BOX HEDGE FILLED (WS) | pos %d | %.1f sh @ $%.3f",
-                    hedge_owner["id"], fill_size, fill_price,
-                )
-            else:
-                token = await self.store.get_token(db_order["token_id"])
-                clob_tid = db_order.get("clob_token_id", "")
-                token_side = "YES"
-                if token and clob_tid == token.get("clob_token_id_no"):
-                    token_side = "NO"
-                stop_loss = await _stop_loss_for_order(self.store, db_order)
-                await self.store.insert_position(
-                    order_id=db_order["id"],
-                    token_id=db_order["token_id"],
-                    clob_token_id=clob_tid,
-                    side=token_side,
-                    entry_price=fill_price,
-                    shares=min(fill_size, order_size) if order_size else fill_size,
-                    is_dry_run=0,
-                    stop_loss_price=stop_loss,
-                )
-                logger.warning(
-                    "Position created on WS fill | order %s | %s %.1f @ $%.3f",
-                    poly_order_id[:20], token_side, fill_size, fill_price,
-                )
+
+        # Mark 'matched' only when the order is fully filled — a partial
+        # marked 'matched' leaves fill_tracker's status='live' scan, so if
+        # the WS dropped before the remaining increments, those fills would
+        # never be recorded.
+        refreshed = await self.store.get_order(db_order["id"]) or db_order
+        if _order_fully_matched(refreshed):
+            await self.store.update_order_status(
+                db_order["id"], "matched",
+                poly_order_id=poly_order_id,
+            )
 
         # Log pricing analysis
         our_limit = db_order.get("price", 0)
@@ -366,13 +397,9 @@ class UserWSClient:
             )
 
     async def _find_db_order(self, poly_order_id: str) -> dict | None:
-        """Find a DB order record by its Polymarket order ID."""
-        cursor = await self.store.db.execute(
-            "SELECT * FROM orders WHERE poly_order_id = ? LIMIT 1",
-            (poly_order_id,),
-        )
-        row = await cursor.fetchone()
-        return dict(row) if row else None
+        """Find a DB order record by its Polymarket order ID (current trial
+        only — fills replayed for an archived trial's order are ignored)."""
+        return await self.store.get_order_by_poly_id(poly_order_id)
 
 
 def build_user_ws_client(

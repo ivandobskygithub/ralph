@@ -17,7 +17,11 @@ from datetime import datetime, timezone
 
 from arb import football as fb
 from arb import hockey as hk
-from arb.signal_engine import _FIRST_HALF_PERIODS, compute_game_progress
+from arb.signal_engine import (
+    _FIRST_HALF_PERIODS,
+    compute_game_progress,
+    compute_half_progress,
+)
 
 FOOTBALL_LEAGUES = frozenset({
     "premier_league", "la_liga", "bundesliga", "serie_a", "ligue_1",
@@ -35,8 +39,11 @@ FINAL_STATE_MIN_AGE_SEC = 600.0
 # Regulation must be essentially complete.
 FINAL_PROGRESS_MIN = 0.999
 
-# First-half periods for total_h1 grading (matches signal_engine's set).
-FIRST_HALF_PERIODS = tuple(_FIRST_HALF_PERIODS)
+# First-half periods for total_h1 grading. Includes "HT" (halftime) — the
+# one state guaranteed to hold the true H1 final, including a Q2
+# buzzer-beater — unlike the signal-generation set in signal_engine, which
+# deliberately stops at Q2.
+FIRST_HALF_PERIODS = tuple(_FIRST_HALF_PERIODS) + ("HT",)
 
 
 def _state_age_seconds(state: dict, now: datetime | None = None) -> float:
@@ -65,8 +72,15 @@ def is_final_game_state(
     clock_min = state.get("game_clock_minutes") or state.get("clock_minutes") or 0
     clock_sec = state.get("game_clock_seconds") or state.get("clock_seconds") or 0
     clock_running = bool(state.get("clock_running"))
+    tied = (state.get("home_score") or 0) == (state.get("away_score") or 0)
 
     if league == "nhl":
+        # NHL games cannot end tied — OT/SO must produce a winner. A tied
+        # state at the regulation horn (or mid-OT/SO before the deciding
+        # goal is credited) is never the final word, no matter how old:
+        # accepting it drops all OT scoring from grading.
+        if tied:
+            return False
         p = hk.normalize_period(period)
         if hk.is_game_ended(p):
             return True
@@ -81,12 +95,24 @@ def is_final_game_state(
             return True
         if fb.is_halftime(p):
             return False
+        if fb.is_stoppage_time(p):
+            # Extra time: progress math is meaningless; trust only a
+            # stopped clock + old state (mirrors the OT handling above).
+            return not clock_running
+        # Minute 90:00 with a running clock means stoppage time is still
+        # being played — ~20% of goals come after 90'.
+        if clock_running:
+            return False
         return fb.compute_game_progress(p, clock_min, clock_sec) >= FINAL_PROGRESS_MIN
 
     # Basketball. An UNKNOWN league must never fall through to basketball
     # math: a 90-minute match graded with 48-minute regulation would look
     # "final" at minute 48 and book mid-game scores as final PnL.
     if league not in BASKETBALL_LEAGUES:
+        return False
+    # Basketball games cannot end tied either — a tied state at the Q4/OT
+    # horn means overtime followed and the feed missed it.
+    if tied:
         return False
     if period.upper().startswith("OT") or period.startswith("Overtime"):
         return not clock_running
@@ -104,9 +130,34 @@ async def get_final_state(store, market: dict) -> dict | None:
     return state
 
 
-async def get_first_half_final_score(store, market_id: int) -> dict | None:
-    """Last game state captured during the first half (for total_h1 grading)."""
-    return await store.get_last_state_in_periods(market_id, list(FIRST_HALF_PERIODS))
+async def get_first_half_final_score(
+    store, market_id: int, league: str = "nba",
+) -> dict | None:
+    """Last COMPLETE first-half state (for total_h1 grading), or None.
+
+    A halftime ("HT") state is trusted outright — it holds the true H1
+    final. Otherwise the last in-half state must show the half essentially
+    complete; a feed gap covering the end of Q2/H1 must refuse to grade
+    rather than grade an undercounted total.
+    """
+    state = await store.get_last_state_in_periods(market_id, list(FIRST_HALF_PERIODS))
+    if state is None:
+        return None
+    period = str(state.get("period") or "")
+    if period.upper() == "HT":
+        return state
+    # compute_half_progress knows basketball half lengths only (its league
+    # default is NBA's 48-minute game). For any other sport, a non-HT state
+    # would be measured against the wrong half length (e.g. a football half
+    # only 53% played reads as complete) — require the HT state instead.
+    if league not in BASKETBALL_LEAGUES:
+        return None
+    clock_min = state.get("game_clock_minutes") or state.get("clock_minutes") or 0
+    clock_sec = state.get("game_clock_seconds") or state.get("clock_seconds") or 0
+    progress = compute_half_progress(period, clock_min, clock_sec, league)
+    if progress >= FINAL_PROGRESS_MIN:
+        return state
+    return None
 
 
 def grade_totals(side: str, final_total: float, line: float) -> str:

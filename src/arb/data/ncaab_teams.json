@@ -1509,7 +1509,7 @@
     "kambi_names": [
       "San Jose State",
       "San Jose St",
-      "San Jos\u00c3\u00a9 State"
+      "San JosÃ© State"
     ]
   },
   {
@@ -4706,24 +4706,6 @@
     ],
     "kambi_names": [
       "South Alabama"
-    ]
-  },
-  {
-    "canonical": "southeastern-missouri",
-    "full_name": "Southeast Missouri State Redhawks",
-    "city": "Cape Girardeau",
-    "mascot": "Redhawks",
-    "abbreviations": [
-      "SEMO"
-    ],
-    "polymarket_names": [
-      "Southeast Missouri State Redhawks",
-      "SE Missouri State Redhawks"
-    ],
-    "kambi_names": [
-      "Southeast Missouri",
-      "SE Missouri St",
-      "SE Missouri State"
     ]
   },
   {

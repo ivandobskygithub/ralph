@@ -79,8 +79,19 @@ class TestNormalize:
         assert reg.normalize("Los Angeles Lakers") == "lakers"
 
     def test_mascot_polymarket(self):
+        # 'Lakers' is claimed by the NBA team at identity tier (canonical)
+        # and by NCAAB Mercyhurst only as a mascot — the stronger claim
+        # wins even in the merged registry; the league scope is unambiguous.
         reg = _registry()
+        assert reg.scoped_for_league("nba").normalize("Lakers", "polymarket") == "lakers"
         assert reg.normalize("Lakers", "polymarket") == "lakers"
+
+    def test_equal_tier_ties_refuse(self):
+        # Two teams claiming the same alias at the SAME tier is genuinely
+        # ambiguous — refusal beats first-registration-wins.
+        reg = _registry()
+        assert reg.scoped_for_league("ncaab").normalize("Wildcats") is None
+        assert reg.scoped_for_league("premier_league").normalize("Manchester") is None
 
     def test_kambi_format(self):
         reg = _registry()
@@ -119,13 +130,42 @@ class TestNormalize:
         assert reg.normalize("Unknown Team") is None
 
     def test_case_insensitive(self):
-        reg = _registry()
+        reg = _registry().scoped_for_league("nba")
         assert reg.normalize("LAKERS") == "lakers"
         assert reg.normalize("lakers") == "lakers"
 
     def test_whitespace_stripped(self):
-        reg = _registry()
+        reg = _registry().scoped_for_league("nba")
         assert reg.normalize("  Lakers  ") == "lakers"
+
+    def test_scoped_registries_separate_leagues(self):
+        # 'Indiana' is the Pacers in NBA context and the Hoosiers in NCAAB
+        # context — scoping gives both maximum coverage AND zero
+        # cross-league false matches.
+        reg = _registry()
+        assert reg.scoped_for_league("nba").normalize("Indiana") == "pacers"
+        assert reg.scoped_for_league("ncaab").normalize("Indiana") == "indiana"
+        assert reg.scoped_for_league("ncaab").normalize("Mercyhurst Lakers") == "mercyhurst"
+        # A shared mascot WITHIN one scope stays refused (NCAAB has dozens
+        # of Wildcats/Bulldogs — feeds send fuller names for those).
+        assert reg.scoped_for_league("ncaab").normalize("Wildcats") is None
+
+    def test_womens_teams_never_resolve(self):
+        reg = _registry()
+        for name in (
+            "UConn (W)", "Connecticut Huskies (W)", "UConn Women",
+            "Tennessee Lady Vols Women's", "South Carolina women",
+        ):
+            assert reg.normalize(name) is None, name
+            assert reg.scoped_for_league("ncaab").normalize(name) is None, name
+
+    def test_unknown_parenthetical_refuses_not_strips(self):
+        # 'California (PA)' is a D2 school, NOT the California Golden
+        # Bears — stripping unknown tags mapped it to the wrong team.
+        reg = _registry()
+        assert reg.normalize("California (PA)") is None
+        assert reg.scoped_for_league("ncaab").normalize("California (PA)") is None
+        assert reg.scoped_for_league("nba").normalize("Indiana (PA)") is None
 
 
 class TestGetTeam:

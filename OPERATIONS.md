@@ -128,9 +128,14 @@ SELECT s.created_at, s.signal_type, s.variant, s.outcome,
 FROM signals s
 JOIN tokens t ON s.token_id = t.id
 JOIN markets m ON t.market_id = m.id
-WHERE m.league = 'nhl'
+WHERE m.league = 'nhl' AND s.archived_at IS NULL
 ORDER BY s.created_at DESC;
 ```
+
+> **Note:** all queries below filter `archived_at IS NULL` to exclude prior
+> trials. Rows from past trial windows are stamped by `scripts/archive_state.py`
+> (see [Archiving a Trial](#archiving-a-trial)); drop the filter to include
+> all-time history.
 
 **Win rate by signal type (grading signals):**
 ```sql
@@ -140,7 +145,7 @@ SELECT signal_type,
        SUM(CASE WHEN outcome = 'loss' THEN 1 ELSE 0 END) as losses,
        ROUND(100.0 * SUM(CASE WHEN outcome = 'win' THEN 1 ELSE 0 END) / COUNT(*), 1) as win_pct
 FROM signals
-WHERE outcome IN ('win', 'loss')
+WHERE outcome IN ('win', 'loss') AND archived_at IS NULL
 GROUP BY signal_type
 ORDER BY win_pct DESC;
 ```
@@ -153,13 +158,18 @@ SELECT variant,
        ROUND(100.0 * SUM(CASE WHEN outcome = 'win' THEN 1 ELSE 0 END) / COUNT(*), 1) as win_pct,
        ROUND(AVG(poly_yes_price), 3) as avg_entry_price
 FROM signals
-WHERE outcome IN ('win', 'loss') AND variant IS NOT NULL
+WHERE outcome IN ('win', 'loss') AND variant IS NOT NULL AND archived_at IS NULL
 GROUP BY variant
 HAVING total >= 5
 ORDER BY win_pct DESC;
 ```
 
-**Dry-run P&L summary:**
+**Realized P&L summary:**
+
+Only terminal statuses carry *realized* pnl. Positions in 'exiting' or
+'unsettled' hold an *estimated* pnl that can still change — never sum them
+as realized.
+
 ```sql
 SELECT m.league,
        COUNT(*) as positions,
@@ -171,7 +181,8 @@ SELECT m.league,
 FROM positions p
 JOIN tokens t ON p.token_id = t.id
 JOIN markets m ON t.market_id = m.id
-WHERE p.status != 'open'
+WHERE p.status IN ('exited_profit', 'exited_stoploss', 'expired')
+  AND p.archived_at IS NULL
 GROUP BY m.league;
 ```
 
@@ -228,7 +239,8 @@ SELECT
     ROUND(AVG(CASE WHEN outcome = 'loss' THEN poly_yes_price END), 3) as avg_loss_entry
 FROM signals
 WHERE variant = 'spec_over_5_10m_score3'
-  AND outcome IN ('win', 'loss');
+  AND outcome IN ('win', 'loss')
+  AND archived_at IS NULL;
 ```
 
 **Expected value formula:**
@@ -247,6 +259,25 @@ Before enabling live trading, verify the order pipeline with impossible-price or
 ```
 
 This places a GTC BUY at $0.01 (will never fill), verifies signing works, then cancels it. Validates the full `create_order → sign → post_order → cancel` chain.
+
+## Archiving a Trial
+
+Before starting a fresh paper/live trial, retire the previous trial's state so
+its signals, orders, positions, and P&L are excluded from every runtime query
+and report:
+
+```bash
+.venv\Scripts\python.exe scripts/archive_state.py            # preview
+.venv\Scripts\python.exe scripts/archive_state.py --execute  # apply
+```
+
+Run only while the app is stopped. The script stamps `archived_at` on all
+rows created before the cutoff (default: now), flips ungraded signals to
+outcome `'stale'`, flips non-terminal positions to status `'stale'`, ends
+leftover scheduled/live markets, and checkpoints + truncates the WAL file
+(which otherwise grows unbounded). Nothing is deleted — order-book and
+price-snapshot history is fully preserved, and archived rows remain queryable
+by dropping the `archived_at IS NULL` filter.
 
 ## Configuration Reference
 

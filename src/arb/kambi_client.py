@@ -54,6 +54,18 @@ _MARKET_TYPE_MAP = {
     "puck line": "spread",
 }
 
+# Criterion qualifiers that mark a PERIOD/SEGMENT variant of a base market
+# ("Moneyline - 2nd Half", "Total Points - 4th Quarter"). Only "1st half"
+# maps to a tradeable type (*_h1); everything else must become 'other' —
+# the base-label split alone would type them as the full-game market, and
+# align_markets' first-match-wins would pin full-game tokens to a
+# wrong-period Kambi offer (every price then comes from the wrong market).
+_PERIOD_QUALIFIERS = (
+    "2nd half", "second half", "quarter", "1st period", "2nd period",
+    "3rd period", "1st five innings", "excl", "regular time", "next ",
+    "race to", "first to", "rest of",
+)
+
 
 def _on_backoff(details: dict) -> None:
     logger.warning(
@@ -93,11 +105,14 @@ def parse_bet_offer(raw: dict) -> dict:
     criterion = raw.get("criterion", {})
     criterion_label = criterion.get("englishLabel", "")
 
-    base_label = criterion_label.lower().split(" - ")[0]
+    label_lower = criterion_label.lower()
+    base_label = label_lower.split(" - ")[0]
     market_type = _MARKET_TYPE_MAP.get(base_label, "other")
 
-    if " - 1st half" in criterion_label.lower():
+    if " - 1st half" in label_lower:
         market_type = market_type + "_h1"
+    elif market_type != "other" and any(q in label_lower for q in _PERIOD_QUALIFIERS):
+        market_type = "other"
 
     outcomes = []
     for o in raw.get("outcomes", []):

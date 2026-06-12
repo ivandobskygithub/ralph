@@ -54,9 +54,9 @@ async def seeded_store(store):
         """INSERT INTO tokens
            (market_id, polymarket_market_id, condition_id,
             clob_token_id_yes, clob_token_id_no, sports_market_type,
-            kambi_criterion_label)
+            kambi_criterion_label, outcome_yes_canonical)
            VALUES (?, 'pm-123', 'cond-1', 'tok-yes', 'tok-no', 'moneyline',
-                   'Moneyline')""",
+                   'Moneyline', 'BOS')""",
         [market_id],
     )
     await store.db.execute(

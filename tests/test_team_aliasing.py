@@ -79,7 +79,14 @@ import pytest
     ("UNC Wilmington Seahawks", "uncw"),
 ])
 def test_normalize_team(input_name, expected_canonical, team_registry):
-    result = team_registry.normalize(input_name)
+    # Production always resolves within the matching league's scope —
+    # bare mascots ('Lakers') are ambiguous in the merged registry (NCAAB
+    # Mercyhurst Lakers) but unambiguous in their own league.
+    result = None
+    for league in ("nba", "ncaab"):
+        result = team_registry.scoped_for_league(league).normalize(input_name)
+        if result == expected_canonical:
+            break
     assert result == expected_canonical, (
         f"normalize({input_name!r}) = {result!r}, want {expected_canonical!r}"
     )

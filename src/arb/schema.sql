@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS price_snapshots (
     captured_at            TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_snapshots_token_time ON price_snapshots(token_id, captured_at);
+CREATE INDEX IF NOT EXISTS idx_snapshots_token_source_time ON price_snapshots(token_id, source, captured_at);
 
 CREATE TABLE IF NOT EXISTS game_states (
     id                     INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -80,6 +81,7 @@ CREATE TABLE IF NOT EXISTS signals (
     details_json           TEXT,
     variant                TEXT,
     outcome                TEXT DEFAULT 'pending',
+    archived_at            TEXT,                  -- set when a past trial's rows are retired; runtime queries ignore archived rows
     created_at             TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_signals_actionable ON signals(is_actionable, acted_on);
@@ -87,6 +89,10 @@ CREATE INDEX IF NOT EXISTS idx_signals_actionable ON signals(is_actionable, acte
 -- per poll cycle; without this index each is a full table scan of an
 -- ever-growing signals table.
 CREATE INDEX IF NOT EXISTS idx_signals_token_type ON signals(token_id, signal_type);
+-- NOTE: idx_signals_pending (partial index on archived_at) is created in
+-- store.initialize() AFTER the column migrations — schema.sql runs first,
+-- and on a pre-migration DB the old signals table has no archived_at column
+-- yet, so referencing it here aborts startup.
 
 CREATE TABLE IF NOT EXISTS book_snapshots (
     id                INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -105,6 +111,7 @@ CREATE TABLE IF NOT EXISTS book_snapshots (
     captured_at       TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_book_snap_signal ON book_snapshots(signal_id);
+CREATE INDEX IF NOT EXISTS idx_book_snap_token_time ON book_snapshots(clob_token_id, captured_at);
 
 CREATE TABLE IF NOT EXISTS orders (
     id                     INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -120,13 +127,16 @@ CREATE TABLE IF NOT EXISTS orders (
     poly_order_id          TEXT,
     signed_order_json      TEXT,
     error_msg              TEXT,
+    size_matched           REAL DEFAULT 0,       -- cumulative filled shares; makes duplicate fill deliveries idempotent
     is_dry_run             INTEGER DEFAULT 1,
     outcome                TEXT DEFAULT 'pending',
+    archived_at            TEXT,
     created_at             TEXT DEFAULT (datetime('now')),
     updated_at             TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status, is_dry_run);
 CREATE INDEX IF NOT EXISTS idx_orders_token ON orders(token_id, is_dry_run, side, status);
+CREATE INDEX IF NOT EXISTS idx_orders_poly_id ON orders(poly_order_id);
 
 CREATE TABLE IF NOT EXISTS positions (
     id                INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -137,16 +147,22 @@ CREATE TABLE IF NOT EXISTS positions (
     entry_price       REAL NOT NULL,
     shares            REAL NOT NULL,        -- number of shares held
     stop_loss_price   REAL DEFAULT 0.0,
-    status            TEXT DEFAULT 'open',  -- 'open', 'exiting', 'exited_profit', 'exited_stoploss', 'expired', 'dry_run'
+    status            TEXT DEFAULT 'open',  -- 'open', 'exiting', 'exited_profit', 'exited_stoploss', 'expired', 'dry_run', 'stale' (archived non-terminal)
     exit_order_id     TEXT,                 -- poly_order_id of the sell order
     exit_price        REAL,
     pnl               REAL,
+    realized_pnl      REAL DEFAULT 0,       -- PnL already banked by partial exits (final pnl adds this)
     bust_started_at   TEXT,                 -- when the totals line was first busted (stop ladder)
     ladder_order_id   TEXT,                 -- current stop-ladder sell poly_order_id (cancel before re-placing)
     resting_sell_order_id TEXT,             -- take-profit resting sell poly_order_id
     box_order_id      TEXT,                 -- complete-the-box opposite-side buy poly_order_id
+    archived_at       TEXT,
     is_dry_run        INTEGER DEFAULT 1,
     created_at        TEXT DEFAULT (datetime('now')),
     updated_at        TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_positions_status ON positions(status, is_dry_run);
+-- One position per entry order. The WS fill handler and the REST fill
+-- tracker can both react to the same fill; without this, the insert race
+-- creates two positions each carrying full shares (phantom doubled PnL).
+CREATE UNIQUE INDEX IF NOT EXISTS idx_positions_order ON positions(order_id);

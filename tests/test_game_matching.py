@@ -55,7 +55,9 @@ def test_make_game_key_format():
 
 def test_extract_poly_teams(team_registry, sample_polymarket_event):
     parsed = parse_event(sample_polymarket_event)
-    result = extract_poly_teams(parsed, team_registry)
+    # Production extracts with the league-scoped registry (bare 'Lakers'
+    # is ambiguous in the merged view — NCAAB Mercyhurst Lakers).
+    result = extract_poly_teams(parsed, team_registry.scoped_for_league("nba"))
     assert result is not None
     assert set(result) == {"lakers", "celtics"}
 
