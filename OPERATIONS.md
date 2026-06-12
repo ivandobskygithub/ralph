@@ -19,6 +19,44 @@ ARB_KAMBI_POLL_INTERVAL=0.5               # seconds between Kambi polls
 ARB_POLYMARKET_DISCOVERY_INTERVAL=60.0    # seconds between market discovery
 ```
 
+## Running in Docker (recommended for trials)
+
+The container keeps the app isolated and restarts it automatically on
+crashes **and machine reboots**:
+
+```bash
+docker compose up -d --build      # build + start (detached)
+docker compose logs -f arb        # follow logs
+docker compose ps                 # status incl. healthcheck
+docker compose down               # stop (container will NOT auto-restart after this)
+```
+
+- Secrets/config come from the host `.env` via `env_file` — they are never
+  baked into the image (`.env` is also in `.dockerignore`).
+- All mutable state (`arbitrage.db` + WAL, `arb.log` rotation set) lives in
+  the named volume `arb-data`, mounted at `/data`. It survives rebuilds.
+- The healthcheck flags the container unhealthy if `arb.log` goes silent
+  for 5+ minutes (wedged process with a live PID).
+- **Run on machine startup**: enable *Settings → General → "Start Docker
+  Desktop when you sign in"* in Docker Desktop; with `restart:
+  unless-stopped` the container then comes back on every boot.
+
+Working with the volume:
+
+```bash
+# Copy the DB out for analysis (read-only — never write while app runs)
+docker compose cp arb:/data/arbitrage.db ./arbitrage-snapshot.db
+
+# Seed/replace the DB (stop the app first)
+docker compose stop arb
+docker run --rm --entrypoint sh -v arb-data:/data -v "%cd%":/host \
+  basketball-arb:latest -c "cp /host/arbitrage.db /data/arbitrage.db"
+docker compose start arb
+
+# Tail the in-volume rotating log
+docker compose exec arb tail -f /data/arb.log
+```
+
 ## Architecture Overview
 
 ```

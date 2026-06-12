@@ -1,0 +1,17 @@
+# Keep the build context tiny and the image free of state/secrets.
+.git
+.venv
+.env
+.env.example
+.claude
+.project
+__pycache__
+*.pyc
+arbitrage.db*
+arb.log*
+historical_data
+tests
+scripts
+Dockerfile
+docker-compose.yml
+OPERATIONS.md
