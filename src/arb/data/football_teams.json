@@ -1022,7 +1022,9 @@
     "mascot": "Babazorros",
     "abbreviations": [
       "ALV",
-      "alv"
+      "alv",
+      "ALA",
+      "ala"
     ],
     "polymarket_names": [
       "Alaves",
@@ -3831,7 +3833,11 @@
       "Leon",
       "La Fiera",
       "Esmeraldas",
-      "Club LeÃ³n FC"
+      "Club LeÃ³n FC",
+      "Club León",
+      "Club León FC",
+      "Club Leon",
+      "León"
     ],
     "kambi_names": [
       "Leon FC",
@@ -3839,7 +3845,11 @@
       "Leon",
       "La Fiera",
       "Esmeraldas",
-      "Club LeÃ³n FC"
+      "Club LeÃ³n FC",
+      "Club León",
+      "Club León FC",
+      "Club Leon",
+      "León"
     ],
     "polymarket_slug_abbr": "leo",
     "league": "liga-mx"
@@ -5208,13 +5218,19 @@
       "VitÃ³ria SC",
       "Vitoria SC",
       "Vitoria de Guimaraes",
-      "VitÃ³ria de GuimarÃ£es"
+      "VitÃ³ria de GuimarÃ£es",
+      "Vitória Guimarães",
+      "Vitoria Guimaraes",
+      "Vitória SC"
     ],
     "kambi_names": [
       "VitÃ³ria SC",
       "Vitoria SC",
       "Vitoria de Guimaraes",
-      "VitÃ³ria de GuimarÃ£es"
+      "VitÃ³ria de GuimarÃ£es",
+      "Vitoria Guimarães",
+      "Vitória Guimarães",
+      "Vitoria Guimaraes"
     ],
     "polymarket_slug_abbr": "vit",
     "league": "primeira-liga"
@@ -5578,19 +5594,24 @@
     "mascot": "Blue-Yellows",
     "abbreviations": [
       "BIF",
-      "bif"
+      "bif",
+      "bro"
     ],
     "polymarket_names": [
       "Brondby IF",
       "BrÃ¸ndby IF",
       "Brondby",
-      "BrÃ¸ndby"
+      "BrÃ¸ndby",
+      "Brøndby IF",
+      "Brøndby"
     ],
     "kambi_names": [
       "Brondby IF",
       "BrÃ¸ndby IF",
       "Brondby",
-      "BrÃ¸ndby"
+      "BrÃ¸ndby",
+      "Brøndby IF",
+      "Brøndby"
     ],
     "polymarket_slug_abbr": "bif",
     "league": "superliga"
@@ -9230,25 +9251,6 @@
     "league": "la-liga-2"
   },
   {
-    "canonical": "deportivo-alaves",
-    "full_name": "Deportivo Alaves",
-    "city": "Vitoria-Gasteiz",
-    "mascot": "Babazorros",
-    "abbreviations": [
-      "ALA"
-    ],
-    "polymarket_names": [
-      "Deportivo Alaves",
-      "Alaves"
-    ],
-    "kambi_names": [
-      "Alaves",
-      "Deportivo Alaves"
-    ],
-    "polymarket_slug_abbr": "ala",
-    "league": "la-liga"
-  },
-  {
     "canonical": "fc-koln",
     "full_name": "1. FC Köln",
     "city": "Cologne",
@@ -9360,32 +9362,6 @@
     ],
     "polymarket_slug_abbr": "pis",
     "league": "serie-a"
-  },
-  {
-    "canonical": "club-leon",
-    "full_name": "Club León",
-    "city": "León",
-    "mascot": "Esmeraldas",
-    "abbreviations": [
-      "LEO",
-      "leo"
-    ],
-    "polymarket_names": [
-      "Club León",
-      "Club León FC",
-      "Club Leon",
-      "León",
-      "Leon"
-    ],
-    "kambi_names": [
-      "Club León",
-      "Club León FC",
-      "Club Leon",
-      "León",
-      "Leon"
-    ],
-    "polymarket_slug_abbr": "leo",
-    "league": "liga-mx"
   },
   {
     "canonical": "fatih-karagumruk",
@@ -9514,48 +9490,6 @@
     ],
     "polymarket_slug_abbr": "alv",
     "league": "primeira-liga"
-  },
-  {
-    "canonical": "vitoria-guimaraes",
-    "full_name": "Vitória Guimarães",
-    "city": "Guimarães",
-    "mascot": "Vimaranenses",
-    "abbreviations": [
-      "VIT"
-    ],
-    "polymarket_names": [
-      "Vitória Guimarães",
-      "Vitoria Guimaraes",
-      "Vitória SC"
-    ],
-    "kambi_names": [
-      "Vitoria Guimarães",
-      "Vitória Guimarães",
-      "Vitoria Guimaraes"
-    ],
-    "polymarket_slug_abbr": "vit",
-    "league": "primeira-liga"
-  },
-  {
-    "canonical": "brondby",
-    "full_name": "Brøndby IF",
-    "city": "Brøndby",
-    "mascot": "Drengene fra Vestegnen",
-    "abbreviations": [
-      "BIF"
-    ],
-    "polymarket_names": [
-      "Brøndby IF",
-      "Brondby",
-      "Brøndby"
-    ],
-    "kambi_names": [
-      "Brøndby IF",
-      "Brondby IF",
-      "Brøndby"
-    ],
-    "polymarket_slug_abbr": "bro",
-    "league": "superliga"
   },
   {
     "canonical": "clube-do-remo",
